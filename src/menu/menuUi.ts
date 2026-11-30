@@ -12,6 +12,7 @@
 import './menu.css'
 import pkg from '../../package.json'
 import { AIRCRAFT, aircraftById, aircraftName, aircraftNote } from '../aircraft/catalog.ts'
+import { liveriesFor, liveryName } from '../aircraft/liveries.ts'
 import { airframeById } from '../sim/airframes.ts'
 import { FLOAT_KITS } from '../sim/floatKit.ts'
 import { LOCATIONS, locationName, type Location, type Settings } from '../config.ts'
@@ -30,6 +31,8 @@ export interface MenuHooks {
   /** el menú está abierto y nada lo tapa (mapa del mundo, ventanas de ayuda) */
   canFly(): boolean
   fly(): void
+  /** color de catálogo elegido para el aparato del menú (id de aircraft/liveries.ts) */
+  setLivery(id: string): void
 }
 
 const DEG = Math.PI / 180
@@ -53,10 +56,12 @@ export function setupMenuUi(h: MenuHooks): void {
     const tab = el.closest<HTMLElement>('[data-tab]')
     if (tab && tab !== menu) setTab(tab.dataset.tab as MenuTab)
     const screen = el.closest<HTMLElement>('[data-screen]')
-    if (screen && screen !== menu) setScreen(screen.dataset.screen === 'settings' ? 'settings' : 'main')
+    if (screen && screen !== menu) setScreen(screen.dataset.screen === 'settings' || screen.dataset.screen === 'controls' ? screen.dataset.screen : 'main')
     const btn = el.closest<HTMLButtonElement>('button[data-value]')
     const box = btn?.closest<HTMLElement>('[data-for]')
     if (btn && box) pick(box.dataset.for!, btn.dataset.value!)
+    const sw = el.closest<HTMLButtonElement>('button[data-livery]')
+    if (sw) hooks.setLivery(sw.dataset.livery!)
   })
   menu.addEventListener('keydown', (e) => {
     const li = (e.target as HTMLElement).closest<HTMLElement>('.plan-list li')
@@ -97,9 +102,9 @@ export function setupMenuUi(h: MenuHooks): void {
   setTab('aparato')
 }
 
-/** Vuelve de Ajustes a las pestañas. Devuelve false si ya estaba en ellas. */
+/** Vuelve de Ajustes o de Mandos a las pestañas. Devuelve false si ya estaba en ellas. */
 export function menuBack(): boolean {
-  if (menu?.dataset.screen !== 'settings') return false
+  if (menu?.dataset.screen !== 'settings' && menu?.dataset.screen !== 'controls') return false
   setScreen('main')
   return true
 }
@@ -113,7 +118,7 @@ function setTab(tab: MenuTab): void {
   refreshMenuUi()
 }
 
-function setScreen(screen: 'main' | 'settings'): void {
+function setScreen(screen: 'main' | 'settings' | 'controls'): void {
   menu.dataset.screen = screen
   refreshMenuUi()
 }
@@ -239,6 +244,7 @@ function drawAircraft(s: Settings): void {
   const a = aircraftById(s.aircraft)
   const af = airframeById(a.id, s.floats)
   drawFloats(s, a.id)
+  drawLivery(s, a.id)
   // combustible al salir y fallos de motor de la Escuela (fuelMenu.ts)
   refreshFuelMenu(s)
   for (const card of $('acCards').querySelectorAll<HTMLElement>('.ac-card')) {
@@ -283,6 +289,41 @@ function drawFloats(s: Settings, id: string): void {
   else if (id !== floatsFor) box.checked = s.floats
   floatsFor = id
   $('floatsNote').textContent = builtIn ? t('menu.floatsBuiltIn') : kit ? t(kit.amphib ? 'menu.floatsAmphib' : 'menu.floatsD', { kg: kit.mass }) : ''
+}
+
+/**
+ * Fila «Color»: las muestras de los colores de catálogo del aparato (aircraft/liveries.ts). Solo en los
+ * que los tienen; la primera es el color con el que está hecho el modelo.
+ */
+let liveryFor = ''
+function drawLivery(s: Settings, id: string): void {
+  const all = liveriesFor(id)
+  const row = $('liveryRow')
+  row.hidden = all.length === 0
+  if (!all.length) return
+  const box = $('liverySwatches')
+  const key = `${id}|${locale()}`
+  if (key !== liveryFor) {
+    liveryFor = key
+    box.textContent = ''
+    for (const l of all) {
+      const b = document.createElement('button')
+      b.type = 'button'
+      b.className = `lv-sw lv-${l.finish}`
+      b.dataset.livery = l.id
+      b.style.setProperty('--c', `#${l.color.toString(16).padStart(6, '0')}`)
+      b.title = liveryName(l)
+      b.setAttribute('aria-label', liveryName(l))
+      box.appendChild(b)
+    }
+  }
+  const chosen = all.find((l) => l.id === s.liveries[id]) ?? all[0]
+  for (const b of box.querySelectorAll<HTMLButtonElement>('.lv-sw')) {
+    const on = b.dataset.livery === chosen.id
+    b.classList.toggle('on', on)
+    b.setAttribute('aria-pressed', String(on))
+  }
+  $('liveryNote').textContent = liveryName(chosen)
 }
 
 const ARC = { x0: 18, x1: 282, cx: 150, rx: 132, ry: 88, hy: 104 }
@@ -397,27 +438,6 @@ function drawPlan(s: Settings, loc: Location, sun: ReturnType<typeof sunTimes>):
         `</li>`,
     )
     .join('')
-}
-
-// ---------------------------------------------------------------------------
-// Joystick en Ajustes: barras de los cuatro ejes asignados
-// ---------------------------------------------------------------------------
-
-export function updateAxisBars(gp: Gamepad | null, s: Settings): void {
-  const bars: Array<[string, number]> = [
-    ['axBarPitch', s.axisPitch],
-    ['axBarRoll', s.axisRoll],
-    ['axBarYaw', s.axisYaw],
-    ['axBarThrottle', s.axisThrottle],
-  ]
-  for (const [id, axis] of bars) {
-    const v = gp && axis >= 0 ? (gp.axes[axis] ?? 0) : 0
-    const bar = document.getElementById(id)
-    if (!bar) continue
-    const x = Math.max(-1, Math.min(1, v))
-    bar.style.left = `${50 + Math.min(0, x) * 50}%`
-    bar.style.width = `${Math.abs(x) * 50}%`
-  }
 }
 
 // ---------------------------------------------------------------------------

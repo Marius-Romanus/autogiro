@@ -46,29 +46,6 @@
   color: #ffb23a;
 }
 
-/* --- ajustes › joystick: botón de radio --- */
-#menu .rd-pad {
-  cursor: default;
-}
-#menu .rd-pad-btns {
-  display: flex;
-  gap: 6px;
-  flex: none;
-}
-#menu .rd-pad button {
-  height: 34px;
-  padding: 0 14px;
-  background: rgba(255, 255, 255, 0.12);
-  font: 700 15px/1 var(--m-cond);
-  text-transform: uppercase;
-}
-#menu .rd-pad button:hover {
-  background: rgba(255, 255, 255, 0.22);
-}
-#menu .rd-pad.rd-live b {
-  color: var(--m-sign);
-}
-
 /* --- caja COM en vuelo (encima del panel de instrumentos) --- */
 .rd-com {
   position: fixed;

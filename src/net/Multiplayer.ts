@@ -14,6 +14,7 @@ import { CG, GEOM, type Autogyro, type Controls } from '../sim/autogyro.ts'
 import type { World } from '../world/World.ts'
 import type { Location, Settings } from '../config.ts'
 import { aircraftById, aircraftName } from '../aircraft/catalog.ts'
+import { liveryOf } from '../aircraft/liveries.ts'
 import { airframeById } from '../sim/airframes.ts'
 import { getLang, onLangChange, t } from '../i18n.ts'
 import type { AircraftPose } from '../aircraft/AircraftView.ts'
@@ -47,6 +48,7 @@ import {
 import { createOnlineHelp, hostKind, type OnlineHelp } from './onlineHelp.ts'
 import { Radio } from './radio/Radio.ts'
 import { waveIcon } from './radio/radioUi.ts'
+import { keyHint, keyIs, onBindingsChange } from '../input/bindings.ts'
 
 /** Lo que el multijugador lee de la aplicación (main.ts). */
 export interface MpApp {
@@ -363,9 +365,12 @@ export class Multiplayer {
     }
   }
 
-  private profile(): { name: string; aircraft: string; passenger: boolean; floats: boolean; radio: number } {
+  private profile(): { name: string; aircraft: string; passenger: boolean; floats: boolean; livery: string; radio: number } {
     const s = this.app.settings
-    return { name: this.stored.name, aircraft: aircraftById(s.aircraft).id, passenger: s.passenger, floats: s.floats, radio: this.radio.flags }
+    const aircraft = aircraftById(s.aircraft).id
+    // (solo un color que ese aparato tenga de verdad: los demás lo verán igual)
+    const livery = liveryOf(aircraft, s.liveries[aircraft])?.id ?? ''
+    return { name: this.stored.name, aircraft, passenger: s.passenger, floats: s.floats, livery, radio: this.radio.flags }
   }
 
   create(): void {
@@ -467,7 +472,7 @@ export class Multiplayer {
         return
       case 'profile': {
         const p = this.peers.get(m.id)
-        if (p) p.setInfo({ ...p.info, name: m.name, aircraft: m.aircraft, passenger: m.passenger, floats: m.floats, radio: m.radio })
+        if (p) p.setInfo({ ...p.info, name: m.name, aircraft: m.aircraft, passenger: m.passenger, floats: m.floats, livery: m.livery, radio: m.radio })
         this.refreshUI()
         return
       }
@@ -636,7 +641,7 @@ export class Multiplayer {
       this.prevState = app.state
       // cambios de nombre o de aparato
       const prof = this.profile()
-      const key = `${prof.name}|${prof.aircraft}|${prof.passenger}|${prof.floats}|${prof.radio}`
+      const key = `${prof.name}|${prof.aircraft}|${prof.passenger}|${prof.floats}|${prof.livery}|${prof.radio}`
       if (key !== this.lastProfile) {
         if (this.lastProfile) {
           this.send({ t: 'profile', ...prof })
@@ -893,7 +898,9 @@ export class Multiplayer {
       '<svg class="mp-tags-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8 L3 2.5 L6 8 L3 13.5 Z" fill="currentColor"/></svg>'
     const tagsLabel = el('span', '', t('mp.tags.label'))
     tagsLabel.dataset.i18n = 'mp.tags.label'
-    tagsBtn.append(tagsLabel, el('kbd', '', 'Tab'))
+    const tagsKey = el('kbd', '', keyHint('tags'))
+    tagsBtn.append(tagsLabel, tagsKey)
+    onBindingsChange(() => (tagsKey.textContent = keyHint('tags')))
     const topbar = document.getElementById('topbar')
     const lightsBtn = document.getElementById('btn-lights')
     if (lightsBtn) lightsBtn.after(tagsBtn)
@@ -902,7 +909,7 @@ export class Multiplayer {
     tagsBtn.addEventListener('mousedown', (e) => e.preventDefault())
     tagsBtn.addEventListener('click', () => this.toggleTags())
     window.addEventListener('keydown', (e) => {
-      if (e.code !== 'Tab' || e.ctrlKey || e.altKey || e.metaKey) return
+      if (!keyIs('tags', e.code) || e.ctrlKey || e.altKey || e.metaKey) return
       const tg = e.target as HTMLElement | null
       if (tg && ['INPUT', 'SELECT', 'TEXTAREA'].includes(tg.tagName)) return
       if (!this.inRoom || this.app.menuOpen) return

@@ -655,6 +655,44 @@ body:has(#menu:not(.hidden)) #help {
   flex: none;
   margin-top: auto;
 }
+#menu [data-pane='aparato'] > .m-row:not([hidden]) ~ .m-row {
+  margin-top: 0;
+}
+/* colores de catálogo del aparato: una muestra por color, con su acabado */
+#menu .m-livery {
+  cursor: default;
+}
+#menu .m-livery > span {
+  flex: none;
+}
+#menu .lv-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+#menu .lv-sw {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+}
+#menu .lv-sw.lv-gloss {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0 16%, transparent 34%), var(--c);
+}
+#menu .lv-sw.lv-metallic {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.34), transparent 45%, rgba(0, 0, 0, 0.28)), var(--c);
+}
+#menu .lv-sw:hover {
+  box-shadow: inset 0 0 0 2px #fff;
+}
+#menu .lv-sw.on {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55);
+  outline: 3px solid var(--m-sign);
+  outline-offset: 1px;
+}
 #menu .ac-card {
   position: relative;
   display: flex;
@@ -1463,51 +1501,6 @@ body:has(#menu:not(.hidden)) #help {
   margin: 0 0 6px;
   font: 700 28px/1.1 var(--m-cond);
   text-transform: uppercase;
-}
-#menu .m-pad {
-  font: 500 13px/1.3 var(--m-font);
-  text-transform: none;
-  color: var(--m-muted);
-  text-align: right;
-}
-#menu .m-axes {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin: 12px 0 8px;
-}
-#menu .m-axis {
-  display: grid;
-  grid-template-columns: 120px 72px minmax(0, 1fr);
-  gap: 14px;
-  align-items: center;
-}
-#menu .m-axis label {
-  font-size: 14px;
-  font-weight: 600;
-}
-#menu .m-abar {
-  position: relative;
-  display: block;
-  height: 8px;
-  background: rgba(255, 255, 255, 0.15);
-}
-#menu .m-abar::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: -3px;
-  bottom: -3px;
-  width: 1px;
-  background: rgba(255, 255, 255, 0.4);
-}
-#menu .m-abar i {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 0;
-  background: var(--m-sign);
 }
 #menu #gpuInfo {
   margin-top: 6px;

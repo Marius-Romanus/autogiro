@@ -1,19 +1,16 @@
 // Radio de voz: interfaz. Todo se engancha desde aquí para no tocar index.html:
 //   - Menú › Multijugador: casilla «Radio de voz», micrófono y estado.
-//   - Ajustes › Sonido: volumen de la radio.
-//   - Ajustes › Joystick: botón de radio (PTT) del mando, con «Asignar».
+//   - Ajustes › Sonido: volumen de la radio (también el de las voces del tráfico aéreo).
+//   (la tecla y el botón del mando del PTT se cambian en Menú › Mandos: input/bindings.ts)
 //   - En vuelo: caja «COM» encima de los instrumentos con TX (y nivel del micro) o quién se oye.
 
-import { getLang, onLangChange, t } from '../../i18n.ts'
+import { onLangChange, t } from '../../i18n.ts'
+import { keyHint, onBindingsChange } from '../../input/bindings.ts'
 import type { Radio } from './Radio.ts'
 
-/** botón del mando por defecto: X en un mando tipo Xbox (libre: A prerrotador, B frenos, Y fumigación) */
-export const DEFAULT_PAD_BUTTON = 2
-
-let layoutKey = ''
-/** La tecla del PTT (código `Backquote`) como la rotula el teclado: º en español, ` en inglés… */
+/** La tecla del PTT como la rotula el teclado (º en español, ` en inglés, o la que haya puesto el jugador). */
 export function pttKeyLabel(): string {
-  return layoutKey || (getLang() === 'es' ? 'º' : '`')
+  return keyHint('ptt')
 }
 
 const WAVE_SVG =
@@ -54,9 +51,7 @@ export class RadioUi {
     status: HTMLElement
   } | null = null
   private readonly vol: { input: HTMLInputElement; out: HTMLOutputElement } | null = null
-  private readonly pad: { info: HTMLElement; set: HTMLButtonElement; reset: HTMLButtonElement; row: HTMLElement } | null = null
   private readonly com: { box: HTMLElement; tx: HTMLElement; meter: HTMLElement; rx: HTMLElement }
-  private waiting = 0
   private comKey = ''
 
   constructor(radio: Radio, mpSection: HTMLElement | null) {
@@ -84,24 +79,13 @@ export class RadioUi {
     }
 
     // --- ajustes › sonido ---
-    const volField = document.getElementById('volume')?.closest('.m-field')
+    const volField = (document.getElementById('volTraffic') ?? document.getElementById('volume'))?.closest('.m-field')
     if (volField) {
       const f = el('div', 'm-field')
       f.innerHTML = `<label for="rdVolume"><span data-i18n="radio.volume">${t('radio.volume')}</span> <output id="rdVolOut"></output></label><input id="rdVolume" type="range" min="0" max="1" step="0.05" />`
       volField.after(f)
       this.vol = { input: f.querySelector('input')!, out: f.querySelector('output')! }
       this.vol.input.addEventListener('input', () => radio.setVolume(Number(this.vol!.input.value)))
-    }
-
-    // --- ajustes › joystick ---
-    const live = document.getElementById('axesLive')
-    if (live) {
-      const row = el('div', 'm-row rd-pad')
-      row.innerHTML = `<span><b data-i18n="radio.pad">${t('radio.pad')}</b><small class="rd-pad-info"></small></span><span class="rd-pad-btns"><button type="button" class="rd-pad-reset" data-i18n="radio.padReset">${t('radio.padReset')}</button><button type="button" class="rd-pad-set"></button></span>`
-      live.before(row)
-      this.pad = { row, info: row.querySelector('.rd-pad-info')!, set: row.querySelector('.rd-pad-set')!, reset: row.querySelector('.rd-pad-reset')! }
-      this.pad.set.addEventListener('click', () => this.learnPad())
-      this.pad.reset.addEventListener('click', () => radio.setPadButton(-1))
     }
 
     // --- en vuelo: caja COM ---
@@ -116,17 +100,8 @@ export class RadioUi {
     this.com = { box, tx, meter, rx }
 
     onLangChange(() => this.refresh())
-    // rótulo real de la tecla (Chrome/WebView2: mapa del teclado)
-    const kb = (navigator as Navigator & { keyboard?: { getLayoutMap?(): Promise<Map<string, string>> } }).keyboard
-    kb?.getLayoutMap?.()
-      .then((m) => {
-        const k = m.get('Backquote')
-        if (k && k.trim()) {
-          layoutKey = k
-          this.refresh()
-        }
-      })
-      .catch(() => {})
+    // (el rótulo de la tecla sale del mapa del teclado, que bindings.ts lee al arrancar)
+    onBindingsChange(() => this.refresh())
     this.refresh()
   }
 
@@ -175,55 +150,6 @@ export class RadioUi {
       this.vol.input.value = String(s.volume)
       this.vol.out.textContent = `${Math.round(s.volume * 100)} %`
     }
-    this.refreshPad()
-  }
-
-  private refreshPad(): void {
-    if (!this.pad) return
-    const b = this.radio.settings.padButton
-    const n = b >= 0 ? b : DEFAULT_PAD_BUTTON
-    const btn = b >= 0 ? t('radio.padBtn', { n }) : t('radio.padDefault', { n })
-    this.pad.info.textContent = t('radio.padInfo', { btn })
-    this.pad.set.textContent = this.waiting ? t('radio.padWait') : t('radio.padAssign')
-    this.pad.reset.classList.toggle('hidden', b < 0 || this.waiting > 0)
-  }
-
-  /** «Asignar»: el siguiente botón que se pulse en el mando (hasta 8 s). */
-  private learnPad(): void {
-    if (this.waiting) return
-    const pressed = (): Set<string> => {
-      const out = new Set<string>()
-      for (const gp of navigator.getGamepads?.() ?? []) {
-        if (!gp?.connected) continue
-        gp.buttons.forEach((b, i) => b.pressed && out.add(`${gp.index}:${i}`))
-      }
-      return out
-    }
-    const before = pressed()
-    const until = performance.now() + 8000
-    const tick = () => {
-      if (!this.waiting) return
-      for (const k of pressed()) {
-        if (before.has(k)) continue
-        this.waiting = 0
-        this.radio.setPadButton(Number(k.split(':')[1]))
-        return
-      }
-      for (const k of [...before]) if (!pressed().has(k)) before.delete(k)
-      if (performance.now() > until) {
-        this.waiting = 0
-        this.refreshPad()
-        return
-      }
-      this.waiting = requestAnimationFrame(tick)
-    }
-    this.waiting = requestAnimationFrame(tick)
-    this.refreshPad()
-  }
-
-  /** Botón de radio del mando pulsado ahora (resalta la fila en Ajustes). */
-  padLive(on: boolean): void {
-    this.pad?.row.classList.toggle('rd-live', on)
   }
 
   /** Caja COM en vuelo (se llama cada fotograma; solo toca el DOM si algo cambia). */

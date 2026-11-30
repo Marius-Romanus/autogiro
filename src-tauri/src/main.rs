@@ -13,6 +13,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod catastro;
+mod hidpads;
 mod rooms;
 mod tejados;
 mod server;

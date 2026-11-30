@@ -1,7 +1,8 @@
 // Radio de voz de las salas multijugador.
 //
 // - PTT: se habla SOLO mientras se mantiene la tecla º (código `Backquote`, la de la consola /
-//   ventana de ATC en los simuladores) o el botón de radio del mando (Ajustes › Joystick). Al
+//   ventana de ATC en los simuladores) o el botón de radio del mando (las dos se cambian en Menú ›
+//   Mandos: input/bindings.ts, mando «ptt»). Al
 //   soltar, el micro vuelve a quedar mudo. Micro atascado: a los 35 s se corta la emisión.
 // - Transporte: por el mismo WebSocket del relé de la sala, en mensajes binarios (protocol.ts).
 //   Funciona detrás de cualquier NAT y por el túnel, sin servidores de terceros ni STUN/TURN; el
@@ -33,10 +34,10 @@ import { OPUS_DEC, OPUS_ENC, opusSupport } from './opus.ts'
 import { MicCapture, listMics, micAvailability } from './capture.ts'
 import { RadioFx } from './RadioFx.ts'
 import { CLEAN_DB, HISS_DB, fresnelV, linkMargin } from './range.ts'
-import { DEFAULT_PAD_BUTTON, RadioUi } from './radioUi.ts'
+import { RadioUi } from './radioUi.ts'
+import { keyIs } from '../../input/bindings.ts'
+import { padValue } from '../../input/pads.ts'
 
-/** tecla del PTT (º en un teclado español, ` en uno inglés) */
-export const PTT_KEY = 'Backquote'
 const STORE = 'autogiro.radio.v1'
 /** micro atascado: las radios de aviación cortan la emisión si el PTT se queda pulsado */
 const STUCK_MS = 35000
@@ -56,7 +57,7 @@ export interface RadioSettings {
   deviceId: string
   /** volumen de la radio 0..1 (aparte del general) */
   volume: number
-  /** botón del mando para el PTT (−1 = el de por defecto) */
+  /** botón del mando para el PTT de la versión anterior (−1 = el de por defecto); ahora va en Mandos */
   padButton: number
 }
 
@@ -155,14 +156,6 @@ function pressTrigger(stick: Object3D | undefined, on: boolean): void {
   for (const tr of list) tr.o.position.set(tr.rest.x - (on ? TRIGGER_TRAVEL : 0), tr.rest.y, tr.rest.z)
 }
 
-function padPressed(button: number): boolean {
-  const i = button >= 0 ? button : DEFAULT_PAD_BUTTON
-  for (const gp of navigator.getGamepads?.() ?? []) {
-    if (!gp || !gp.connected) continue
-    return gp.buttons[i]?.pressed ?? false
-  }
-  return false
-}
 
 const _s = { y: 0, normal: new Vector3() }
 
@@ -211,7 +204,7 @@ export class Radio {
     this.ui = new RadioUi(this, mpSection)
 
     window.addEventListener('keydown', (e) => {
-      if (e.code !== PTT_KEY || e.ctrlKey || e.altKey || e.metaKey) return
+      if (!keyIs('ptt', e.code) || e.ctrlKey || e.altKey || e.metaKey) return
       const tg = e.target as HTMLElement | null
       if (tg && (['INPUT', 'SELECT', 'TEXTAREA'].includes(tg.tagName) || tg.isContentEditable)) return
       e.preventDefault()
@@ -220,7 +213,7 @@ export class Radio {
       this.evalPtt()
     })
     window.addEventListener('keyup', (e) => {
-      if (e.code !== PTT_KEY || !this.keyHeld) return
+      if (!keyIs('ptt', e.code) || !this.keyHeld) return
       this.keyHeld = false
       this.evalPtt()
     })
@@ -301,12 +294,6 @@ export class Radio {
     this.settings.volume = clamp01(v)
     this.save()
     this.fx?.setVolume(this.settings.volume)
-    this.ui.refresh()
-  }
-
-  setPadButton(i: number): void {
-    this.settings.padButton = i
-    this.save()
     this.ui.refresh()
   }
 
@@ -678,9 +665,8 @@ export class Radio {
       this.ui.refresh()
     }
 
-    // PTT del mando (también fuera de sala: la fila de Ajustes se resalta al pulsarlo)
-    const pad = padPressed(this.settings.padButton)
-    this.ui.padLive(pad)
+    // PTT del mando
+    const pad = padValue('ptt') > 0.5
     if (pad !== this.padHeld || this.extPtt !== this.extHeld) {
       this.padHeld = pad
       this.extHeld = this.extPtt

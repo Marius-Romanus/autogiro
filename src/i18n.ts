@@ -19,8 +19,8 @@ const es: Dict = {
   // guía de pilotaje lateral (src/hud/Guide.ts): en tierra, en vuelo y tras aterrizar.
   // Las claves guide.cierva.* sustituyen a las generales con el Cierva C.30A.
   'guide.label': 'Guía',
-  'guide.title': 'Guía de pilotaje (J)',
-  'guide.foot': '<kbd>J</kbd> oculta o muestra esta guía · <kbd>H</kbd> todos los mandos',
+  'guide.title': 'Guía de pilotaje ({key:guide})',
+  'guide.foot': '<kbd>{key:guide}</kbd> oculta o muestra esta guía · <kbd>{key:help}</kbd> todos los mandos',
   'toast.guideOn': 'Guía de pilotaje: VISIBLE',
   'toast.guideOff': 'Guía de pilotaje: OCULTA (J para volver a verla)',
   'guide.ground.title': 'Despegue en autogiro',
@@ -239,7 +239,7 @@ const es: Dict = {
   'plan.pax': 'Con pasajero',
   'plan.floats': 'con flotadores',
   'menu.floatsD': 'Flotadores del fabricante: {kg} kg más',
-  'menu.floatsAmphib': 'Flotadores anfibios del fabricante ({kg} kg más): ruedas que suben y bajan con la tecla Y',
+  'menu.floatsAmphib': 'Flotadores anfibios del fabricante ({kg} kg más): ruedas que suben y bajan con la tecla {key:gear}',
   'menu.floatsBuiltIn': 'De serie: dos flotadores Edo, sin ruedas. Sale desde el agua',
   'plan.onRunway': 'En pista',
   'plan.inFlight': 'En vuelo',
@@ -369,7 +369,6 @@ const es: Dict = {
   'net.svc.meteo': 'Open-Meteo: el tiempo real',
   'net.svc.search': 'Nominatim: la búsqueda de lugares en el mapa',
   'net.svc.google': 'Google: el escenario fotorrealista 3D',
-  'pad.none': '· no detectado',
   'gpu.integrated': '⚠ Gráfica integrada ({name}). Irá lento.',
   'gpu.howto': 'Cómo usar la gráfica dedicada (NVIDIA / AMD)',
   'alert.googleKey': 'Para el escenario fotorrealista necesitas una clave de Google. Mientras tanto, usa «Ortofoto + relieve».',
@@ -383,8 +382,8 @@ const es: Dict = {
   'toast.camera': 'Cámara: {name}',
   'toast.gearDown': 'Tren abajo: para tomar en tierra (nunca en el agua)',
   'toast.gearUp': 'Tren arriba: para el agua',
-  'toast.retractDown': 'Tren abajo (Y)',
-  'toast.retractUp': 'Tren arriba: más rápido; bájalo antes de tomar (Y)',
+  'toast.retractDown': 'Tren abajo ({key:gear})',
+  'toast.retractUp': 'Tren arriba: más rápido; bájalo antes de tomar ({key:gear})',
   'toast.rotorBrakeOn': 'Freno de rotor: PUESTO',
   'toast.rotorBrakeOff': 'Freno de rotor: QUITADO',
   'toast.engineOn': 'Motor: en marcha',
@@ -466,9 +465,9 @@ const es: Dict = {
   'warn.flapping': '¡RIESGO DE FLAPPING!',
   'warn.attitude': 'ACTITUD ANORMAL',
   'warn.prerotBrake': '¡FRENO DE ROTOR PUESTO! (B)',
-  'warn.gearWater': '¡TREN ABAJO SOBRE EL AGUA! (Y)',
-  'warn.gearLand': '¡TREN ARRIBA SOBRE TIERRA! (Y)',
-  'warn.gearUp': '¡TREN ARRIBA! (Y)',
+  'warn.gearWater': '¡TREN ABAJO SOBRE EL AGUA! ({key:gear})',
+  'warn.gearLand': '¡TREN ARRIBA SOBRE TIERRA! ({key:gear})',
+  'warn.gearUp': '¡TREN ARRIBA! ({key:gear})',
 
   // accidentes
   'obj.tree': 'un árbol',
@@ -675,8 +674,8 @@ const en: Dict = {
 
   // ----- index.html -----
   'guide.label': 'Guide',
-  'guide.title': 'Flying guide (J)',
-  'guide.foot': '<kbd>J</kbd> hides or shows this guide · <kbd>H</kbd> all controls',
+  'guide.title': 'Flying guide ({key:guide})',
+  'guide.foot': '<kbd>{key:guide}</kbd> hides or shows this guide · <kbd>{key:help}</kbd> all controls',
   'toast.guideOn': 'Flying guide: SHOWN',
   'toast.guideOff': 'Flying guide: HIDDEN (J to bring it back)',
   'guide.ground.title': 'Gyrocopter takeoff',
@@ -795,32 +794,6 @@ const en: Dict = {
         <li>At about 55 km/h, stick halfway back (<kbd>S</kbd>): it lifts off at ~60 km/h.</li>
         <li>If the rotor has lost a lot of rpm, stop and clutch it in again (<kbd>P</kbd>).</li>`,
   'help.title': 'Controls',
-  'help.keys': `
-        <div><kbd>W</kbd><kbd>S</kbd> / <kbd>↑</kbd><kbd>↓</kbd></div><div>Stick forward / back (holds its position; <kbd>Home</kbd> centres it)</div>
-        <div><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd></div><div>Stick left / right</div>
-        <div><kbd>Q</kbd><kbd>E</kbd> (<kbd>Z</kbd><kbd>X</kbd>)</div><div>Pedals (rudder and nose wheel)</div>
-        <div><kbd>R</kbd><kbd>F</kbd> · <kbd>1</kbd>…<kbd>0</kbd></div><div>Throttle (− / +) · fixed settings</div>
-        <div><kbd>T</kbd><kbd>G</kbd></div><div>Trim (nose down / up)</div>
-        <div><kbd>P</kbd> (hold)</div><div>Prerotator</div>
-        <div><kbd>B</kbd></div><div>Rotor brake</div>
-        <div><kbd>Space</kbd> · <kbd>O</kbd></div><div>Wheel brakes · parking brake</div>
-        <div><kbd>M</kbd></div><div>Engine on / off</div>
-        <div><kbd>F2</kbd></div><div>Practice engine failure: the instructor closes the throttle (<kbd>F2</kbd> again to go around); with real failures in the menu, a failure</div>
-        <div><kbd>L</kbd></div><div>Exterior lights (navigation, strobes and landing)</div>
-        <div><kbd>U</kbd></div><div>Crop spraying (Gyro Tractor): open or close the boom valve</div>
-        <div><kbd>Y</kbd></div><div>Gear: amphibious (amphibious floats) up for water; retractable (Sigilo) up in flight to go faster</div>
-        <div><kbd>Tab</kbd></div><div>Labels and arrows for the other pilots (multiplayer)</div>
-        <div><kbd>&#96;</kbd> (hold)</div><div>Talk on the voice radio (multiplayer, with the radio on; the key left of 1)</div>
-        <div><kbd>C</kbd> · <kbd>V</kbd></div><div>Change camera · look back</div>
-        <div>Mouse (drag) · wheel</div><div>Look around · zoom</div>
-        <div><kbd>K</kbd> · middle button</div><div>Mouse as stick · in that mode, wheel = zoom / throttle</div>
-        <div><kbd>J</kbd></div><div>Side flying guide (takeoff, flight and landing)</div>
-        <div><kbd>I</kbd> · <kbd>H</kbd></div><div>Show or hide the on-screen gauges (cockpit and outside views remembered separately) · this help</div>
-        <div><kbd>F3</kbd></div><div>Performance telemetry (FPS, CPU, GPU, memory)</div>
-        <div><kbd>F4</kbd></div><div>Flight replay: <kbd>Space</kbd> pause, <kbd>←</kbd><kbd>→</kbd> skip, <kbd>J</kbd> slow motion, <kbd>C</kbd> camera; track as GPX and KML</div>
-        <div><kbd>Backspace</kbd> · <kbd>Esc</kbd></div><div>Restart · menu</div>`,
-  'help.pad':
-    'Xbox-style gamepad: left stick = stick, right stick = pedals, triggers = throttle, A = prerotator, B = brakes, LB/RB = trim, Y = crop spraying, X = radio (hold). Joystick: axes and radio button configurable in the menu.',
   'crash.eyebrow': 'Crash',
   'crash.retry': 'Retry',
   'crash.menu': 'Menu',
@@ -889,16 +862,15 @@ const en: Dict = {
   'menu.quality.high': 'High',
   'menu.quality.ultra': 'Ultra (powerful GPU)',
   'menu.exposure': 'Exposure',
-  'menu.volume': 'Volume',
+  'menu.volume': 'Master volume',
+  'menu.volEngine': 'Engine and propeller',
+  'menu.volRotor': 'Rotor',
+  'menu.volAmbient': 'Wind, rolling and rain',
+  'menu.volTraffic': 'Air traffic',
   'menu.assist': 'Flying assist (damps the phugoid, levels the wings, coordinates the pedals and moderates the flare)',
   'menu.invertPitch': 'Invert pitch',
   'menu.mouseStick': 'Mouse as stick (<kbd>K</kbd>)',
-  'menu.axisPitch': 'Pitch axis',
-  'menu.axisRoll': 'Roll axis',
-  'menu.axisYaw': 'Pedal axis',
-  'menu.axisThrottle': 'Throttle axis',
-  'menu.invertThrottle': 'Invert throttle axis',
-  'menu.footer': '<kbd>H</kbd> controls · <kbd>Esc</kbd> this menu · <kbd>C</kbd> cameras',
+  'menu.footer': '<kbd>{key:help}</kbd> controls · <kbd>Esc</kbd> this menu · <kbd>{key:camera}</kbd> cameras',
   'menu.blog': 'More projects at <b>creativecode.es</b> <span aria-hidden="true">↗</span>',
   'menu.viewControls': 'View controls',
 
@@ -915,7 +887,7 @@ const en: Dict = {
   'menu.back': 'Back',
   'menu.settings': 'Settings',
   'menu.controls': 'Controls',
-  'menu.controlsTitle': 'Controls (H)',
+  'menu.controlsTitle': 'Controls: keys and controllers',
   'menu.step1': 'Step 1 of 4',
   'menu.step2': 'Step 2 of 4',
   'menu.step3': 'Step 3 of 4',
@@ -924,8 +896,9 @@ const en: Dict = {
   'menu.pickAircraft': 'Pick your aircraft',
   'menu.passengerT': 'With passenger',
   'menu.floatsT': 'With floats',
+  'menu.liveryT': 'Colour',
   'menu.floatsD': "Maker's floats: {kg} kg more",
-  'menu.floatsAmphib': "Maker's amphibious floats ({kg} kg more): wheels go up and down with the Y key",
+  'menu.floatsAmphib': "Maker's amphibious floats ({kg} kg more): wheels go up and down with the {key:gear} key",
   'menu.floatsBuiltIn': 'Standard fit: twin Edo floats, no wheels. Departs from the water',
   'menu.passengerD': 'At maximum take-off weight: {kg} kg',
   'menu.whereFrom': 'Where do you start?',
@@ -959,6 +932,8 @@ const en: Dict = {
   'menu.airTraffic.low': 'Light',
   'menu.airTraffic.normal': 'Normal',
   'menu.airTraffic.high': 'Busy',
+  'menu.airTrafficVoiceT': 'Voices on the radio',
+  'menu.airTrafficVoiceD': 'The air traffic calls are also spoken, with a radio sound, in the game language. The voice downloads once (~80 MB)',
   'menu.catastroT': 'Fill in with the Catastro',
   'menu.catastroD': 'Buildings missing from OpenStreetMap (Spain, downloaded by municipality)',
   'menu.keyLocal': 'Stored only on this computer.',
@@ -1224,7 +1199,6 @@ const en: Dict = {
   'loc.comoidro.note': 'Lombardy · the oldest seaplane base still in use (1913)',
   'loc.malelagoon': 'Malé · seaplane lagoon',
   'loc.malelagoon.note': 'Maldives · next to the airport, where seaplanes leave for the atolls',
-  'pad.none': '· not detected',
   'gpu.integrated': '⚠ Integrated graphics ({name}). It will run slowly.',
   'gpu.howto': 'How to use the dedicated GPU (NVIDIA / AMD)',
   'alert.googleKey': 'The photorealistic scenery needs a Google key. In the meantime, use “Orthophoto + terrain”.',
@@ -1236,8 +1210,8 @@ const en: Dict = {
   'toast.camera': 'Camera: {name}',
   'toast.gearDown': 'Gear down: for landing on land (never on water)',
   'toast.gearUp': 'Gear up: for water',
-  'toast.retractDown': 'Gear down (Y)',
-  'toast.retractUp': 'Gear up: faster; lower it before landing (Y)',
+  'toast.retractDown': 'Gear down ({key:gear})',
+  'toast.retractUp': 'Gear up: faster; lower it before landing ({key:gear})',
   'toast.rotorBrakeOn': 'Rotor brake: ON',
   'toast.rotorBrakeOff': 'Rotor brake: OFF',
   'toast.engineOn': 'Engine: running',
@@ -1317,9 +1291,9 @@ const en: Dict = {
   'warn.flapping': 'BLADE FLAPPING RISK!',
   'warn.attitude': 'UNUSUAL ATTITUDE',
   'warn.prerotBrake': 'ROTOR BRAKE ON! (B)',
-  'warn.gearWater': 'GEAR DOWN OVER WATER! (Y)',
-  'warn.gearLand': 'GEAR UP OVER LAND! (Y)',
-  'warn.gearUp': 'GEAR UP! (Y)',
+  'warn.gearWater': 'GEAR DOWN OVER WATER! ({key:gear})',
+  'warn.gearLand': 'GEAR UP OVER LAND! ({key:gear})',
+  'warn.gearUp': 'GEAR UP! ({key:gear})',
 
   'obj.tree': 'a tree',
   'obj.building': 'a building',
@@ -2064,6 +2038,16 @@ export function onLangChange(fn: (l: Lang) => void): () => void {
   return () => listeners.delete(fn)
 }
 
+let keyResolver: ((id: string) => string) | null = null
+/**
+ * `{key:<mando>}` en un texto se cambia por la tecla que lleve ese mando (input/bindings.ts la pone al
+ * arrancar: así «Tren arriba (T)» sigue bien si el jugador cambia la tecla en Menú › Mandos).
+ */
+export function setKeyResolver(fn: (id: string) => string): void {
+  keyResolver = fn
+}
+const withKeys = (s: string): string => (keyResolver && s.includes('{key:') ? s.replace(/\{key:(\w+)\}/g, (_, id: string) => keyResolver!(id)) : s)
+
 /** ¿Hay traducción para esta clave en el idioma actual (o en español)? */
 /** Añade textos desde otro módulo (las fichas de los aparatos nuevos viven en aircraft/catalog.ts). */
 export function addStrings(lang: Lang, dict: Record<string, string>): void {
@@ -2076,7 +2060,7 @@ export function has(key: string): boolean {
 
 /** Texto traducido. `{var}` se sustituye por vars.var; `{Var}`, igual pero con mayúscula inicial. */
 export function t(key: string, vars?: Record<string, string | number>): string {
-  const s = DICTS[current][key] ?? es[key] ?? key
+  const s = withKeys(DICTS[current][key] ?? es[key] ?? key)
   return vars ? fill(s, vars) : s
 }
 
@@ -2118,7 +2102,7 @@ export function applyI18n(root: ParentNode = document): void {
   for (const el of root.querySelectorAll<HTMLElement>('[data-i18n]')) {
     if (!original.has(el)) original.set(el, el.innerHTML)
     const key = el.dataset.i18n!
-    const v = DICTS[current][key] ?? es[key] ?? original.get(el)!
+    const v = withKeys(DICTS[current][key] ?? es[key] ?? original.get(el)!)
     if (el.innerHTML !== v) el.innerHTML = v
   }
   for (const el of root.querySelectorAll<HTMLElement>('[data-i18n-attr]')) {
@@ -2128,7 +2112,7 @@ export function applyI18n(root: ParentNode = document): void {
       const [attr, key] = pair.split(':').map((s) => s.trim())
       if (!attr || !key) continue
       if (!(attr in orig)) orig[attr] = el.getAttribute(attr) ?? ''
-      el.setAttribute(attr, DICTS[current][key] ?? es[key] ?? orig[attr])
+      el.setAttribute(attr, withKeys(DICTS[current][key] ?? es[key] ?? orig[attr]))
     }
   }
   for (const r of document.querySelectorAll<HTMLInputElement>('input[name=lang]')) r.checked = r.value === current

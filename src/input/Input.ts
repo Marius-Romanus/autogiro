@@ -1,66 +1,36 @@
-// Mandos: teclado, ratón como palanca y joystick/mando (Gamepad API).
+// Mandos: teclado, ratón como palanca y mandos de juego (Gamepad API: joysticks, mandos tipo Xbox).
+// Qué tecla o botón hace cada cosa sale de bindings.ts (se cambia en Menú › Mandos); la lectura de
+// los mandos de juego, de pads.ts.
 
 import type { Controls } from '../sim/autogyro.ts'
 import { KEY_THROTTLE_RATE, keyPitchRate } from '../sim/assist.ts'
 import type { Settings } from '../config.ts'
+import { CTL, initBindings, keyCtls, keysOf, type CtlId, type PressId } from './bindings.ts'
+import { readPads } from './pads.ts'
 
-export type Action =
-  | 'camera'
-  | 'cameraBack'
-  | 'reset'
-  | 'pause'
-  | 'help'
-  | 'prerotator'
-  | 'rotorBrake'
-  | 'engine'
-  | 'hud'
-  | 'map'
-  | 'mouseStick'
-  | 'wheelMode'
-  | 'parkBrake'
-  | 'zoomIn'
-  | 'zoomOut'
-  | 'lights'
-  | 'guide'
-  | 'spray'
-  | 'gear'
-  | 'telemetry'
-  | 'failure'
-  | 'vrCenter'
-
-const ACTION_KEYS: Record<string, Action> = {
-  KeyC: 'camera',
-  KeyV: 'cameraBack',
-  Backspace: 'reset',
-  Escape: 'pause',
-  F1: 'help',
-  KeyH: 'help',
-  KeyB: 'rotorBrake',
-  KeyM: 'engine',
-  KeyI: 'hud',
-  KeyN: 'map',
-  KeyK: 'mouseStick',
-  KeyO: 'parkBrake',
-  KeyL: 'lights',
-  KeyJ: 'guide',
-  // fumigación (solo el Gyro Tractor)
-  KeyU: 'spray',
-  // tren anfibio (solo con flotadores anfibios: src/sim/floatKit.ts)
-  KeyY: 'gear',
-  // telemetría de rendimiento (src/hud/Telemetry.ts)
-  F3: 'telemetry',
-  // fallo de motor: simulacro del instructor (o uno real, según el menú): sim/powerplant.ts
-  F2: 'failure',
-  // realidad virtual: recentrar la vista (src/vr)
-  F8: 'vrCenter',
-  Equal: 'zoomIn',
-  NumpadAdd: 'zoomIn',
-  Minus: 'zoomOut',
-  NumpadSubtract: 'zoomOut',
-}
+/** Acciones de un toque (teclado, mando o botones de la cabina) y el botón central del ratón. */
+export type Action = PressId | 'wheelMode'
 
 /** gas por muesca de rueda en modo gas */
 const WHEEL_THROTTLE_STEP = 0.05
+/** gas por segundo con un gatillo o botón del mando a fondo */
+const PAD_THROTTLE_RATE = 0.6
+/** compensador por segundo */
+const TRIM_RATE = 0.35
+/** píxeles de «arrastre» por segundo al mirar con la seta o un eje (como mover el ratón) */
+const LOOK_RATE = 520
+
+/** Lo que Input guarda entre fotogramas (la pantalla de Mandos lo prueba y luego lo deja como estaba). */
+export interface InputSnapshot {
+  pitch: number
+  roll: number
+  yaw: number
+  throttle: number
+  trim: number
+  parkBrake: boolean
+  keyStick: number
+  lever: number
+}
 
 export class Input {
   readonly keys = new Set<string>()
@@ -87,10 +57,11 @@ export class Input {
   lookDY = 0
   wheel = 0
   dragging = false
+  /** se está mirando con la seta, la cruceta o un eje (la cámara de cabina no vuelve al frente) */
+  lookHeld = false
   private dragPx = 0
   private lockAsked = false
   private resync = false
-  gamepadName = ''
   /** hay entrada activa de cabeceo/alabeo/pedales (para la ayuda de pilotaje) */
   keyPitch = false
   keyRoll = false
@@ -102,9 +73,20 @@ export class Input {
   keyStick = 0
   private pitchHold = 0
   private lastPitchDir = 0
-  private gpThrottleSeen = false
-  private lastGpThrottle = -2
-  private gpSprayDown = false
+  /** última posición de la palanca de gas del mando (−1 = sin dato): solo manda cuando se mueve */
+  private lever = -1
+  /** freno de ruedas pedido ahora (0…1, sin el de parking) */
+  brake = 0
+  /**
+   * Valor 0…1 (o −1…1 en los ejes) de cada mando que se está usando ahora, por teclado o mando de
+   * juego. Lo pinta la pantalla de Mandos.
+   */
+  readonly active = new Map<CtlId, number>()
+  /**
+   * Pantalla de Mandos abierta: las acciones de un toque no se ejecutan, se le pasan a ella para
+   * enseñarlas (menos Esc / el botón de menú, que vuelve atrás).
+   */
+  test: ((id: CtlId) => void) | null = null
   /**
    * Mandos de realidad virtual (los rellena src/vr/Vr.ts mientras dura la sesión; null fuera de
    * ella): palanquitas como las de un mando de consola, gas por velocidad (−1…1), freno y prerrotador.
@@ -114,6 +96,7 @@ export class Input {
   private settings: Settings
   constructor(settings: Settings, el: HTMLElement) {
     this.settings = settings
+    initBindings(settings)
     window.addEventListener('keydown', (e) => {
       const target = e.target as HTMLElement | null
       // (F2 y F3 sí: no escriben nada y el foco suele quedarse en un interruptor del menú)
@@ -122,13 +105,19 @@ export class Input {
       // (con la lista abierta el foco está en la <option>, no en el <select>)
       const sel = target?.closest?.('select')
       if (sel && selectOpen(sel)) return
+      const ctls = keyCtls(e.code)
       if (!this.keys.has(e.code)) {
-        const a = ACTION_KEYS[e.code]
-        if (a) this.actions.push(a)
+        for (const id of ctls) {
+          if (CTL[id].kind !== 'press') continue
+          // (Tab, F4: los atiende su módulo; aquí solo se enseñan en la pantalla de Mandos)
+          if (this.test && id !== 'pause') this.test(id)
+          else if (!CTL[id].ext) this.actions.push(id as PressId)
+        }
       }
       this.keys.add(e.code)
-      // (F3 abre «buscar siguiente» en el navegador)
-      if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Backspace', 'F1', 'F2', 'F3'].includes(e.code)) e.preventDefault()
+      // sin lo que haría el navegador (desplazar la página, volver atrás, F3 «buscar siguiente»…);
+      // Tab sigue moviendo el foco por el menú (en vuelo lo para el multijugador)
+      if (ctls.length && e.code !== 'Tab' && e.code !== 'Escape') e.preventDefault()
     })
     window.addEventListener('keyup', (e) => this.keys.delete(e.code))
     window.addEventListener('blur', () => {
@@ -223,6 +212,11 @@ export class Input {
     return this.mouseStick && this.wheelThrottle
   }
 
+  /** se mira alrededor (ratón arrastrando, seta o eje): la cámara de cabina no vuelve sola al frente */
+  get looking(): boolean {
+    return this.dragging || this.lookHeld
+  }
+
   /** Acción pedida desde fuera del teclado (interruptores de la cabina pulsados con el ratón). */
   trigger(a: Action): void {
     this.actions.push(a)
@@ -240,22 +234,41 @@ export class Input {
     return r
   }
 
+  snapshot(): InputSnapshot {
+    const { pitch, roll, yaw, throttle, trim, parkBrake, keyStick, lever } = this
+    return { pitch, roll, yaw, throttle, trim, parkBrake, keyStick, lever }
+  }
+
+  restore(s: InputSnapshot): void {
+    Object.assign(this, s)
+    this.lookDX = this.lookDY = this.wheel = 0
+  }
+
+  /** ¿Está pulsada alguna tecla de este mando? */
+  private keyDown(id: CtlId): boolean {
+    for (const c of keysOf(id)) if (this.keys.has(c)) return true
+    return false
+  }
+
   /** Actualiza los mandos (dt en s) y los vuelca en `ctl`. */
   update(dt: number, ctl: Controls): void {
-    const k = this.keys
     const s = this.settings
     const inv = s.invertPitch ? -1 : 1
+    const pf = readPads()
+    const act = this.active
+    act.clear()
+    const kb = (id: CtlId): number => (this.keyDown(id) ? 1 : 0)
+    /** valor 0…1 de un mando de mantener: teclado o mando de juego */
+    const v = (id: CtlId): number => {
+      const x = Math.max(kb(id), pf.hold[id] ?? 0)
+      if (x > 0) act.set(id, x)
+      return x
+    }
 
-    // --- teclado: palanca con retorno suave al centro ---
-    let kp = 0
-    let kr = 0
-    let ky = 0
-    if (k.has('KeyS') || k.has('ArrowDown')) kp += 1 // tirar (atrás)
-    if (k.has('KeyW') || k.has('ArrowUp')) kp -= 1 // empujar
-    if (k.has('KeyD') || k.has('ArrowRight')) kr += 1
-    if (k.has('KeyA') || k.has('ArrowLeft')) kr -= 1
-    if (k.has('KeyE') || k.has('KeyX')) ky += 1
-    if (k.has('KeyQ') || k.has('KeyZ')) ky -= 1
+    // --- palanca con teclado (o botones del mando): retorno suave al centro ---
+    const kp = v('stickBack') - v('stickFwd') // + = tirar (atrás)
+    const kr = v('stickRight') - v('stickLeft')
+    const ky = v('yawRight') - v('yawLeft')
     const rate = (target: number, cur: number, up: number, down: number) => {
       const r = target !== 0 ? up : down
       const d = target - cur
@@ -265,12 +278,13 @@ export class Input {
     // compensada). En un autogiro la posición de palanca fija la velocidad, así
     // que soltar la tecla no debe devolverla al centro. Toques cortos = ajuste
     // fino; mantener pulsado = recorrido rápido (recogida). Inicio = centrar.
-    const fine = k.has('ShiftRight') || k.has('AltLeft') ? 0.4 : 1
+    const fine = v('fine') > 0.5 ? 0.4 : 1
     const dir = kp * inv
-    this.pitchHold = dir !== 0 && dir === this.lastPitchDir ? this.pitchHold + dt : 0
-    this.lastPitchDir = dir
+    const sdir = Math.sign(dir)
+    this.pitchHold = sdir !== 0 && sdir === this.lastPitchDir ? this.pitchHold + dt : 0
+    this.lastPitchDir = sdir
     this.keyStick = Math.max(-1, Math.min(1, this.keyStick + dir * keyPitchRate(this.pitchHold) * fine * dt))
-    if (k.has('Home') || k.has('Numpad5')) this.keyStick = rate(0, this.keyStick, 1.5, 1.5)
+    if (v('center') > 0.5) this.keyStick = rate(0, this.keyStick, 1.5, 1.5)
     let pitch = this.keyStick
     let roll = rate(kr * fine, this.roll, 1.6, 2.4)
     let yaw = rate(ky, this.yaw, 2.5, 3.0)
@@ -280,78 +294,91 @@ export class Input {
     this.analog = false
 
     // gas
-    if (k.has('KeyR') || k.has('PageUp') || k.has('ShiftLeft')) this.throttle = Math.min(1, this.throttle + dt * KEY_THROTTLE_RATE)
-    if (k.has('KeyF') || k.has('PageDown')) this.throttle = Math.max(0, this.throttle - dt * KEY_THROTTLE_RATE)
-    for (let i = 0; i <= 9; i++) if (k.has(`Digit${i}`)) this.throttle = i === 0 ? 1 : (i - 1) / 9
+    const kt = kb('throttleUp') - kb('throttleDown')
+    const pt = (pf.hold.throttleUp ?? 0) - (pf.hold.throttleDown ?? 0)
+    v('throttleUp')
+    v('throttleDown')
+    this.throttle = Math.max(0, Math.min(1, this.throttle + (kt * KEY_THROTTLE_RATE + pt * PAD_THROTTLE_RATE) * dt))
+    // 1…9 y 0: posiciones fijas (si esa tecla no se ha dado a otra cosa)
+    for (let i = 0; i <= 9; i++) {
+      const c = `Digit${i}`
+      if (this.keys.has(c) && !keyCtls(c).length) this.throttle = i === 0 ? 1 : (i - 1) / 9
+    }
     // compensador
-    if (k.has('KeyT')) this.trim = Math.max(-1, this.trim - dt * 0.35)
-    if (k.has('KeyG')) this.trim = Math.min(1, this.trim + dt * 0.35)
+    this.trim = Math.max(-1, Math.min(1, this.trim + (v('trimUp') - v('trimDown')) * dt * TRIM_RATE))
 
     // --- ratón como palanca ---
     if (this.mouseStick) {
-      const dz = (v: number) => (Math.abs(v) < 0.03 ? 0 : v)
+      const dz = (x: number) => (Math.abs(x) < 0.03 ? 0 : x)
       pitch = Math.max(-1, Math.min(1, dz(this.mouseY) * 1.6 * inv))
       roll = Math.max(-1, Math.min(1, dz(this.mouseX) * 1.6))
       this.analog = true
     }
 
-    // --- joystick / mando ---
-    const pads = navigator.getGamepads?.() ?? []
-    for (const gp of pads) {
-      if (!gp || !gp.connected) continue
-      this.gamepadName = gp.id
-      this.hasJoystick = true
-      const ax = (i: number) => (i >= 0 && i < gp.axes.length ? gp.axes[i] : 0)
-      const dz = (v: number, d = 0.06) => (Math.abs(v) < d ? 0 : (v - Math.sign(v) * d) / (1 - d))
-      const isStandard = gp.mapping === 'standard'
-      if (isStandard) {
-        // mando tipo Xbox: stick izq. = palanca, stick dcho. X = pedales, gatillos = gas
-        const p = dz(ax(1))
-        const r = dz(ax(0))
-        const y = dz(ax(2))
-        if (p || r) {
-          // el stick del mando se suma a la posición retenida (que hace de compensador)
-          pitch = Math.max(-1, Math.min(1, this.keyStick + expo(p) * inv))
-          roll = expo(r)
-          this.analog = true
-        }
-        if (y) yaw = expo(y)
-        const rt = gp.buttons[7]?.value ?? 0
-        const lt = gp.buttons[6]?.value ?? 0
-        this.throttle = Math.max(0, Math.min(1, this.throttle + (rt - lt) * dt * 0.6))
-        if (gp.buttons[0]?.pressed) ctl.prerotator = true
-        ctl.wheelBrake = Math.max(ctl.wheelBrake, gp.buttons[1]?.value ?? 0)
-        if (gp.buttons[4]?.pressed) this.trim = Math.max(-1, this.trim - dt * 0.35)
-        if (gp.buttons[5]?.pressed) this.trim = Math.min(1, this.trim + dt * 0.35)
-        // Y: fumigación (al pulsar, no mientras se mantiene)
-        const y3 = gp.buttons[3]?.pressed ?? false
-        if (y3 && !this.gpSprayDown) this.actions.push('spray')
-        this.gpSprayDown = y3
-      } else {
-        // joystick genérico (HOTAS): ejes configurables
-        const p = dz(ax(s.axisPitch), 0.03)
-        const r = dz(ax(s.axisRoll), 0.03)
-        const y = dz(ax(s.axisYaw), 0.08)
-        pitch = p * inv
-        roll = r
-        yaw = y
+    // --- ejes de los mandos de juego ---
+    this.hasJoystick = pf.count > 0
+    const ap = pf.axes.pitch
+    if (ap !== undefined) {
+      // el stick de un mando tipo Xbox se suma a la posición retenida (que hace de compensador); un
+      // joystick manda él (y lo retenido con el teclado queda como un desplazamiento)
+      if (!pf.std.pitch || ap) {
+        pitch = Math.max(-1, Math.min(1, this.keyStick + (pf.std.pitch ? expo(ap) : ap) * inv))
         this.analog = true
-        if (s.axisThrottle >= 0 && s.axisThrottle < gp.axes.length) {
-          const raw = ax(s.axisThrottle)
-          if (!this.gpThrottleSeen && this.lastGpThrottle !== -2 && Math.abs(raw - this.lastGpThrottle) > 0.02) this.gpThrottleSeen = true
-          this.lastGpThrottle = raw
-          if (this.gpThrottleSeen) this.throttle = s.invertThrottle ? (1 - raw) / 2 : (1 + raw) / 2
-        }
-        if (gp.buttons[0]?.pressed) ctl.wheelBrake = 1
-        if (gp.buttons[1]?.pressed) ctl.prerotator = true
       }
-      break
+      act.set('pitch', ap)
     }
+    const ar = pf.axes.roll
+    if (ar !== undefined) {
+      if (kr === 0 && (!pf.std.roll || ar)) {
+        roll = pf.std.roll ? expo(ar) : ar
+        this.analog = true
+      }
+      act.set('roll', ar)
+    }
+    const ay = pf.axes.yaw
+    if (ay !== undefined) {
+      if (ky === 0 && (!pf.std.yaw || ay)) yaw = pf.std.yaw ? expo(ay) : ay
+      act.set('yaw', ay)
+    }
+    // palanca de gas: manda cuando se mueve (si no, el teclado o los gatillos pueden cambiarlo)
+    const at = pf.axes.throttle
+    if (at !== undefined) {
+      if (this.lever < 0 || Math.abs(at - this.lever) > 0.004) {
+        this.throttle = at
+        this.lever = at
+      }
+      act.set('throttle', at)
+    }
+    const ab = pf.axes.brake ?? 0
+    if (pf.axes.brake !== undefined) act.set('brake', ab)
+    this.brake = Math.max(v('brakes'), ab)
+
+    // mirar alrededor con la seta, la cruceta o un eje
+    const lx = Math.max(-1, Math.min(1, (pf.axes.lookX ?? 0) + v('lookRight') - v('lookLeft')))
+    const ly = Math.max(-1, Math.min(1, (pf.axes.lookY ?? 0) + v('lookUp') - v('lookDown')))
+    if (pf.axes.lookX) act.set('lookX', pf.axes.lookX)
+    if (pf.axes.lookY) act.set('lookY', pf.axes.lookY)
+    this.lookHeld = lx !== 0 || ly !== 0
+    if (!this.test) {
+      this.lookDX += lx * LOOK_RATE * dt
+      this.lookDY -= ly * LOOK_RATE * dt
+    }
+
+    // acciones de un toque desde el mando
+    for (const id of pf.edges) {
+      if (this.test && id !== 'pause') this.test(id)
+      else this.actions.push(id as PressId)
+    }
+    // (las de un toque pulsadas ahora, para la pantalla de Mandos)
+    for (const id of Object.keys(pf.hold) as CtlId[]) if (CTL[id].kind === 'press') act.set(id, pf.hold[id]!)
+    for (const c of this.keys) for (const id of keyCtls(c)) if (CTL[id].kind === 'press') act.set(id, 1)
+    v('prerotator')
+    v('ptt')
 
     // --- mandos de realidad virtual: igual que el mando de consola ---
     const x = this.xr
     if (x) {
-      const dz = (v: number, d = 0.1) => (Math.abs(v) < d ? 0 : (v - Math.sign(v) * d) / (1 - d))
+      const dz = (n: number, d = 0.1) => (Math.abs(n) < d ? 0 : (n - Math.sign(n) * d) / (1 - d))
       const p = dz(x.pitch)
       const r = dz(x.roll)
       const y = dz(x.yaw)
@@ -361,9 +388,9 @@ export class Input {
         this.analog = true
       }
       if (y) yaw = expo(y)
-      this.throttle = Math.max(0, Math.min(1, this.throttle + dz(x.throttle, 0.15) * dt * 0.6))
+      this.throttle = Math.max(0, Math.min(1, this.throttle + dz(x.throttle, 0.15) * dt * PAD_THROTTLE_RATE))
       if (x.prerotator) ctl.prerotator = true
-      ctl.wheelBrake = Math.max(ctl.wheelBrake, x.brake)
+      this.brake = Math.max(this.brake, x.brake)
     }
 
     this.pitch = pitch
@@ -375,8 +402,8 @@ export class Input {
     ctl.yaw = yaw
     ctl.throttle = this.throttle
     ctl.trim = this.trim
-    ctl.prerotator = ctl.prerotator || k.has('KeyP')
-    ctl.wheelBrake = Math.max(ctl.wheelBrake, k.has('Space') ? 1 : 0, this.parkBrake ? 1 : 0)
+    ctl.prerotator = ctl.prerotator || (act.get('prerotator') ?? 0) > 0.5
+    ctl.wheelBrake = Math.max(ctl.wheelBrake, this.brake, this.parkBrake ? 1 : 0)
   }
 }
 

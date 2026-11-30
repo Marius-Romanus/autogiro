@@ -17,7 +17,7 @@
     <div id="topbar">
       <div id="brand">AUTOGIRO</div>
       <div id="status"></div>
-      <button id="btn-guide" type="button" aria-pressed="true" title="Guía de pilotaje (J)" data-i18n-attr="title:guide.title"><span data-i18n="guide.label">Guía</span><kbd>J</kbd></button>
+      <button id="btn-guide" type="button" aria-pressed="true" title="Guía de pilotaje (G)" data-i18n-attr="title:guide.title"><span data-i18n="guide.label">Guía</span><kbd data-i18n="kbd.guide">G</kbd></button>
       <button id="btn-hud" class="on" type="button" aria-pressed="true" title="Relojes en pantalla (I): en cabina y en las vistas exteriores se recuerdan por separado" data-i18n-attr="title:hudBtn.title"><span data-i18n="hudBtn.label">Relojes</span><kbd>I</kbd></button>
       <button id="btn-lights" type="button" aria-pressed="false" title="Luces exteriores (L)" data-i18n-attr="title:lights.title"><span class="lamp" aria-hidden="true"></span><span data-i18n="lights.label">Luces</span><kbd>L</kbd></button>
     </div>
@@ -26,39 +26,16 @@
 
     <!-- guía de pilotaje lateral: el contenido lo pone src/hud/Guide.ts según la fase -->
     <div id="tips" class="card hidden">
-      <button class="close" type="button" aria-label="Ocultar guía (J)" data-i18n-attr="aria-label:guide.title">×</button>
+      <button class="close" type="button" aria-label="Ocultar guía (G)" data-i18n-attr="aria-label:guide.title">×</button>
       <div class="guide-body"></div>
     </div>
 
     <div id="help" class="card hidden">
       <button class="close" data-close="help" aria-label="Cerrar" data-i18n-attr="aria-label:common.close">×</button>
       <h3 data-i18n="help.title">Mandos</h3>
-      <div class="keys" data-i18n="help.keys">
-        <div><kbd>W</kbd><kbd>S</kbd> / <kbd>↑</kbd><kbd>↓</kbd></div><div>Palanca adelante / atrás (mantiene la posición; <kbd>Inicio</kbd> centra)</div>
-        <div><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd></div><div>Palanca izquierda / derecha</div>
-        <div><kbd>Q</kbd><kbd>E</kbd> (<kbd>Z</kbd><kbd>X</kbd>)</div><div>Pedales (timón y rueda de morro)</div>
-        <div><kbd>R</kbd><kbd>F</kbd> · <kbd>1</kbd>…<kbd>0</kbd></div><div>Gas (− / +) · posiciones fijas</div>
-        <div><kbd>T</kbd><kbd>G</kbd></div><div>Compensador (morro abajo / arriba)</div>
-        <div><kbd>P</kbd> (mantener)</div><div>Prerrotador</div>
-        <div><kbd>B</kbd></div><div>Freno de rotor</div>
-        <div><kbd>Espacio</kbd> · <kbd>O</kbd></div><div>Frenos de ruedas · freno de parking</div>
-        <div><kbd>M</kbd></div><div>Motor encendido / apagado</div>
-        <div><kbd>F2</kbd></div><div>Simulacro de fallo de motor: el instructor quita gas (otra vez <kbd>F2</kbd>, motor y al aire); con fallos reales en el menú, un fallo</div>
-        <div><kbd>L</kbd></div><div>Luces exteriores (navegación, destellos y aterrizaje)</div>
-        <div><kbd>U</kbd></div><div>Fumigación (Gyro Tractor): abrir o cerrar el paso de las barras</div>
-        <div><kbd>Y</kbd></div><div>Tren: el anfibio (con flotadores anfibios) se sube para el agua; el retráctil (Sigilo) se sube en vuelo para ir más rápido</div>
-        <div><kbd>Tab</kbd></div><div>Etiquetas y flechas de los demás pilotos (multijugador)</div>
-        <div><kbd>º</kbd> (mantener)</div><div>Hablar por la radio de voz (multijugador, con la radio activada; la tecla a la izquierda del 1)</div>
-        <div><kbd>C</kbd> · <kbd>V</kbd></div><div>Cambiar cámara · mirar atrás</div>
-        <div>Ratón (arrastrar) · rueda</div><div>Mirar alrededor · zoom</div>
-        <div><kbd>K</kbd> · botón central</div><div>Ratón como palanca · en ese modo, rueda = zoom / gas</div>
-        <div><kbd>J</kbd></div><div>Guía de pilotaje lateral (despegue, vuelo y aterrizaje)</div>
-        <div><kbd>I</kbd> · <kbd>H</kbd></div><div>Mostrar u ocultar los relojes en pantalla (en cabina y fuera, por separado) · esta ayuda</div>
-        <div><kbd>F3</kbd></div><div>Telemetría de rendimiento (FPS, CPU, GPU, memoria)</div>
-        <div><kbd>F4</kbd></div><div>Repetición del vuelo: <kbd>Espacio</kbd> pausa, <kbd>←</kbd><kbd>→</kbd> saltar, <kbd>J</kbd> cámara lenta, <kbd>C</kbd> cámara; traza en GPX y KML</div>
-        <div><kbd>Retroceso</kbd> · <kbd>Esc</kbd></div><div>Reiniciar · menú</div>
-      </div>
-      <p class="muted" data-i18n="help.pad">Mando tipo Xbox: stick izquierdo = palanca, stick derecho = pedales, gatillos = gas, A = prerrotador, B = frenos, LB/RB = compensador, Y = fumigación, X = radio (mantener). Joystick: ejes y botón de radio configurables en el menú.</p>
+      <!-- teclas y botones: los pone src/menu/controlsMenu.ts según las asignaciones (Menú › Mandos) -->
+      <div class="keys"></div>
+      <p class="muted"></p>
     </div>
 
     <div id="loading" class="hidden">
@@ -137,7 +114,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-dasharray="3.1 3.18" /><circle cx="12" cy="12" r="6.2" fill="none" stroke="currentColor" stroke-width="2" /><circle cx="12" cy="12" r="2.2" fill="currentColor" /></svg>
             <span data-i18n="menu.settings">Ajustes</span>
           </button>
-          <button type="button" class="m-icon" id="btn-help" title="Mandos (H)" data-i18n-attr="title:menu.controlsTitle">
+          <button type="button" class="m-icon" id="btn-help" data-screen="controls" title="Mandos: teclas y mandos de juego" data-i18n-attr="title:menu.controlsTitle">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="6" width="19" height="12" rx="2" /><path d="M6 10h1M9.5 10h1M13 10h1M16.5 10h1M6 14h1M8.5 14h7M17 14h1" /></svg>
             <span data-i18n="menu.controls">Mandos</span>
           </button>
@@ -151,6 +128,11 @@
             <div class="pane-head"><span class="m-kicker" data-i18n="menu.step1">Paso 1 de 4</span><h2 data-i18n="menu.pickAircraft">Elige el aparato</h2></div>
             <select id="aircraft" class="m-src" aria-hidden="true" tabindex="-1"></select>
             <div id="acCards" class="ac-cards" data-for="aircraft"></div>
+            <!-- colores de catálogo del fabricante (src/aircraft/liveries.ts): solo en los aparatos que los tienen -->
+            <div class="m-row m-livery" id="liveryRow" hidden>
+              <span><b data-i18n="menu.liveryT">Color</b><small id="liveryNote"></small></span>
+              <div id="liverySwatches" class="lv-swatches"></div>
+            </div>
             <label class="m-row">
               <span><b data-i18n="menu.passengerT">Con pasajero</b><small id="passengerNote"></small></span>
               <span class="m-sw"><input id="passenger" type="checkbox" /><i></i></span>
@@ -363,6 +345,10 @@
                 </select>
               </div>
               <label class="m-row">
+                <span><b data-i18n="menu.airTrafficVoiceT">Voces en la radio</b><small data-i18n="menu.airTrafficVoiceD">Las llamadas del tráfico aéreo también se oyen, con sonido de radio, en el idioma del juego. La voz se baja una vez (~80 MB)</small></span>
+                <span class="m-sw"><input id="airTrafficVoice" type="checkbox" /><i></i></span>
+              </label>
+              <label class="m-row">
                 <span><b data-i18n="menu.powerT">Tendidos eléctricos</b><small data-i18n="menu.powerD">Torres y cables de alta, media y baja tensión de OpenStreetMap; se choca con ellos</small></span>
                 <span class="m-sw"><input id="power" type="checkbox" /><i></i></span>
               </label>
@@ -483,29 +469,31 @@
           <section class="m-group">
             <h3 data-i18n="menu.soundT">Sonido</h3>
             <div class="m-field">
-              <label for="volume"><span data-i18n="menu.volume">Volumen</span> <output id="volOut"></output></label>
+              <label for="volume"><span data-i18n="menu.volume">Volumen general</span> <output id="volOut"></output></label>
               <input id="volume" type="range" min="0" max="1" step="0.05" />
             </div>
-          </section>
-          <section class="m-group">
-            <h3><span>Joystick / HOTAS</span> <small id="padName" class="m-pad"></small></h3>
-            <div class="m-axes">
-              <div class="m-axis"><label for="axisPitch" data-i18n="menu.axisPitch">Eje cabeceo</label><input id="axisPitch" type="number" min="-1" max="9" /><span class="m-abar"><i id="axBarPitch"></i></span></div>
-              <div class="m-axis"><label for="axisRoll" data-i18n="menu.axisRoll">Eje alabeo</label><input id="axisRoll" type="number" min="-1" max="9" /><span class="m-abar"><i id="axBarRoll"></i></span></div>
-              <div class="m-axis"><label for="axisYaw" data-i18n="menu.axisYaw">Eje pedales</label><input id="axisYaw" type="number" min="-1" max="9" /><span class="m-abar"><i id="axBarYaw"></i></span></div>
-              <div class="m-axis"><label for="axisThrottle" data-i18n="menu.axisThrottle">Eje gas</label><input id="axisThrottle" type="number" min="-1" max="9" /><span class="m-abar"><i id="axBarThrottle"></i></span></div>
+            <div class="m-field">
+              <label for="volEngine"><span data-i18n="menu.volEngine">Motor y hélice</span> <output id="volEngineOut"></output></label>
+              <input id="volEngine" type="range" min="0" max="1" step="0.05" />
             </div>
-            <label class="m-row">
-              <span><b data-i18n="menu.invertThrottle">Invertir eje de gas</b></span>
-              <span class="m-sw"><input id="invertThrottle" type="checkbox" /><i></i></span>
-            </label>
-            <div id="axesLive" class="m-mono"></div>
+            <div class="m-field">
+              <label for="volRotor"><span data-i18n="menu.volRotor">Rotor</span> <output id="volRotorOut"></output></label>
+              <input id="volRotor" type="range" min="0" max="1" step="0.05" />
+            </div>
+            <div class="m-field">
+              <label for="volAmbient"><span data-i18n="menu.volAmbient">Viento, rodadura y lluvia</span> <output id="volAmbientOut"></output></label>
+              <input id="volAmbient" type="range" min="0" max="1" step="0.05" />
+            </div>
+            <div class="m-field">
+              <label for="volTraffic"><span data-i18n="menu.volTraffic">Tráfico aéreo</span> <output id="volTrafficOut"></output></label>
+              <input id="volTraffic" type="range" min="0" max="1" step="0.05" />
+            </div>
           </section>
         </div>
       </main>
 
       <footer class="m-foot">
-        <span class="m-keys" data-i18n="menu.footer"><kbd>H</kbd> mandos · <kbd>Esc</kbd> este menú · <kbd>C</kbd> cámaras</span>
+        <span class="m-keys" data-i18n="menu.footer"><kbd>{key:help}</kbd> mandos · <kbd>Esc</kbd> este menú · <kbd>{key:camera}</kbd> cámaras</span>
         <span class="m-credit" data-i18n="menu.credit">Hecho con ❤️ por <a href="https://creativecode.es/" target="_blank" rel="noopener noreferrer"><strong>Mario</strong></a> · <a href="https://ko-fi.com/mario_creativecode" target="_blank" rel="noopener noreferrer">☕ Invítame a un café</a></span>
         <a class="m-blog" href="https://creativecode.es/" target="_blank" rel="noopener noreferrer" data-i18n="menu.blog">Más proyectos en <b>creativecode.es</b> <span aria-hidden="true">↗</span></a>
         <span id="menuVersion" class="m-ver"></span>

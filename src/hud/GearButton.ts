@@ -1,4 +1,4 @@
-// Botón «Tren» de la barra superior (tecla Y), como el de las luces: solo aparece con un aparato cuyo
+// Botón «Tren» de la barra superior (tecla T, o la del mando «gear» en Menú › Mandos), como el de las luces: solo aparece con un aparato cuyo
 // tren se recoge de verdad, y su luz dice dónde está, con los colores del indicador del panel (Hud.ts):
 // verde abajo, ámbar parpadeando mientras se mueve, azul arriba.
 //
@@ -10,6 +10,7 @@
 // ninguna fuente dice que se recoja; el retráctil era el del CarterCopter, su demostrador anterior.
 
 import { addStrings, onLangChange, t } from '../i18n.ts'
+import { keyHint, onBindingsChange } from '../input/bindings.ts'
 import './gearButton.css'
 
 export type GearKind = 'amphib' | 'retract'
@@ -17,16 +18,16 @@ type GearState = 'down' | 'up' | 'moving'
 
 addStrings('es', {
   'gearBtn.label': 'Tren',
-  'gearBtn.amphib': 'Tren anfibio (Y): arriba para el agua, abajo para tomar en tierra',
-  'gearBtn.retract': 'Tren retráctil (Y): se sube en vuelo para ir más rápido y se baja para tomar',
+  'gearBtn.amphib': 'Tren anfibio ({key:gear}): arriba para el agua, abajo para tomar en tierra',
+  'gearBtn.retract': 'Tren retráctil ({key:gear}): se sube en vuelo para ir más rápido y se baja para tomar',
   'gearBtn.down': 'Ahora abajo',
   'gearBtn.up': 'Ahora arriba',
   'gearBtn.moving': 'Moviéndose',
 })
 addStrings('en', {
   'gearBtn.label': 'Gear',
-  'gearBtn.amphib': 'Amphibious gear (Y): up for water, down to land on the ground',
-  'gearBtn.retract': 'Retractable gear (Y): raise it in flight to go faster, lower it to land',
+  'gearBtn.amphib': 'Amphibious gear ({key:gear}): up for water, down to land on the ground',
+  'gearBtn.retract': 'Retractable gear ({key:gear}): raise it in flight to go faster, lower it to land',
   'gearBtn.down': 'Now down',
   'gearBtn.up': 'Now up',
   'gearBtn.moving': 'In transit',
@@ -44,7 +45,7 @@ export class GearButton {
     b.type = 'button'
     b.className = 'hidden'
     b.setAttribute('aria-pressed', 'true')
-    b.innerHTML = '<span class="lamp" aria-hidden="true"></span><span class="label"></span><kbd>Y</kbd>'
+    b.innerHTML = '<span class="lamp" aria-hidden="true"></span><span class="label"></span><kbd></kbd>'
     // sin foco tras el clic: si no, Espacio (frenos) volvería a pulsar el botón
     b.addEventListener('mousedown', (e) => e.preventDefault())
     this.btn = b
@@ -53,6 +54,7 @@ export class GearButton {
     else document.getElementById('topbar')?.appendChild(b)
     this.relabel()
     onLangChange(() => this.relabel())
+    onBindingsChange(() => this.relabel())
   }
 
   /** El botón (main.ts le pone el clic). */
@@ -82,6 +84,7 @@ export class GearButton {
   /** Textos en el idioma de la interfaz. */
   private relabel(): void {
     ;(this.btn.querySelector('.label') as HTMLElement).textContent = t('gearBtn.label')
+    ;(this.btn.querySelector('kbd') as HTMLElement).textContent = keyHint('gear')
     this.btn.title = this.kind ? `${t(`gearBtn.${this.kind}`)} · ${t(`gearBtn.${this.state ?? 'down'}`)}` : ''
   }
 }

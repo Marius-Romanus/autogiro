@@ -28,6 +28,15 @@ export interface SoundState {
   voice?: { cylinders: number; gear: number; propBlades: number; rotorBlades: number; rpmMax: number; rotorRpm: number }
 }
 
+/**
+ * Canales con volumen propio (Ajustes › Sonido), todos detrás del volumen general: el motor y la
+ * hélice (y el prerrotador, que lo mueve el motor), el batir del rotor, el entorno (viento,
+ * rodadura y lluvia), el tráfico (coches y aparatos ajenos) y las voces de radio del tráfico aéreo.
+ * Los avisos, golpes y el ruido de un accidente van directos al general.
+ */
+export type SoundBus = 'engine' | 'rotor' | 'ambient' | 'traffic' | 'radio'
+const BUSES: SoundBus[] = ['engine', 'rotor', 'ambient', 'traffic', 'radio']
+
 const ROTAX_VOICE = { cylinders: 4, gear: 2.43, propBlades: 3, rotorBlades: 2, rpmMax: 5500, rotorRpm: 380 }
 
 export class Sound {
@@ -43,6 +52,9 @@ export class Sound {
   private t = 0
   private lastFiring = 1
   volume = 0.8
+  /** volumen de cada canal 0..1 (multiplica al general) */
+  readonly mix: Record<SoundBus, number> = { engine: 1, rotor: 1, ambient: 1, traffic: 1, radio: 1 }
+  private buses = new Map<SoundBus, { ctx: AudioContext; node: GainNode }>()
 
   start(): void {
     if (this.ctx) {
@@ -57,6 +69,15 @@ export class Sound {
     comp.threshold.value = -14
     comp.ratio.value = 4
     this.master.connect(comp).connect(ctx.destination)
+    for (const b of BUSES) {
+      const g = ctx.createGain()
+      g.gain.value = this.mix[b]
+      g.connect(this.master)
+      this.buses.set(b, { ctx, node: g })
+    }
+    const engBus = this.buses.get('engine')!.node
+    const rotorBus = this.buses.get('rotor')!.node
+    const ambBus = this.buses.get('ambient')!.node
 
     const noise = makeNoise(ctx)
 
@@ -76,12 +97,12 @@ export class Sound {
     o2g.gain.value = 0.35
     osc1.connect(shaper)
     osc2.connect(o2g).connect(shaper)
-    shaper.connect(lp).connect(gain).connect(this.master)
+    shaper.connect(lp).connect(gain).connect(engBus)
     const prop = ctx.createOscillator()
     prop.type = 'triangle'
     const propGain = ctx.createGain()
     propGain.gain.value = 0
-    prop.connect(propGain).connect(this.master)
+    prop.connect(propGain).connect(engBus)
     const noiseSrc = ctx.createBufferSource()
     noiseSrc.buffer = noise
     noiseSrc.loop = true
@@ -90,7 +111,7 @@ export class Sound {
     noiseBp.Q.value = 1.2
     const noiseGain = ctx.createGain()
     noiseGain.gain.value = 0
-    noiseSrc.connect(noiseBp).connect(noiseGain).connect(this.master)
+    noiseSrc.connect(noiseBp).connect(noiseGain).connect(engBus)
     osc1.start()
     osc2.start()
     prop.start()
@@ -115,7 +136,7 @@ export class Sound {
     const lfoGain = ctx.createGain()
     lfoGain.gain.value = 0.5
     lfo.connect(lfoGain).connect(mod.gain)
-    rSrc.connect(bp).connect(mod).connect(rGain).connect(this.master)
+    rSrc.connect(bp).connect(mod).connect(rGain).connect(rotorBus)
     const thump = ctx.createOscillator()
     thump.type = 'sine'
     thump.frequency.value = 45
@@ -124,7 +145,7 @@ export class Sound {
     const thumpMod = ctx.createGain()
     thumpMod.gain.value = 0
     lfoGain.connect(thumpMod.gain)
-    thump.connect(thumpMod).connect(thumpGain).connect(this.master)
+    thump.connect(thumpMod).connect(thumpGain).connect(rotorBus)
     rSrc.start()
     lfo.start()
     thump.start()
@@ -138,7 +159,7 @@ export class Sound {
     wlp.type = 'lowpass'
     const wGain = ctx.createGain()
     wGain.gain.value = 0
-    wSrc.connect(wlp).connect(wGain).connect(this.master)
+    wSrc.connect(wlp).connect(wGain).connect(ambBus)
     wSrc.start()
     this.wind = { gain: wGain, lp: wlp }
 
@@ -152,7 +173,7 @@ export class Sound {
     tlp.frequency.value = 180
     const tGain = ctx.createGain()
     tGain.gain.value = 0
-    tSrc.connect(tlp).connect(tGain).connect(this.master)
+    tSrc.connect(tlp).connect(tGain).connect(ambBus)
     tSrc.start()
     this.tire = { gain: tGain }
 
@@ -164,7 +185,7 @@ export class Sound {
     const plp = ctx.createBiquadFilter()
     plp.type = 'lowpass'
     plp.frequency.value = 900
-    pOsc.connect(plp).connect(pGain).connect(this.master)
+    pOsc.connect(plp).connect(pGain).connect(engBus)
     pOsc.start()
     this.pre = { osc: pOsc, gain: pGain }
 
@@ -200,14 +221,28 @@ export class Sound {
     return this.ctx ? { ctx: this.ctx, node: this.master } : null
   }
 
+  /** Salida de un canal (siempre el mismo objeto: quien la guarde puede compararla). */
+  bus(b: SoundBus): { ctx: AudioContext; node: AudioNode } | null {
+    return this.buses.get(b) ?? null
+  }
+
+  /** Aplica el volumen general y el de cada canal (también con el juego en pausa). */
+  private applyMix(): void {
+    const ctx = this.ctx
+    if (!ctx) return
+    const now = ctx.currentTime
+    this.master.gain.setTargetAtTime(this.volume, now, 0.1)
+    for (const [b, { node }] of this.buses) node.gain.setTargetAtTime(this.mix[b], now, 0.1)
+  }
+
   update(s: SoundState, dt: number): void {
     const ctx = this.ctx
     if (!ctx || ctx.state !== 'running') return
+    this.applyMix()
     this.t += dt
     const now = ctx.currentTime
     const k = 0.06 // constante de suavizado (s)
     const set = (p: AudioParam, v: number) => p.setTargetAtTime(v, now, k)
-    this.master.gain.setTargetAtTime(this.volume, now, 0.1)
     const distAtt = s.cockpit ? 1 : 1 / (1 + Math.max(0, s.distance - 8) / 25)
 
     // motor

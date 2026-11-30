@@ -219,10 +219,15 @@ autogiro no se pilota como un avión ni como un helicóptero.
 Todos menos los monoplazas (Sport Copter, Gyro Tractor, WA-116 y Cierva C.6bis) se pueden llevar solos o con pasajero, y cada uno tiene sus pesos, su motor, su rotor y su
 cola: no vuelan igual.
 
+**Colores.** Los aparatos cuyo fabricante publica sus colores se pueden pintar con ellos desde el menú: los
+trece de ELA para el Cougar y el Scorpion y los ocho del Eclipse (brillantes, metalizados y mates), el blanco,
+rojo y amarillo de serie de AutoGyro para el Calidus y el Cavalon, los cinco del MT-03 de 2007 y los del
+DTA J-RO. Tus amigos te ven con el tuyo. Los históricos van con la librea de su museo.
+
 **Con flotadores.** Los aparatos que han volado de verdad con flotadores tienen la opción en el menú: el
 Cavalon (el «Cavalon Amphib» de AutoGyro) y el MT-03 (con el juego anfibio de la casa). Flotan, navegan
 con los timones de agua, despegan corriendo sobre el redán y llevan ruedas que suben y bajan con la tecla
-<kbd>Y</kbd>: arriba para el agua, abajo para tomar en tierra (con ellas fuera, en el agua vuelca). El
+<kbd>T</kbd>: arriba para el agua, abajo para tomar en tierra (con ellas fuera, en el agua vuelca). El
 Wilford los lleva de serie y no tiene ruedas. En el menú, «Salida» tiene salidas posadas en el agua: el Mar
 Menor, el embalse de San Juan, la bahía de Palma, el lago de Sanabria, Lake Hood (Alaska), el puerto de
 Vancouver, el lago de Como y la laguna de Malé.
@@ -320,7 +325,7 @@ Para tomar: aproximación a 80–90 km/h y, a unos 6–8 m del suelo, tira de pa
 | `A` `D` / `←` `→` | Palanca izquierda / derecha |
 | `Q` `E` | Pedales (timón y rueda de morro) |
 | `R` `F`, `1`…`0` | Gas |
-| `T` `G` | Compensador |
+| `Y` `H` | Compensador (morro abajo / arriba) |
 | `P` (mantener) | Prerrotador |
 | `B` | Freno de rotor |
 | `Espacio` / `O` | Frenos / freno de parking |
@@ -328,23 +333,33 @@ Para tomar: aproximación a 80–90 km/h y, a unos 6–8 m del suelo, tira de pa
 | `F2` | Simulacro de fallo de motor (el instructor quita gas) o, con fallos reales, un fallo |
 | `L` | Luces |
 | `U` | Fumigar (Gyro Tractor) |
-| `Y` | Tren anfibio arriba o abajo (con flotadores anfibios) |
-| `J` | Guía de pilotaje lateral (despegue, vuelo y aterrizaje); también con el botón «Guía» |
+| `T` | Tren: el anfibio (con flotadores anfibios) y el retráctil del Sigilo |
+| `G` | Guía de pilotaje lateral (despegue, vuelo y aterrizaje); también con el botón «Guía» |
 | `C` / `V` | Cambiar de cámara / mirar atrás |
 | Ratón (arrastrar, rueda) | Mirar, zoom |
 | `K` | Ratón como palanca |
 | `Intro` | Chat (en multijugador) |
 | `º` (mantener) | Hablar por la radio (en multijugador, con la radio activada; la tecla a la izquierda del 1) |
-| `I` / `H` / `Esc` / `Retroceso` | Instrumentos / ayuda / menú / reiniciar |
+| `I` / `F1` / `Esc` / `Retroceso` | Instrumentos / ayuda / menú / reiniciar |
 | `F3` | Telemetría de rendimiento (FPS, CPU, GPU y memoria) |
 | `F8` | Realidad virtual: recentrar la vista |
 | `F4` | Repetición del vuelo (al salir, `Espacio` para seguir volando) |
 | En la repetición | `Espacio` pausa · `←` `→` saltar 5 s · `,` `.` fotograma a fotograma · `↑` `↓` velocidad · `J` cámara lenta · `C` cámara · `B` ocultar la barra · `Esc` salir |
 | `F11` | Pantalla completa |
 
-**Mando tipo Xbox:** stick izquierdo = palanca, stick derecho = pedales, gatillos = gas,
-A = prerrotador, B = frenos, X = radio (mantener). **Joystick o HOTAS:** los ejes y el botón de radio se
-configuran en el menú y se ven en vivo.
+**Todas las teclas y los botones del mando se cambian en *Menú › Mandos*:** pulsas la tecla o el botón
+(o mueves el eje) y queda puesto, cada eje se puede invertir, cada mando conectado se ve en vivo (qué
+eje se mueve, qué botón se pulsa y qué hace) y, al activar «Probar», un ELA 10 Eclipse hace lo que mandas: si
+empujas la palanca, cabecea hacia abajo; si frenas, lo pone. «Configurar paso a paso» te pide los mandos uno a uno
+y vale para cualquier joystick, aunque el navegador no sepa cuál es cada botón.
+
+Algunos joysticks tienen más de 32 botones (en el WINWING URSA MINOR el gatillo es el 37): el navegador
+solo ve los 32 primeros; la app de escritorio para Windows los lee todos.
+
+**Mando tipo Xbox**, de serie: stick izquierdo = palanca, stick derecho = pedales, gatillos = gas,
+A = prerrotador, B = frenos, X = radio (mantener), Y = freno de parking, LB/RB = compensador,
+View = cámara, Menu = menú, cruceta = mirar. **Joystick**, de serie: la palanca en X/Y, los pedales en el
+giro del puño, el gas en el deslizador, el gatillo frena, el botón 2 es el prerrotador y la seta mira.
 
 La **ayuda al pilotaje** (activada de serie) hace con la mano lo que un piloto hace sin pensar:
 amortigua las oscilaciones de cabeceo, nivela las alas y modera la recogida al tomar. No cambia la
@@ -510,6 +525,10 @@ si te gusta, [invítame a un café en Ko-fi](https://ko-fi.com/mario_creativecod
   búsqueda de lugares © colaboradores de OpenStreetMap (OpenFreeMap y [Nominatim](https://nominatim.openstreetmap.org)).
 - Tiempo real: datos meteorológicos de [Open-Meteo.com](https://open-meteo.com/)
   ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es)).
+- Voces de la radio del tráfico aéreo: modelos de [Piper](https://huggingface.co/rhasspy/piper-voices)
+  `es_ES-sharvard` (corpus Sharvard, [Universidad de Edimburgo](https://datashare.ed.ac.uk/handle/10283/574),
+  CC BY 3.0) y `en_US-libritts_r` ([LibriTTS-R](https://www.openslr.org/141/), CC BY 4.0), con
+  [ONNX Runtime Web](https://onnxruntime.ai).
 - [3d-tiles-renderer](https://github.com/NASA-AMMOS/3DTilesRendererJS) (NASA-AMMOS),
   [three-geospatial](https://github.com/takram-design-engineering/three-geospatial) (takram) para
   atmósfera y nubes, [Three.js](https://threejs.org), [Rapier](https://rapier.rs) y [Tauri](https://tauri.app),
@@ -767,9 +786,14 @@ like an aeroplane nor like a helicopter.
 All but the single-seaters (Sport Copter, Gyro Tractor, WA-116 and Cierva C.6bis) can be flown solo or with a passenger, and each one has its own weights, engine, rotor
 and tail: they don't fly the same.
 
+**Colours.** Types whose maker publishes its colours can be painted in them from the menu: ELA's thirteen
+for the Cougar and the Scorpion and eight for the Eclipse (gloss, metallic and matte), AutoGyro's standard
+white, red and yellow for the Calidus and the Cavalon, the five of the 2007 MT-03 and those of the DTA J-RO.
+Your friends see you in yours. The historic ones wear their museum livery.
+
 **On floats.** The types that really flew on floats have the option in the menu: the Cavalon (AutoGyro's
 "Cavalon Amphib") and the MT-03 (with the maker's amphibious kit). They float, steer with water rudders,
-take off running on the step and carry wheels that go up and down with the <kbd>Y</kbd> key: up for water,
+take off running on the step and carry wheels that go up and down with the <kbd>T</kbd> key: up for water,
 down to land ashore (with them out, it flips on the water). The Wilford has floats as standard and no
 wheels. Under "Departure" there are departures afloat: the Mar Menor, the San Juan reservoir, the Bay of
 Palma, Lake Sanabria, Lake Hood (Alaska), Vancouver harbour, Lake Como and the Malé lagoon.
@@ -868,7 +892,7 @@ To land: approach at 80–90 km/h and, about 6–8 m above the ground, pull the 
 | `A` `D` / `←` `→` | Stick left / right |
 | `Q` `E` | Pedals (rudder and nose wheel) |
 | `R` `F`, `1`…`0` | Throttle |
-| `T` `G` | Trim |
+| `Y` `H` | Trim (nose down / up) |
 | `P` (hold) | Pre-rotator |
 | `B` | Rotor brake |
 | `Space` / `O` | Brakes / parking brake |
@@ -876,23 +900,33 @@ To land: approach at 80–90 km/h and, about 6–8 m above the ground, pull the 
 | `F2` | Practice engine failure (the instructor closes the throttle) or, with real failures, a failure |
 | `L` | Lights |
 | `U` | Crop spraying (Gyro Tractor) |
-| `Y` | Amphibious gear up or down (amphibious floats) |
-| `J` | Side flying guide (takeoff, flight and landing); also the «Guide» button |
+| `T` | Landing gear: the amphibious one (amphibious floats) and the Sigilo's retractable one |
+| `G` | Side flying guide (takeoff, flight and landing); also the «Guide» button |
 | `C` / `V` | Change camera / look back |
 | Mouse (drag, wheel) | Look around, zoom |
 | `K` | Mouse as stick |
 | `Enter` | Chat (multiplayer) |
 | `` ` `` (hold) | Talk on the radio (multiplayer, with the radio on; the key left of 1) |
-| `I` / `H` / `Esc` / `Backspace` | Instruments / help / menu / restart |
+| `I` / `F1` / `Esc` / `Backspace` | Instruments / help / menu / restart |
 | `F3` | Performance telemetry (FPS, CPU, GPU and memory) |
 | `F8` | Virtual reality: recentre the view |
 | `F4` | Flight replay (when you leave it, `Space` to keep flying) |
 | In the replay | `Space` pause · `←` `→` skip 5 s · `,` `.` frame by frame · `↑` `↓` speed · `J` slow motion · `C` camera · `B` hide the bar · `Esc` exit |
 | `F11` | Full screen |
 
-**Xbox-style gamepad:** left stick = cyclic stick, right stick = pedals, triggers = throttle,
-A = pre-rotator, B = brakes, X = radio (hold). **Joystick or HOTAS:** the axes and the radio button are
-set up in the menu and shown live.
+**Every key and controller button can be changed in *Menu › Controls*:** press the key or button (or
+move the axis) and it's set, every axis can be inverted, each connected controller is shown live (which
+axis moves, which button is pressed and what it does) and, with «Test» on, an ELA 10 Eclipse does what you
+command: push the stick and it pitches down; brake and it says so. «Set up step by step» asks for the controls one by
+one and works with any joystick, even when the browser doesn't know which button is which.
+
+Some joysticks have more than 32 buttons (on the WINWING URSA MINOR the trigger is button 37): the
+browser only sees the first 32; the Windows desktop app reads them all.
+
+**Xbox-style gamepad**, out of the box: left stick = cyclic stick, right stick = pedals, triggers =
+throttle, A = pre-rotator, B = brakes, X = radio (hold), Y = parking brake, LB/RB = trim, View = camera,
+Menu = menu, D-pad = look around. **Joystick**, out of the box: stick on X/Y, pedals on the grip twist,
+throttle on the slider, the trigger brakes, button 2 is the pre-rotator and the hat looks around.
 
 The **flying assist** (on by default) does with its hands what a pilot does without thinking: it
 damps the pitch oscillations, levels the wings and moderates the flare when landing. It doesn't
@@ -1060,6 +1094,10 @@ if you like it, [buy me a coffee on Ko-fi](https://ko-fi.com/mario_creativecode)
   place search © OpenStreetMap contributors (OpenFreeMap and [Nominatim](https://nominatim.openstreetmap.org)).
 - Live weather: weather data by [Open-Meteo.com](https://open-meteo.com/)
   ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+- Air traffic radio voices: [Piper](https://huggingface.co/rhasspy/piper-voices) models
+  `es_ES-sharvard` (Sharvard corpus, [University of Edinburgh](https://datashare.ed.ac.uk/handle/10283/574),
+  CC BY 3.0) and `en_US-libritts_r` ([LibriTTS-R](https://www.openslr.org/141/), CC BY 4.0), run with
+  [ONNX Runtime Web](https://onnxruntime.ai).
 - [3d-tiles-renderer](https://github.com/NASA-AMMOS/3DTilesRendererJS) (NASA-AMMOS),
   [three-geospatial](https://github.com/takram-design-engineering/three-geospatial) (takram) for
   atmosphere and clouds, [Three.js](https://threejs.org), [Rapier](https://rapier.rs) and [Tauri](https://tauri.app),

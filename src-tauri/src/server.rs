@@ -1,6 +1,7 @@
 //! Servidor HTTP local de la app: hace lo mismo que `server/index.ts` (sirve el juego
 //! compilado, las salas multijugador en /mp y los intermediarios del Catastro (/catastro/…) y de los tejados del mundo (/tejados/…),
-//! todo en el mismo puerto), sin Node.
+//! todo en el mismo puerto), sin Node. Además, solo para este ordenador, /pads: los botones de
+//! joystick por encima del 32 que el navegador no ve (hidpads.rs).
 
 use std::io;
 use std::net::{Ipv4Addr, SocketAddr, TcpListener};
@@ -8,7 +9,7 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use axum::extract::ws::WebSocketUpgrade;
-use axum::extract::State;
+use axum::extract::{ConnectInfo, State};
 use axum::http::{header, StatusCode, Uri};
 use axum::response::{IntoResponse, Response};
 use axum::routing::get;
@@ -52,9 +53,11 @@ pub async fn serve(listener: TcpListener, root: PathBuf, rooms: Rooms) {
         .route("/catastro/{*path}", get(crate::catastro::proxy))
         // tejados de OSM del mundo (adjunto de GitHub sin CORS, por rangos): ver tejados.rs
         .route("/tejados/{file}", get(crate::tejados::proxy))
+        // botones de joystick por encima del 32 (hidpads.rs)
+        .route("/pads", get(pads))
         .fallback(static_file)
         .with_state(state);
-    if let Err(e) = axum::serve(listener, app).await {
+    if let Err(e) = axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>()).await {
         log(&format!("servidor detenido: {e}"));
     }
 }
@@ -63,6 +66,15 @@ async fn mp(State(s): State<AppState>, ws: WebSocketUpgrade) -> Response {
     ws.max_message_size(MAX_PAYLOAD)
         .max_frame_size(MAX_PAYLOAD)
         .on_upgrade(move |socket| handle_socket(s.rooms, socket))
+}
+
+/// Solo desde este ordenador: el servidor escucha en la red local para las salas, y lo que se
+/// pulsa en el joystick no es cosa de los demás.
+async fn pads(ConnectInfo(addr): ConnectInfo<SocketAddr>, ws: WebSocketUpgrade) -> Response {
+    if !addr.ip().is_loopback() {
+        return StatusCode::FORBIDDEN.into_response();
+    }
+    ws.on_upgrade(crate::hidpads::serve)
 }
 
 async fn static_file(State(s): State<AppState>, uri: Uri) -> Response {

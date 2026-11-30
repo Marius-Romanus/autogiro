@@ -26,6 +26,7 @@ import { localUtcOffset } from '../menu/sun.ts'
 import { C, D, FL, FlightRecorder, ND, NF, replayArgs, type BodyTrack, type CrashRec, type FxEvent, type RecEvent } from './FlightRecorder.ts'
 import { buildGpx, buildKml, saveTextFile, type TrackInfo } from './trackExport.ts'
 import { clock, ReplayUi, SPEEDS } from './ReplayUi.ts'
+import { keyHint, keyIs, onBindingsChange } from '../input/bindings.ts'
 
 /** Lo que la repetición usa de la aplicación (main.ts). */
 export interface ReplayHost {
@@ -286,12 +287,15 @@ export class Replay {
     }
     this.relabel()
     onLangChange(() => this.relabel())
+    onBindingsChange(() => this.relabel())
   }
 
   private relabel(): void {
     ;(this.topBtn.firstElementChild as HTMLElement).textContent = t('replay.btn')
     this.topBtn.title = t('replay.btn.title')
     if (this.crashBtn) (this.crashBtn.firstElementChild as HTMLElement).textContent = t('replay.crashBtn')
+    // la tecla (F4 o la que haya puesto el jugador en Menú › Mandos)
+    for (const k of [this.topBtn.querySelector('kbd'), this.crashBtn?.querySelector('kbd')]) if (k) k.textContent = keyHint('replay')
   }
 
   /** Fecha simulada del instante que se ve (posición del sol). */
@@ -621,7 +625,7 @@ export class Replay {
       e.preventDefault()
       e.stopImmediatePropagation()
     }
-    if (e.code === 'F4') {
+    if (keyIs('replay', e.code)) {
       stop()
       if (!e.repeat && !this.host.menuOpen) this.toggle()
       return

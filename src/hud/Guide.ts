@@ -12,7 +12,7 @@
 //
 // - Con flotadores en el agua (o yendo a ella): despegue sobre el redán, amaraje y qué hacer al tocar.
 //
-// Se muestra u oculta con la tecla J o con el botón «Guía» de la barra superior, y se
+// Se muestra u oculta con la tecla G (la del mando «guide» en Menú › Mandos) o con el botón «Guía» de la barra superior, y se
 // recuerda en los ajustes.
 
 import { addStrings, has, t } from '../i18n.ts'
@@ -195,11 +195,11 @@ addStrings('es', {
     <li>Mantén el <b>prerrotador</b> (<kbd>P</kbd>) hasta que el rotor deje de subir (~170 rpm en el Wilford, ~200 en los actuales).</li>
     <li>Suelta <kbd>P</kbd>, <b>todo el gas</b> y la palanca <b>a medias</b>: los flotadores suben al redán y corre planeando, con la proa algo arriba.</li>
     <li>A ~80 km/h <b>tira poco a poco</b>: se despega del agua. Cede palanca para subir a 85-100 km/h.</li>`,
-  'guide.water.ground.note': 'Con flotadores se sale del agua y se vuelve a ella: un hidro sin ruedas (el Wilford) no puede tomar en una pista. Con un anfibio, el tren (<kbd>Y</kbd>) va <b>arriba en el agua</b> y abajo solo para tomar en tierra.',
+  'guide.water.ground.note': 'Con flotadores se sale del agua y se vuelve a ella: un hidro sin ruedas (el Wilford) no puede tomar en una pista. Con un anfibio, el tren (<kbd>{key:gear}</kbd>) va <b>arriba en el agua</b> y abajo solo para tomar en tierra.',
   'guide.water.ground.warn': 'Con el agua picada o un tirón de palanca a poca velocidad las proas se clavan: corre con la palanca a medias y no la empujes.',
   'guide.water.flight.landTitle': 'Para amarizar',
   'guide.water.flight.land': `
-    <li>Anfibio: <b>tren arriba</b> (<kbd>Y</kbd>). Con las ruedas fuera, el agua las clava y el aparato vuelca de morro.</li>
+    <li>Anfibio: <b>tren arriba</b> (<kbd>{key:gear}</kbd>). Con las ruedas fuera, el agua las clava y el aparato vuelca de morro.</li>
     <li>Aproxima a ~80 km/h, contra el viento y en agua abierta, lejos de barcos y orillas.</li>
     <li>Recoge antes que en tierra (a 8-10 m un aparato pesado): toca el agua <b>suave</b>, con el morro un poco arriba. Bajando a más de 4,5 m/s se rompen los montantes.</li>`,
   'guide.water.landing.title': 'En el agua: ¿parar o volver a despegar?',
@@ -215,11 +215,11 @@ addStrings('en', {
     <li>Hold the <b>pre-rotator</b> (<kbd>P</kbd>) until the rotor stops gaining (~170 rpm on the Wilford, ~200 on modern gyros).</li>
     <li>Release <kbd>P</kbd>, <b>full throttle</b> and the stick <b>halfway</b>: the floats climb onto the step and plane, bows slightly up.</li>
     <li>At ~80 km/h <b>ease the stick back</b>: it leaves the water. Then relax it to climb at 85-100 km/h.</li>`,
-  'guide.water.ground.note': 'On floats you leave from the water and come back to it: a seaplane without wheels (the Wilford) cannot land on a runway. On an amphibian the gear (<kbd>Y</kbd>) stays <b>up on the water</b> and goes down only to land ashore.',
+  'guide.water.ground.note': 'On floats you leave from the water and come back to it: a seaplane without wheels (the Wilford) cannot land on a runway. On an amphibian the gear (<kbd>{key:gear}</kbd>) stays <b>up on the water</b> and goes down only to land ashore.',
   'guide.water.ground.warn': 'On choppy water, or pulling hard at low speed, the bows dig in: run with the stick halfway and never push it forward.',
   'guide.water.flight.landTitle': 'To land on water',
   'guide.water.flight.land': `
-    <li>Amphibian: <b>gear up</b> (<kbd>Y</kbd>). With the wheels out the water grabs them and flips the aircraft onto its nose.</li>
+    <li>Amphibian: <b>gear up</b> (<kbd>{key:gear}</kbd>). With the wheels out the water grabs them and flips the aircraft onto its nose.</li>
     <li>Approach at ~80 km/h, into the wind, on open water away from boats and shores.</li>
     <li>Flare earlier than on land (8-10 m for a heavy aircraft): touch the water <b>gently</b>, nose slightly up. Sinking faster than 4.5 m/s breaks the struts.</li>`,
   'guide.water.landing.title': 'On the water: stop or take off again?',

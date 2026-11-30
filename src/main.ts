@@ -31,6 +31,7 @@ import { PilotAssist } from './sim/assist.ts'
 import { AircraftView, SHADOW_ONLY_LAYER } from './aircraft/AircraftView.ts'
 import { BEAM } from './aircraft/AircraftLights.ts'
 import { AIRCRAFT, aircraftById, aircraftName, aircraftNote, aircraftUrl } from './aircraft/catalog.ts'
+import { liveryOf } from './aircraft/liveries.ts'
 import { airframeById } from './sim/airframes.ts'
 import { Input } from './input/Input.ts'
 import { Vr, VR_DETAIL } from './vr/Vr.ts'
@@ -51,7 +52,8 @@ import { GearButton } from './hud/GearButton.ts'
 import type { RoomConditions } from './net/protocol.ts'
 import { WorldMap, type MapPick } from './menu/WorldMap.ts'
 import { buildLocationSelect, localizeLocationSelect, showDeparture, syncCurrentDeparture } from './menu/locationSelect.ts'
-import { menuBack, refreshMenuUi, setupMenuUi, updateAxisBars } from './menu/menuUi.ts'
+import { menuBack, refreshMenuUi, setupMenuUi } from './menu/menuUi.ts'
+import { setupControlsMenu } from './menu/controlsMenu.ts'
 import { setupFuelMenu } from './menu/fuelMenu.ts'
 import { applyPowerplantSettings, powerplantFrame, powerplantGuide, powerplantHud, requestFailure, toggleEngine } from './hud/engineUi.ts'
 import { setupWeatherMenu, syncAirControls } from './menu/weatherMenu.ts'
@@ -100,7 +102,7 @@ class App {
   gfx: Graphics
   world: World | null = null
   ac = new Autogyro()
-  view = new AircraftView()
+  view = new AircraftView(true)
   input: Input
   rig: CameraRig
   hud: Hud
@@ -298,7 +300,7 @@ class App {
     const url = aircraftUrl(m, this.settings.floats)
     if (url === this.loadedAircraft) return
     this.loadedAircraft = url
-    void this.view.load(`${import.meta.env.BASE_URL}${url}`, airframeById(m.id, this.settings.floats)).then(() => {
+    void this.view.load(`${import.meta.env.BASE_URL}${url}`, airframeById(m.id, this.settings.floats), liveryOf(m.id, this.settings.liveries[m.id])).then(() => {
       this.view.setPassenger(this.settings.passenger)
       this.spray.setNozzles(this.view.sprayNozzles)
       if (this.envTex) this.view.setEnvMap(this.envTex)
@@ -606,7 +608,9 @@ class App {
     } else if (this.state === 'loading' && !this.ground.valid) {
       // vista provisional
     } else if (this.menuOpen && this.state !== 'crashed') {
-      // modo exhibición: órbita lenta alrededor del aparato
+      // modo exhibición: órbita lenta alrededor del aparato (desde fuera: el piloto se ve aunque
+      // se viniera de la cabina; al cerrar el menú, rig.update vuelve a poner lo de su modo)
+      this.view.setCockpitView(false)
       this.orbitT += dt * 0.08
       const cam = this.gfx.camera
       const r = 11
@@ -617,10 +621,10 @@ class App {
         cam.fov = 50
         cam.updateProjectionMatrix()
       }
-    } else if (rp) this.replay.camera(dt, this.input.dragging)
+    } else if (rp) this.replay.camera(dt, this.input.looking)
     else {
       this.rig.timeScale = this.state === 'crashed' ? this.crashSys.timeScale : 1
-      this.rig.update(dt, ac, this.view, groundY, this.input.dragging)
+      this.rig.update(dt, ac, this.view, groundY, this.input.looking)
     }
     this.view.lights.update(dt, this.gfx.camera, this.gfx.renderer.toneMappingExposure, this.gfx.sunDirWorld.y)
     // fumigación: caldo de las boquillas, gotas en el aire y nivel de la tolva
@@ -650,7 +654,7 @@ class App {
         cockpit: this.rig.mode === 'cockpit' && !this.menuOpen && !rp,
         camH: this.gfx.cameraHeight,
         acH: this.gfx.cameraHeight + ac.pos.y - this.gfx.camera.position.y,
-        audio: this.sound.output,
+        audio: this.sound.bus('ambient'),
         quiet: this.menuOpen,
       })
       // tendidos: su interruptor, en vivo
@@ -692,6 +696,7 @@ class App {
       running: !this.menuOpen && !frozen && !rp,
       enabled: this.settings.airTraffic && !this.mp.inRoom && !this.school.active,
       density: this.settings.airTrafficDensity,
+      voice: this.settings.airTrafficVoice,
       wind: this.wind.settings,
       windField: this.settings.terrainWind ? this.windField : null,
       simMs: this.simDate.getTime(),
@@ -699,7 +704,8 @@ class App {
       vfr: this.gfx.sunDirWorld.y > 0.03 && this.settings.visibility >= 5000 && this.settings.precip <= 0,
       exposure: this.gfx.renderer.toneMappingExposure,
       sunY: this.gfx.sunDirWorld.y,
-      audio: this.sound.output,
+      audio: this.sound.bus('traffic'),
+      voiceAudio: this.sound.bus('radio'),
       cockpit: this.rig.mode === 'cockpit' && !this.menuOpen,
     })
     // focos de aterrizaje sobre el terreno: el propio y los de los demás pilotos
@@ -823,8 +829,11 @@ class App {
     $('loading').classList.toggle('hidden', this.menuOpen && this.loadingT < 0.5 ? false : false)
     $('loading').classList.remove('hidden')
     $('loading-bar').style.width = `${Math.round(Math.min(1, progress) * 100)}%`
-    $('loading-text').textContent = w.lastError
-      ? t('load.error', { msg: w.lastError.slice(0, 120) })
+    // un fallo suelto de una tesela se reintenta solo (World.retryFailed): el error solo se enseña
+    // si el suelo de la salida no aparece y el fallo es reciente (sin red, clave de Google mala…)
+    const err = !ok && this.loadingT > 8 ? w.recentError(20) : ''
+    $('loading-text').textContent = err
+      ? t('load.error', { msg: err.slice(0, 120) })
       : ok
         ? t('load.refining')
         : t('load.loading')
@@ -1144,6 +1153,13 @@ class App {
         case 'telemetry':
           this.setTelemetry(!this.telemetry.visible)
           break
+        // (con el teclado los atienden el multijugador y la repetición; estos llegan del mando)
+        case 'tags':
+          if (this.mp.inRoom && !this.menuOpen) this.mp.toggleTags()
+          break
+        case 'replay':
+          if (!this.menuOpen) this.replay.toggle()
+          break
       }
     }
   }
@@ -1186,7 +1202,7 @@ class App {
       b.classList.toggle('on', hudOn)
       b.setAttribute('aria-pressed', String(hudOn))
     }
-    // botón «Tren» (tecla Y): solo con tren que se recoge; en la repetición, donde estaba el grabado
+    // botón «Tren» (tecla T): solo con tren que se recoge; en la repetición, donde estaba el grabado
     const af = this.ac.af
     this.gearBtn.update(af.amphib ? 'amphib' : af.retractGear ? 'retract' : null, this.replay.active ? this.replay.ac.gearPos : this.ac.gearPos)
     // repetición: instrumentos y cabina con lo grabado
@@ -1280,6 +1296,8 @@ class App {
   }
 
   private updateSound(dt: number): void {
+    // las voces del tráfico aéreo siguen el volumen de la radio, como la de los demás pilotos
+    this.sound.mix.radio = this.mp.radio.settings.volume
     if (this.replay.active) return this.sound.update(this.replay.soundState(), dt)
     const ac = this.ac
     const cam = this.gfx.camera
@@ -1386,6 +1404,10 @@ class App {
     bindRange('turbulence', 'turbOut', (v) => `${Math.round(v * 100)} %`)
     bindRange('exposure', 'expOut', (v) => v.toFixed(1))
     bindRange('volume', 'volOut', (v) => `${Math.round(v * 100)} %`)
+    bindRange('volEngine', 'volEngineOut', (v) => `${Math.round(v * 100)} %`)
+    bindRange('volRotor', 'volRotorOut', (v) => `${Math.round(v * 100)} %`)
+    bindRange('volAmbient', 'volAmbientOut', (v) => `${Math.round(v * 100)} %`)
+    bindRange('volTraffic', 'volTrafficOut', (v) => `${Math.round(v * 100)} %`)
     // (el escenario y el modo de salida se ven ya detrás del menú)
     for (const r of document.querySelectorAll<HTMLInputElement>('input[name=scenery]'))
       r.addEventListener('change', () => {
@@ -1424,10 +1446,6 @@ class App {
     $('btn-worldmap').addEventListener('click', () => this.openWorldMap())
     bindVal('clouds')
     bindVal('quality')
-    bindVal('axisPitch', true)
-    bindVal('axisRoll', true)
-    bindVal('axisYaw', true)
-    bindVal('axisThrottle', true)
     ;($('googleKey') as HTMLInputElement).addEventListener('input', (e) => {
       s.googleKey = (e.target as HTMLInputElement).value.trim()
       if (s.googleKey) (document.querySelector('input[name=scenery][value=google]') as HTMLInputElement).checked = true
@@ -1455,6 +1473,7 @@ class App {
     bindCheck('traffic')
     bindCheck('airTraffic')
     bindVal('airTrafficDensity')
+    bindCheck('airTrafficVoice')
     bindCheck('power')
     bindCheck('terrainWind')
     $('terrainWind').addEventListener('change', () => this.applySettings(false))
@@ -1463,13 +1482,11 @@ class App {
     bindCheck('assist')
     bindCheck('invertPitch')
     bindCheck('mouseStick')
-    bindCheck('invertThrottle')
     const telOpt = $('telemetry-opt') as HTMLInputElement
     telOpt.checked = s.telemetry
     telOpt.addEventListener('change', () => this.setTelemetry(telOpt.checked))
 
     $('btn-fly').addEventListener('click', () => this.fly())
-    $('btn-help').addEventListener('click', () => $('help').classList.toggle('hidden'))
     // sin foco tras el clic: si no, Espacio (frenos) volvería a pulsar el botón
     $('btn-lights').addEventListener('mousedown', (e) => e.preventDefault())
     $('btn-lights').addEventListener('click', () => this.toggleLights())
@@ -1503,6 +1520,14 @@ class App {
       location: () => this.currentLocation(),
       canFly: () => this.menuOpen && !this.worldMap.isOpen && $('help').classList.contains('hidden'),
       fly: () => this.fly(),
+      // color de catálogo del aparato elegido: se guarda por aparato y se ve al momento
+      setLivery: (id) => {
+        const ac = aircraftById(s.aircraft).id
+        s.liveries = { ...s.liveries, [ac]: id }
+        saveSettings(s)
+        this.view.setLivery(liveryOf(ac, id))
+        refreshMenuUi()
+      },
     })
     // temperatura, QNH y tiempo real (src/menu/weatherMenu.ts)
     setupWeatherMenu({
@@ -1533,15 +1558,8 @@ class App {
       groundTempC: () => this.air.groundTempC(),
     })
     this.refreshMenu()
-    // ejes del joystick en vivo
-    setInterval(() => {
-      if (!this.menuOpen) return
-      const pads = navigator.getGamepads?.() ?? []
-      const gp = pads.find((p) => p && p.connected)
-      $('padName').textContent = gp ? `· ${gp.id.slice(0, 40)}` : t('pad.none')
-      $('axesLive').textContent = gp ? gp.axes.map((a, i) => `${i}:${a.toFixed(2)}`).join('  ') : ''
-      updateAxisBars(gp ?? null, s)
-    }, 150)
+    // Menú › Mandos: teclas y mandos de juego, con su prueba en vivo (src/menu/controlsMenu.ts)
+    setupControlsMenu({ input: this.input, settings: s, save: () => saveSettings(s) })
   }
 
   /** Textos del menú que se generan desde código (lugares y aparatos). */
@@ -1600,6 +1618,7 @@ class App {
     set('traffic', s.traffic)
     set('airTraffic', s.airTraffic)
     set('airTrafficDensity', s.airTrafficDensity)
+    set('airTrafficVoice', s.airTrafficVoice)
     set('power', s.power)
     set('catastro', s.catastro)
     syncCurrentDeparture($('location') as HTMLSelectElement, s)
@@ -1619,6 +1638,10 @@ class App {
     set('quality', s.quality)
     set('exposure', s.exposure)
     set('volume', s.volume)
+    set('volEngine', s.volEngine)
+    set('volRotor', s.volRotor)
+    set('volAmbient', s.volAmbient)
+    set('volTraffic', s.volTraffic)
     set('passenger', s.passenger)
     set('floats', s.floats)
     set('aircraft', aircraftById(s.aircraft).id)
@@ -1627,11 +1650,6 @@ class App {
     set('assist', s.assist)
     set('invertPitch', s.invertPitch)
     set('mouseStick', this.input.mouseStick)
-    set('axisPitch', s.axisPitch)
-    set('axisRoll', s.axisRoll)
-    set('axisYaw', s.axisYaw)
-    set('axisThrottle', s.axisThrottle)
-    set('invertThrottle', s.invertThrottle)
     ;(document.querySelector(`input[name=scenery][value=${s.scenery}]`) as HTMLInputElement).checked = true
     ;(document.querySelector(`input[name=start][value=${s.start}]`) as HTMLInputElement).checked = true
     $('hourOut').textContent = fmtHour(s.hour)
@@ -1641,6 +1659,10 @@ class App {
     $('turbOut').textContent = `${Math.round(s.turbulence * 100)} %`
     $('expOut').textContent = s.exposure.toFixed(1)
     $('volOut').textContent = `${Math.round(s.volume * 100)} %`
+    $('volEngineOut').textContent = `${Math.round(s.volEngine * 100)} %`
+    $('volRotorOut').textContent = `${Math.round(s.volRotor * 100)} %`
+    $('volAmbientOut').textContent = `${Math.round(s.volAmbient * 100)} %`
+    $('volTrafficOut').textContent = `${Math.round(s.volTraffic * 100)} %`
     const gi = $('gpuInfo')
     const gpuName = this.gfx.gpuName.replace(/[<>&"]/g, '')
     // solo si cambia: reescribirlo cerraría el desplegable cada vez que se toca un ajuste
@@ -1813,6 +1835,10 @@ class App {
     this.gfx.water.setWind(s.windFrom, s.windSpeed * KT)
     this.gfx.renderer.toneMappingExposure = s.exposure
     this.sound.volume = s.volume
+    this.sound.mix.engine = s.volEngine
+    this.sound.mix.rotor = s.volRotor
+    this.sound.mix.ambient = s.volAmbient
+    this.sound.mix.traffic = s.volTraffic
     // fecha y hora local → UTC
     const loc = this.currentLocation()
     // (España: hora oficial, Canarias una menos; fuera, la solar redondeada; también la usa el menú)

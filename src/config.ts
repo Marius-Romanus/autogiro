@@ -660,6 +660,8 @@ export interface Settings {
   /** otros autogiros en los aeródromos (src/airtraffic) y cuántos */
   airTraffic: boolean
   airTrafficDensity: 'low' | 'normal' | 'high'
+  /** sus llamadas de radio, también habladas (src/airtraffic/voice) */
+  airTrafficVoice: boolean
   /** tendidos eléctricos en 3D (modo sin clave) */
   power: boolean
   locationId: string
@@ -676,6 +678,8 @@ export interface Settings {
   passenger: boolean
   /** con flotadores (solo los aparatos con juego de flotadores: src/sim/floatKit.ts) */
   floats: boolean
+  /** color de catálogo elegido para cada aparato (id del aparato → id del color; aircraft/liveries.ts) */
+  liveries: Record<string, string>
   /** combustible al salir (% del depósito; sim/fuel.ts) */
   fuelPct: number
   /**
@@ -717,14 +721,24 @@ export interface Settings {
   windGustKt: number
   /** 'auto' = según la GPU detectada */
   quality: Quality | 'auto'
+  /** volumen general 0..1 */
   volume: number
+  /**
+   * Volumen de cada canal 0..1, por debajo del general (audio/Sound.ts): motor y hélice, rotor,
+   * entorno (viento, rodadura, lluvia) y tráfico aéreo. Las voces del tráfico siguen el de la radio.
+   */
+  volEngine: number
+  volRotor: number
+  volAmbient: number
+  volTraffic: number
   invertPitch: boolean
   mouseStick: boolean
   /** ayuda de pilotaje: nivelado de alas y coordinación con pedales */
   assist: boolean
-  /** guía de pilotaje lateral (tecla J) */
+  /** guía de pilotaje lateral (tecla G) */
   guide: boolean
-  // mapeo de joystick
+  // ejes del joystick de antes de Menú › Mandos: solo se leen para estrenar el perfil de un mando
+  // que aún no lo tiene (input/bindings.ts, initBindings)
   axisPitch: number
   axisRoll: number
   axisYaw: number
@@ -752,6 +766,7 @@ export const DEFAULT_SETTINGS: Settings = {
   traffic: true,
   airTraffic: true,
   airTrafficDensity: 'normal',
+  airTrafficVoice: true,
   power: true,
   locationId: 'lemt26',
   customLat: 40.2348,
@@ -763,6 +778,7 @@ export const DEFAULT_SETTINGS: Settings = {
   start: 'runway',
   passenger: false,
   floats: false,
+  liveries: {},
   fuelPct: 100,
   failures: 'none',
   failRandom: false,
@@ -784,6 +800,10 @@ export const DEFAULT_SETTINGS: Settings = {
   windGustKt: 0,
   quality: 'auto',
   volume: 0.8,
+  volEngine: 1,
+  volRotor: 1,
+  volAmbient: 1,
+  volTraffic: 1,
   invertPitch: false,
   mouseStick: false,
   assist: true,

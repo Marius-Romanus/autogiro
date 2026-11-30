@@ -241,7 +241,7 @@ export interface Airframe {
    */
   amphib?: { retract: number; wheels: Vector3[]; radius: number; noses?: Vector3[] }
   /**
-   * Tren retráctil (Sigilo): la tecla del tren (Y) lo sube o lo baja en `time` s. Recogido, las ruedas no
+   * Tren retráctil (Sigilo): la tecla del tren (T) lo sube o lo baja en `time` s. Recogido, las ruedas no
    * tocan (se toma sobre la panza: sus puntos de choque) y la célula pierde `dragSave` m² de resistencia.
    * `parts`: nodos del modelo que giran al recogerlo (patas con su rueda, compuertas): eje en ejes del
    * modelo (x adelante, y arriba, z derecha) y grados de abajo/abierto a recogido/cerrado; `late` = la
@@ -1520,7 +1520,7 @@ export const SIGILO: Airframe = {
   prerotator: { minEngineRpm: 2500, ratio: 0.055, maxRpm: 290, torque: 420 },
   // ruedas pequeñas de caza (0,26 m)
   wheelRadius: 0.13,
-  // Tren retráctil (tecla Y): las patas principales se pliegan hacia atrás en unas góndolas bajo las
+  // Tren retráctil (tecla T): las patas principales se pliegan hacia atrás en unas góndolas bajo las
   // vigas (como un P-38) y la de morro hacia delante, bajo el panel; las compuertas cierran al final.
   // Recogido quita ~0,06 m² de resistencia; sin bajarlo, se toma sobre la panza (y se rompe).
   retractGear: {
