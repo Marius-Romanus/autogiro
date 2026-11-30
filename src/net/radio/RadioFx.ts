@@ -58,10 +58,13 @@ export class RadioFx {
   private readonly vol: GainNode
   private readonly clickBus: GainNode
   private carrier = false
+  private readonly ownCtx: boolean
 
-  constructor() {
-    const ctx = new AudioContext({ latencyHint: 'interactive' })
+  /** Sin `out`, con su propio contexto de audio y al altavoz (la radio de las salas); con él, en el del juego. */
+  constructor(out?: { ctx: AudioContext; node: AudioNode }) {
+    const ctx = out?.ctx ?? new AudioContext({ latencyHint: 'interactive' })
     this.ctx = ctx
+    this.ownCtx = !out
     this.noise = noiseBuffer(ctx, 2)
     this.sum = ctx.createGain()
     this.input = ctx.createGain()
@@ -144,7 +147,7 @@ export class RadioFx {
     this.analyser = ctx.createAnalyser()
     this.analyser.fftSize = 2048
     this.sum.connect(hp1).connect(hp2).connect(lp1).connect(lp2).connect(nasal).connect(drive).connect(shaper).connect(comp).connect(makeup)
-    makeup.connect(this.gate).connect(this.vol).connect(ctx.destination)
+    makeup.connect(this.gate).connect(this.vol).connect(out?.node ?? ctx.destination)
     this.vol.connect(this.analyser)
 
     // chasquidos del PTT propio: directos al volumen (no los calla el semidúplex)
@@ -231,6 +234,10 @@ export class RadioFx {
   }
 
   close(): void {
+    if (!this.ownCtx) {
+      this.vol.disconnect()
+      return
+    }
     void this.ctx.close().catch(() => {})
   }
 }

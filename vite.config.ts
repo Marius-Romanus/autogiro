@@ -41,7 +41,7 @@ export default defineConfig({
   plugins: [multiplayer(), catastro()],
   server: { port: 5173, host: 'localhost' },
   build: { target: 'es2022', chunkSizeWarningLimit: 4000 },
-  // los workers (tejados, Catastro) los importan: así no se descubren a mitad de partida
-  optimizeDeps: { include: ['straight-skeleton', 'fflate'] },
+  // los workers (tejados, Catastro, voz de la radio) los importan: así no se descubren a mitad de partida
+  optimizeDeps: { include: ['straight-skeleton', 'fflate', 'onnxruntime-web/wasm'] },
   worker: { format: 'es' },
 })

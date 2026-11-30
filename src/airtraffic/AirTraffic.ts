@@ -9,6 +9,7 @@ import { Matrix4, Quaternion, Vector3, type Camera, type Object3D, type Texture 
 import { AircraftView, type AircraftPose } from '../aircraft/AircraftView.ts'
 import { DistantDetail } from '../aircraft/DistantDetail.ts'
 import { aircraftById, aircraftUrl } from '../aircraft/catalog.ts'
+import { liveryBySeed } from '../aircraft/liveries.ts'
 import type { GroundBeam } from '../render/LandingLightEffect.ts'
 import type { Autogyro } from '../sim/autogyro.ts'
 import type { LocalAir, WindSettings } from '../sim/atmosphere.ts'
@@ -26,6 +27,7 @@ import { CIRCUIT_WIDTH, type TrafficAircraft } from './pilot.ts'
 import { radioText } from './radioText.ts'
 import { AirTrafficSim, type Density, type GroundHit, type RadioMsg, type SimHost } from './sim.ts'
 import { TrafficSound, type VoiceState } from './TrafficSound.ts'
+import { RadioVoice, VOICE_MB, type VoiceStatus } from './voice/RadioVoice.ts'
 import './airtraffic.css'
 
 const RPM_TO_RAD = Math.PI / 30
@@ -65,7 +67,11 @@ export interface AirTrafficFrame {
   exposure: number
   sunY: number
   audio: { ctx: AudioContext; node: AudioNode } | null
+  /** salida para las voces de radio (si falta, `audio`) */
+  voiceAudio?: { ctx: AudioContext; node: AudioNode } | null
   cockpit: boolean
+  /** decir en voz alta las llamadas de radio (voice/RadioVoice.ts); por defecto, sí */
+  voice?: boolean
 }
 
 /** Pose de un aparato del tráfico en el mundo, con la forma que espera AircraftView. */
@@ -273,6 +279,10 @@ export class AirTraffic {
   cpuMax = 0
   /** enseñar las llamadas de radio */
   showRadio = true
+  /** las llamadas, habladas y con sonido de radio */
+  private readonly voice = new RadioVoice()
+  private readonly camPos = new Vector3()
+  private voiceNote: { el: HTMLDivElement; until: number } | null = null
 
   private readonly hooks: AirTrafficHooks
 
@@ -281,6 +291,7 @@ export class AirTraffic {
     this.log = document.createElement('div')
     this.log.id = 'atc-log'
     document.body.append(this.log)
+    this.voice.onStatus = (s) => this.voiceStatus(s)
   }
 
   /** Aparatos simulados ahora mismo (para la telemetría y las pruebas). */
@@ -392,6 +403,9 @@ export class AirTraffic {
       this.scanT = 0
     }
     this.log.classList.toggle('hidden', !usable || !this.showRadio || !f.running)
+    this.voice.enabled = f.voice !== false
+    this.voice.update(f.voiceAudio ?? f.audio, !f.running || !usable)
+    this.camPos.copy(f.camera.position)
     if (!usable || !w) {
       this.sound.update([], f.audio, f.cockpit, true)
       this.cpuMs = 0
@@ -473,7 +487,8 @@ export class AirTraffic {
         view.root.visible = false
         this.hooks.scene.add(view.root)
         const model = aircraftById(t.af.id)
-        void view.load(`${import.meta.env.BASE_URL}${aircraftUrl(model, false)}`, t.af).then(() => {
+        // cada uno en uno de los colores de catálogo de su aparato (siempre el mismo para el mismo tráfico)
+        void view.load(`${import.meta.env.BASE_URL}${aircraftUrl(model, false)}`, t.af, liveryBySeed(model.id, t.id + 1)).then(() => {
           view.setPassenger(t.passenger)
           if (this.envMap) view.setEnvMap(this.envMap)
         })
@@ -591,6 +606,16 @@ export class AirTraffic {
   // Radio
   // -------------------------------------------------------------------------
   private radio(m: RadioMsg): void {
+    // de lejos llega peor: más soplido y chasquidos más fuertes
+    let dist = 0
+    for (const s of this.sites) {
+      const a = s.sim?.aircraft.find((x) => x.callsign === m.callsign)
+      if (a) {
+        dist = _p.copy(a.pos).applyMatrix4(s.toWorld).distanceTo(this.camPos)
+        break
+      }
+    }
+    this.voice.say(m, Math.min(1, 0.04 + dist / 25000))
     if (!this.showRadio) return
     const el = document.createElement('div')
     el.className = 'atc-msg'
@@ -609,7 +634,30 @@ export class AirTraffic {
     while (this.msgs.length > 3) this.msgs.shift()!.el.remove()
   }
 
+  /** La primera vez, la voz de la radio se baja (~80 MB): se avisa en la radio misma. */
+  private voiceStatus(s: VoiceStatus): void {
+    let note = this.voiceNote
+    if (s.state === 'downloading') {
+      if (!note) {
+        note = { el: document.createElement('div'), until: Infinity }
+        note.el.className = 'atc-msg atc-note'
+        this.log.append(note.el)
+        requestAnimationFrame(() => note!.el.classList.add('show'))
+        this.voiceNote = note
+      }
+      note.el.textContent = t('atc.voiceLoading', { mb: VOICE_MB[s.lang], pct: s.pct })
+      return
+    }
+    if (!note) return
+    note.el.textContent = t(s.state === 'ready' ? 'atc.voiceReady' : 'atc.voiceError')
+    const el = note.el
+    this.voiceNote = null
+    setTimeout(() => el.classList.remove('show'), 5000)
+    setTimeout(() => el.remove(), 5600)
+  }
+
   dispose(): void {
+    this.voice.dispose()
     this.clear()
     this.log.remove()
   }

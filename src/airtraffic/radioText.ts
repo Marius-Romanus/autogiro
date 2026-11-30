@@ -22,6 +22,9 @@ addStrings('es', {
   'atc.goAround': '{field}, {cs}, frustrando',
   'atc.vacated': '{field}, {cs}, pista {rwy} libre',
   'atc.inbound': '{field}, {cs}, autogiro a {nm} millas, para incorporarme a viento en cola {side} de la pista {rwy}',
+  'atc.voiceLoading': 'Bajando la voz de la radio ({mb} MB, solo la primera vez): {pct} %',
+  'atc.voiceReady': 'Voz de la radio lista',
+  'atc.voiceError': 'No se ha podido bajar la voz de la radio: las llamadas, solo escritas',
 })
 addStrings('en', {
   'atc.title': 'Radio',
@@ -40,6 +43,9 @@ addStrings('en', {
   'atc.goAround': '{field} traffic, {cs}, going around',
   'atc.vacated': '{field} traffic, {cs}, runway {rwy} vacated',
   'atc.inbound': '{field} traffic, {cs}, gyroplane {nm} miles out, joining {side} downwind runway {rwy}',
+  'atc.voiceLoading': 'Downloading the radio voice ({mb} MB, first time only): {pct} %',
+  'atc.voiceReady': 'Radio voice ready',
+  'atc.voiceError': 'Could not download the radio voice: calls shown as text only',
 })
 
 /** Texto de un mensaje de radio en el idioma del juego. */
