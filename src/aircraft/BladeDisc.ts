@@ -46,12 +46,15 @@ import {
   type Object3D,
 } from 'three'
 import { OVERLAY_LAYER, overlayAlbedoPass, overlayLightPass } from '../render/Graphics.ts'
+import { bsUniforms, setBladeShadowProfile } from '../render/BladeShadow.ts'
 
 /** tiempo que integra el ojo a plena luz (s): el arco que barre la pala en cada imagen */
 const EXPOSURE = 1 / 60
 /** barrido, en anchos de pala, a partir del cual la pala ya solo es su estela (y por debajo del cual reaparece) */
 const SOLID_OFF = 2.5
 const SOLID_ON = 2.0
+/** las piezas que no llegan más allá de esta fracción del radio son buje: siempre se dibujan */
+const HUB_REACH = 0.3
 /** tramos radiales del perfil y lado de la rejilla en la que se proyecta el modelo */
 const BINS = 256
 const GRID = 768
@@ -69,8 +72,10 @@ interface Profile {
   refWidth: number
   /** altura del plano de las palas junto a la raíz, sobre el origen del nodo (m) */
   rootZ: number
-  /** por malla, en orden de recorrido: no se emborrona (pieza de revolución: cono, buje…) */
+  /** por malla, en orden de recorrido: no se oculta nunca (pieza de revolución o del buje) */
   solid: boolean[]
+  /** por malla: es del buje (se queda dibujada, pero al girar deprisa su sombra es la del disco) */
+  hub: boolean[]
 }
 
 const cache = new Map<string, Profile>()
@@ -83,6 +88,8 @@ export interface BladeDiscOptions {
   renderOrder: number
   /** albedo (lineal) si el modelo no trae la pieza */
   fallback: Color
+  /** hueco de `BladeShadow` (0 rotor, 1 hélice) si el disco da sombra: solo el aparato que se pilota */
+  shadowSlot?: number
 }
 
 export class BladeDisc {
@@ -99,6 +106,8 @@ export class BladeDisc {
   private refWidth = 0.07
   /** mallas del modelo a las que sustituye el disco cuando giran deprisa */
   private blurred: Mesh[] = []
+  /** mallas del buje: siempre a la vista, pero sin sombra propia mientras giran deprisa */
+  private hubs: Mesh[] = []
   private solidShown = true
 
   constructor(opt: BladeDiscOptions) {
@@ -140,21 +149,29 @@ export class BladeDisc {
       cache.set(id, p)
     }
     this.blurred = meshes.filter((_, i) => !p.solid[i])
+    this.hubs = meshes.filter((m, i) => p.hub[i] && m.castShadow)
+    // (para los restos de un accidente, que copian las mallas tal como estén: WreckModel)
+    for (const m of this.hubs) m.userData.bladeHub = true
     this.solidShown = true
     ;(this.uColor.value.image.data as Uint8Array).set(p.color)
     this.uColor.value.needsUpdate = true
-    ;(this.uShape.value.image.data as Uint16Array).set(halfFloats(p.shape))
+    const shape = halfFloats(p.shape)
+    ;(this.uShape.value.image.data as Uint16Array).set(shape)
     this.uShape.value.needsUpdate = true
+    if (this.opt.shadowSlot !== undefined) setBladeShadowProfile(this.opt.shadowSlot, shape)
     this.applyProfile(p)
     return p.rootZ
   }
 
   /** El modelo se descarta: sus mallas ya no son cosa del disco. */
   detach(): void {
+    for (const m of this.hubs) m.castShadow = true
     this.blurred = []
+    this.hubs = []
     this.solidShown = true
     this.mesh.visible = false
     this.mesh.removeFromParent()
+    this.updateShadow()
   }
 
   /**
@@ -162,7 +179,27 @@ export class BladeDisc {
    * `omega`: su velocidad (rad/s, mismo signo); `dt`: tiempo simulado de este fotograma.
    */
   update(angle: number, omega: number, dt: number): void {
-    if (dt === 0) return // en pausa se queda como estaba
+    if (dt !== 0) this.advance(angle, omega, dt) // en pausa se queda como estaba
+    this.updateShadow()
+  }
+
+  /**
+   * Sombra de las palas en giro (BladeShadow.ts): la da el disco mientras sustituye a las palas.
+   * Con las palas del modelo a la vista, la sombra es la suya, la del mapa de sombras.
+   */
+  private updateShadow(): void {
+    const slot = this.opt.shadowSlot
+    if (slot === undefined) return
+    let on = !this.solidShown && this.mesh.visible && this.mesh.parent !== null
+    for (let o = this.mesh.parent; on && o; o = o.parent) on = o.visible
+    bsUniforms.bsDim.value[slot].set(this.uDim.value.z, on ? 1 : 0, 0, 0)
+    if (!on) return
+    bsUniforms.bsBlade.value[slot].copy(this.uBlade.value)
+    this.mesh.updateWorldMatrix(true, false)
+    bsUniforms.bsMatrix.value[slot].copy(this.mesh.matrixWorld).invert()
+  }
+
+  private advance(angle: number, omega: number, dt: number): void {
     const sweep = Math.abs(omega) * Math.max(Math.abs(dt), EXPOSURE)
     const s = sweep / this.refWidth
     // con poco barrido se ve la pala del modelo y, detrás, su estela; con mucho, solo la estela
@@ -170,6 +207,9 @@ export class BladeDisc {
     if (solid !== this.solidShown) {
       this.solidShown = solid
       for (const m of this.blurred) m.visible = solid
+      // el buje sigue a la vista, pero su sombra nítida saltaría de sitio en cada fotograma: al
+      // girar deprisa la sombra de todo lo que gira es la del disco
+      for (const m of this.hubs) m.castShadow = solid
     }
     this.mesh.visible = s > 0.05
     // las palas han ido de (ángulo − barrido) a ángulo
@@ -181,6 +221,7 @@ export class BladeDisc {
   }
 
   dispose(): void {
+    if (this.opt.shadowSlot !== undefined) bsUniforms.bsDim.value[this.opt.shadowSlot].y = 0
     this.mesh.removeFromParent()
     this.mesh.geometry.dispose()
     ;(this.mesh.material as Material).dispose()
@@ -351,7 +392,7 @@ function flatProfile(opt: BladeDiscOptions): Profile {
     color.set([c[0], c[1], c[2], 0], b * 4)
     shape.set([b < BINS - 1 ? chord : 0, 0, chord * 0.12, 0.45], b * 4)
   }
-  return { color, shape, phase: 0, refWidth: chord / (0.7 * opt.radius), rootZ: 0, solid: [] }
+  return { color, shape, phase: 0, refWidth: chord / (0.7 * opt.radius), rootZ: 0, solid: [], hub: [] }
 }
 
 function toSrgb8(x: number): number {
@@ -491,21 +532,28 @@ function analyse(meshes: Mesh[], spin: Object3D, disc: Object3D, opt: BladeDiscO
   const period = TAU / N
   const tris = meshes.map((m) => trianglesOf(m, spin, disc))
 
-  // piezas de revolución (cono de la hélice, buje, platos): giren o no, se ven igual → se quedan como están
-  const solid = meshes.map((m, i) => {
-    if (keep(m)) return true
-    const t = tris[i]
+  const reach = tris.map((t) => {
     let rMax = 0
     for (let j = 0; j < t.length; j += 3) rMax = Math.max(rMax, Math.hypot(t[j], t[j + 1]))
-    if (rMax < 1e-3) return true
+    return rMax
+  })
+  // piezas de revolución (cono de la hélice, platos): giren o no, se ven igual → se quedan como están
+  // y no cuentan para el disco
+  const round = meshes.map((m, i) => {
+    if (keep(m) || reach[i] < 1e-3) return true
     const ra = newRaster(96)
-    rasterize(ra, t, rMax, [0, 0, 0, 0, 0])
+    rasterize(ra, tris[i], reach[i], [0, 0, 0, 0, 0])
     return ringCover(ra, 0.3, 0.9) > 0.6
   })
+  // El buje (barra, torreta, tornillos: lo que no pasa de `HUB_REACH` del radio) tampoco se oculta: un
+  // disco plano no tiene su altura y, sin él, las palas en giro quedaban flotando sobre la cabeza del
+  // rotor. Sí cuenta para el disco: deja su estela detrás, como la pala a pocas vueltas.
+  const solid = meshes.map((_, i) => round[i] || reach[i] < HUB_REACH * R)
+  const hub = solid.map((s, i) => s && !round[i])
 
   const ra = newRaster(GRID)
   meshes.forEach((m, i) => {
-    if (!solid[i]) rasterize(ra, tris[i], R, pbrOf(m, opt.fallback))
+    if (!round[i]) rasterize(ra, tris[i], R, pbrOf(m, opt.fallback))
   })
 
   const all = new Float64Array(BINS)
@@ -566,7 +614,7 @@ function analyse(meshes: Mesh[], spin: Object3D, disc: Object3D, opt: BladeDiscO
     off[b] = d - Math.round(d / period) * period
     any = true
   }
-  if (!any) return { ...flatProfile(opt), solid }
+  if (!any) return { ...flatProfile(opt), solid, hub }
 
   // Cada tramo mide un par de celdas de la rejilla: tramo a tramo las medidas bailan y el borde
   // de la cuña salía rizado. Las palas son lisas: media de los tramos vecinos (los que tienen pala).
@@ -622,5 +670,5 @@ function analyse(meshes: Mesh[], spin: Object3D, disc: Object3D, opt: BladeDiscO
     ref += chord[b]
     refN++
   }
-  return { color, shape, phase, refWidth: ref / refN / (0.7 * R), rootZ: rootN ? rootZ / rootN : 0, solid }
+  return { color, shape, phase, refWidth: ref / refN / (0.7 * R), rootZ: rootN ? rootZ / rootN : 0, solid, hub }
 }

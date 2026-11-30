@@ -50,6 +50,7 @@ import {
 import { Pass } from 'postprocessing'
 import type { Quality } from '../config.ts'
 import { WATER_MASK_GLSL, waterMaskUniforms } from './Water.ts'
+import { BS_GLSL, bsUniforms } from './BladeShadow.ts'
 
 /** Capa en la que se dibujan los que proyectan sombra (solo la ven las cámaras de sombra). */
 export const WORLD_SHADOW_LAYER = 14
@@ -211,8 +212,16 @@ function patchShader(shader: { vertexShader: string; fragmentShader: string; uni
   if (shadowOnly) {
     const target = 'gl_FragColor = vec4( color, opacity * ( 1.0 - getShadowMask() ) );'
     if (!fs.includes(target)) return fail()
-    // la sombra del aparato no se ve donde el sol ya está tapado (edificio, árbol, nube)
-    fs = fs.replace(target, 'gl_FragColor = vec4( color, opacity * ( 1.0 - getShadowMask() ) * wsSun( vWsPos, vec3( 0.0 ), 0.0 ) );')
+    // la sombra del aparato no se ve donde el sol ya está tapado (edificio, árbol, nube); a la del
+    // mapa de sombras se le suma la de las palas en giro (BladeShadow.ts)
+    fs = fs.replace(
+      target,
+      /* glsl */ `float bsK = 1.0;
+	#if NUM_DIR_LIGHTS > 0
+	bsK = bsLight( vWsPos, inverseTransformDirection( directionalLights[ 0 ].direction, viewMatrix ) );
+	#endif
+	gl_FragColor = vec4( color, opacity * ( 1.0 - getShadowMask() * bsK ) * wsSun( vWsPos, vec3( 0.0 ), 0.0 ) );`,
+    )
   } else {
     // la luz difusa de las nubes se suma a la indirecta al final del trozo de luces
     if (fs.includes('#include <lights_fragment_begin>'))
@@ -234,7 +243,7 @@ float wsCloudK = wsSunV.y * max( csGeo.y, 0.0 ) * 0.5 * ( 1.0 + dot( normal, wsU
 vec3 wsCloudIrr = vec3( 0.0 );
 vec3 geometryPosition = - vViewPosition;`,
       )
-      .replace(dir, `${dir}\n\t\twsCloudIrr += directLight.color * wsCloudK;\n\t\tdirectLight.color *= wsSunK;`)
+      .replace(dir, `${dir}\n\t\twsCloudIrr += directLight.color * wsCloudK;\n\t\tdirectLight.color *= wsSunK * bsLight( vWsPos, inverseTransformDirection( directLight.direction, viewMatrix ) );`)
     if (!fs.includes('float wsSunK')) return fail()
   }
   vs = vs.replace('#include <common>', '#include <common>\nvarying vec3 vWsPos;').replace(
@@ -251,10 +260,10 @@ vec3 geometryPosition = - vViewPosition;`,
       vWsPos = ( modelMatrix * wsP ).xyz;
     }`,
   )
-  fs = fs.replace('#include <common>', `#include <common>\nvarying vec3 vWsPos;\n${WS_GLSL}\n${CS_GLSL}`)
+  fs = fs.replace('#include <common>', `#include <common>\nvarying vec3 vWsPos;\n${WS_GLSL}\n${CS_GLSL}\n${BS_GLSL}`)
   shader.vertexShader = vs
   shader.fragmentShader = fs
-  Object.assign(shader.uniforms, wsUniforms, csUniforms)
+  Object.assign(shader.uniforms, wsUniforms, csUniforms, bsUniforms)
 
   function fail(): void {
     if (!warned) console.warn('SunShadows: material sin los trozos de shader esperados; se queda sin sombras del mundo')

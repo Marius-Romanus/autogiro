@@ -409,7 +409,8 @@ export class WreckModel {
       mesh.matrixAutoUpdate = false
       mesh.matrix.copy(this.groupMatrix.get(pc.group) ?? new Matrix4())
       mesh.layers.mask = pc.source.layers.mask
-      mesh.castShadow = pc.source.castShadow
+      // (al buje se le quita la sombra propia mientras gira deprisa: BladeDisc)
+      mesh.castShadow = pc.source.castShadow || pc.source.userData.bladeHub === true
       mesh.receiveShadow = pc.source.receiveShadow
       mesh.renderOrder = pc.source.renderOrder
       mesh.visible = pc.sourceNode === 'pilot_front' || visibleUpTo(pc.source, this.preparedFor)
