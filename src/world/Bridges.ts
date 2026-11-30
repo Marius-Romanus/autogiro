@@ -25,6 +25,7 @@ import { ChainFrame, MeshBuilder, primBounds, primHit, type Prim } from './bridg
 import { buildStructure, planStructure, type StructurePlan } from './bridgeShapes.ts'
 import { bridgeRecordsNear } from './bridgeStructures.ts'
 import { bridgeReplacedByLandmark } from './Landmarks.ts'
+import { roadDipPatches } from './roadDips.ts'
 import { loadOrthoMosaic, latToY, lonToX, Z } from './mapTiles.ts'
 import { asphaltColour, OrthoSampler } from './orthoSample.ts'
 import type { TerrainPatch } from './Runways.ts'
@@ -53,6 +54,8 @@ interface BridgeTile extends LayerTile {
   grid: Map<number, number[]>
   /** cadenas dibujadas (por sus rebajes del terreno) */
   chains: Chain[]
+  /** terraplenes que tapan las zanjas del MDT bajo las vías a nivel del suelo (roadDips.ts) */
+  dips: TerrainPatch[]
   count: number
 }
 
@@ -280,7 +283,29 @@ export class Bridges extends TileLayer<BridgeTile> {
   }
 
   protected createTile(base: LayerTile): BridgeTile {
-    return { ...base, mesh: null, decal: null, prims: [], grid: new Map(), chains: [], count: 0 }
+    return { ...base, mesh: null, decal: null, prims: [], grid: new Map(), chains: [], dips: [], count: 0 }
+  }
+
+  /** Parches del terreno vigentes, contados por las teselas que los usan. */
+  private addPatches(list: Iterable<TerrainPatch>): void {
+    for (const patch of list) {
+      const e = this.carves.get(patch.key)
+      if (e) e.refs++
+      else {
+        this.carves.set(patch.key, { patch, refs: 1 })
+        this.carveDirty = true
+      }
+    }
+  }
+
+  private dropPatches(list: Iterable<TerrainPatch>): void {
+    for (const patch of list) {
+      const e = this.carves.get(patch.key)
+      if (e && --e.refs <= 0) {
+        this.carves.delete(patch.key)
+        this.carveDirty = true
+      }
+    }
   }
 
   protected disposeTile(t: BridgeTile): void {
@@ -294,15 +319,9 @@ export class Bridges extends TileLayer<BridgeTile> {
       t.decal.geometry.dispose()
       t.decal = null
     }
-    for (const c of t.chains) {
-      for (const patch of terrainPatches(c)) {
-        const e = this.carves.get(patch.key)
-        if (e && --e.refs <= 0) {
-          this.carves.delete(patch.key)
-          this.carveDirty = true
-        }
-      }
-    }
+    for (const c of t.chains) this.dropPatches(terrainPatches(c))
+    this.dropPatches(t.dips)
+    t.dips = []
     this.count -= t.count
     t.chains = []
     t.prims = []
@@ -336,7 +355,10 @@ export class Bridges extends TileLayer<BridgeTile> {
     let p = plans.get(c)
     if (!p) {
       p = (async () => {
-        // (los puentes modelados aparte, como el Tower Bridge de Landmarks.ts, sin estructura genérica)
+        // (los puentes modelados aparte, como el Tower Bridge de Landmarks.ts, sin estructura genérica;
+        // también la cadena entera si su centro cae en la zona: planStructure vuelve a buscar el
+        // registro propio del puente sin este filtro —Puente Nuevo de Ronda—)
+        if (bridgeReplacedByLandmark(c.lat[c.n >> 1], c.lon[c.n >> 1])) return null
         const recs = (await bridgeRecordsNear(c)).filter((r) => !bridgeReplacedByLandmark(r.lat, r.lon))
         return recs.length ? planStructure(c, recs, net, builder) : null
       })().catch(() => null)
@@ -367,6 +389,14 @@ export class Bridges extends TileLayer<BridgeTile> {
     const planCache = this.plans
     await net.close(t.x, t.y)
     if (signal.aborted || this.disposed) return
+    // zanjas del MDT bajo las vías del suelo (solo con el MDT del IGN, que las trae: ver roadDips.ts)
+    if (this.opts.carve) {
+      const nearBridge = (la: number, lo: number, r: number): boolean => net.piecesNear(...geoToUnit(la, lo), r).length > 0
+      const dips = await roadDipPatches(net.groundOf(t.x, t.y), this.heights, t.key, nearBridge).catch(() => [])
+      if (signal.aborted || this.disposed) return
+      t.dips = dips
+      this.addPatches(dips)
+    }
     const key = tileKey(t.x, t.y)
     const pieces = net.piecesOf(t.x, t.y)
     if (pieces.length === 0) {
@@ -400,7 +430,7 @@ export class Bridges extends TileLayer<BridgeTile> {
       if (!(await slicer.yield(signal))) return
       const fr = new ChainFrame(c, t.frame)
       const plan = plans.get(c) ?? null
-      this.meshChain(mb, prims, fr, key, plan, tops.get(c) ?? null)
+      this.meshChain(mb, prims, fr, key, plan, tops.get(c) ?? null, chains)
       // la estructura entera la dibuja la tesela donde cae su centro
       if (plan && plan.owner === c && pieceTileAt(c, plan.centre) === key) buildStructure(mb, prims, fr, plan)
     }
@@ -458,24 +488,16 @@ export class Bridges extends TileLayer<BridgeTile> {
     t.chains = [...chains]
     t.count = chains.size
     this.count += t.count
-    for (const c of chains) {
-      for (const patch of terrainPatches(c)) {
-        const e = this.carves.get(patch.key)
-        if (e) e.refs++
-        else {
-          this.carves.set(patch.key, { patch, refs: 1 })
-          this.carveDirty = true
-        }
-      }
-    }
+    for (const c of chains) this.addPatches(terrainPatches(c))
     t.state = 'ready'
   }
 
   /** Tablero, pretiles, pilas y estribos de los tramos de la cadena que caen en esta tesela. */
-  private meshChain(mb: MeshBuilder, prims: Prim[], fr: ChainFrame, key: number, plan: StructurePlan | null, top: Color | null): void {
+  private meshChain(mb: MeshBuilder, prims: Prim[], fr: ChainFrame, key: number, plan: StructurePlan | null, top: Color | null, all: Iterable<Chain>): void {
     const c = fr.chain
     const mine = (i: number) => c.parts[c.part[i]].piece.tile === key
     const depthAt = (s: number) => (plan ? plan.depth(c, s) : c.depth)
+    const joined = c.companion ? null : joinedSides(c, all)
     for (let i = 0; i + 1 < c.n; i++) {
       if (!mine(i)) continue
       const piece = c.parts[c.part[i]].piece
@@ -487,7 +509,7 @@ export class Bridges extends TileLayer<BridgeTile> {
       for (let j = 0; j < cuts; j++) {
         const s0 = sA + ((sB - sA) * j) / cuts
         const s1 = sA + ((sB - sA) * (j + 1)) / cuts
-        const sec = section(piece, hw, c.companion, plan && plan.solid(c, (s0 + s1) / 2) ? plan : null, top)
+        const sec = section(piece, hw, c.companion, plan && plan.solid(c, (s0 + s1) / 2) ? plan : null, top, joined ? joined[i] : 0)
         const d0 = depthAt(s0)
         const d1 = depthAt(s1)
         // los extremos del tramo, exactos en su estación; los cortes intermedios, interpolados
@@ -753,6 +775,73 @@ function lowerStation(c: Chain, s: number): number {
   return lo
 }
 
+/**
+ * Por cada tramo (estación i a i+1) de la cadena, los lados (1 izquierda, 2 derecha) por los que
+ * su tablero se solapa con el de otra cadena dibujada a la misma altura: donde se juntan o se
+ * separan dos ramales, o en el trozo corto que los une. Allí no van pretil por ese lado ni marcas
+ * viales (cada tablero pintaba sus líneas y su pretil encima del otro y salían rayas cruzadas en
+ * diagonal: Madrid, 40,4342 −3,7353). Los tableros que solo se tocan (las dos calzadas de una
+ * autovía) no cuentan.
+ */
+function joinedSides(c: Chain, all: Iterable<Chain>): Uint8Array {
+  const out = new Uint8Array(c.n)
+  let s0 = Infinity, w0 = Infinity, n0 = -Infinity, e0 = -Infinity
+  for (let i = 0; i < c.n; i++) {
+    s0 = Math.min(s0, c.lat[i])
+    n0 = Math.max(n0, c.lat[i])
+    w0 = Math.min(w0, c.lon[i])
+    e0 = Math.max(e0, c.lon[i])
+  }
+  const pad = 30
+  for (const o of all) {
+    if (o === c || o.companion || o.parts[0].piece.kind !== c.parts[0].piece.kind) continue
+    let overlaps = false
+    for (let k = 0; k < o.n && !overlaps; k++) {
+      overlaps = o.lat[k] > s0 - pad / c.mLat && o.lat[k] < n0 + pad / c.mLat && o.lon[k] > w0 - pad / c.mLon && o.lon[k] < e0 + pad / c.mLon
+    }
+    if (!overlaps) continue
+    // la otra cadena en el plano de esta
+    const oe = Float64Array.from(o.lon, (v) => (v - c.lon0) * c.mLon)
+    const on = Float64Array.from(o.lat, (v) => (v - c.lat0) * c.mLat)
+    for (let i = 0; i + 1 < c.n; i++) {
+      const px = (c.e[i] + c.e[i + 1]) / 2
+      const py = (c.nn[i] + c.nn[i + 1]) / 2
+      const deck = (c.deck[i] + c.deck[i + 1]) / 2
+      const hw = (c.hw[i] + c.hw[i + 1]) / 2
+      let best = Infinity
+      let bk = -1
+      let bt = 0
+      for (let k = 0; k + 1 < o.n; k++) {
+        const dx = oe[k + 1] - oe[k]
+        const dy = on[k + 1] - on[k]
+        const l2 = dx * dx + dy * dy
+        if (l2 < 1e-9) continue
+        const t = Math.min(1, Math.max(0, ((px - oe[k]) * dx + (py - on[k]) * dy) / l2))
+        const d = Math.hypot(px - oe[k] - dx * t, py - on[k] - dy * t)
+        if (d < best) {
+          best = d
+          bk = k
+          bt = t
+        }
+      }
+      if (bk < 0) continue
+      // (solapados de verdad: el eje de uno cae dentro del otro; rozarse por las esquinas junto a
+      // un cruce no cuenta, o un tablero de 14 m perdía las marcas en todo su largo)
+      const ohw = o.hw[bk] + (o.hw[bk + 1] - o.hw[bk]) * bt
+      if (best >= Math.max(hw, ohw) - 0.3) continue
+      const odeck = o.deck[bk] + (o.deck[bk + 1] - o.deck[bk]) * bt
+      if (Math.abs(odeck - deck) > 1.5) continue
+      // lado: el de la otra cadena respecto al sentido de esta (derecha de (te, tn) = (tn, −te))
+      const qx = oe[bk] + (oe[bk + 1] - oe[bk]) * bt - px
+      const qy = on[bk] + (on[bk + 1] - on[bk]) * bt - py
+      const right = qx * c.tn[i] - qy * c.te[i]
+      // (casi encima: los dos lados)
+      out[i] |= best < 0.5 ? 3 : right > 0 ? 2 : 1
+    }
+  }
+  return out
+}
+
 /** Tesela (clave) del tramo que pasa por la posición s de la cadena. */
 function pieceTileAt(c: Chain, s: number): number {
   return c.parts[c.part[Math.min(c.n - 2, lowerStation(c, s))]].piece.tile
@@ -775,9 +864,11 @@ interface Section {
 
 /**
  * Sección transversal del tablero según la vía. `solid`: fábrica maciza de un puente de arcos
- * (del ancho de todo el conjunto, con la calzada y sus pretiles encima).
+ * (del ancho de todo el conjunto, con la calzada y sus pretiles encima). `joined`: lados (1
+ * izquierda, 2 derecha) por los que el tablero se solapa con otro a su altura, donde se juntan
+ * dos ramales: sin pretil por ese lado ni marcas viales (las de los dos se cruzaban en diagonal).
  */
-function section(piece: BridgePiece, hw: number, companion: boolean, solid: StructurePlan | null = null, asphalt: Color | null = null): Section {
+function section(piece: BridgePiece, hw: number, companion: boolean, solid: StructurePlan | null = null, asphalt: Color | null = null, joined = 0): Section {
   const kind = piece.kind
   const pw = kind === 'path' ? 0.07 : kind === 'rail' ? 0.2 : 0.3
   const ph = kind === 'path' ? 1.1 : kind === 'rail' ? 0.45 : 0.85
@@ -822,14 +913,18 @@ function section(piece: BridgePiece, hw: number, companion: boolean, solid: Stru
       rail: ph,
     }
   }
+  // (lado que se junta con otro tablero: sin pretil, a ras de la calzada)
+  const phL = joined & 1 ? 0 : ph
+  const phR = joined & 2 ? 0 : ph
+  if (joined) marks = 0
   return {
     pts: [
-      [-hw, ph, false],
-      [-hw + pw, ph, false],
+      [-hw, phL, false],
+      [-hw + pw, phL, false],
       [-hw + pw, 0, false],
       [hw - pw, 0, false],
-      [hw - pw, ph, false],
-      [hw, ph, false],
+      [hw - pw, phR, false],
+      [hw, phR, false],
       [hw, fa, true],
       [bw, 1, true],
       [-bw, 1, true],

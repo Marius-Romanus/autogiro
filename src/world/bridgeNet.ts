@@ -65,6 +65,8 @@ export interface GroundWay {
   gx: Float64Array
   gy: Float64Array
   hw: number
+  /** clase de OpenMapTiles (motorway, trunk, rail…) */
+  cls: string
 }
 
 /** Edificio alto de la tesela (las torres de algunos puentes están modeladas como edificios en OSM). */
@@ -287,6 +289,11 @@ export class BridgeNet {
 
   piecesOf(x: number, y: number): BridgePiece[] {
     return this.tiles.get(tileKey(x, y))?.pieces ?? []
+  }
+
+  /** Calzadas y vías a nivel del suelo de la tesela (recortadas a ella). */
+  groundOf(x: number, y: number): GroundWay[] {
+    return this.tiles.get(tileKey(x, y))?.ground ?? []
   }
 
   /**
@@ -543,6 +550,37 @@ export class BridgeNet {
     return false
   }
 
+  /**
+   * Calzadas y vías a nivel del suelo de las teselas cargadas que tocan el recuadro (unidades
+   * globales). Cada una va recortada a su tesela: una calle larga puede salir en varios trozos.
+   */
+  groundWaysIn(gx0: number, gy0: number, gx1: number, gy1: number): GroundWay[] {
+    const out: GroundWay[] = []
+    for (let ty = Math.floor(gy0 / E); ty <= Math.floor(gy1 / E); ty++) {
+      for (let tx = Math.floor(gx0 / E); tx <= Math.floor(gx1 / E); tx++) {
+        const t = this.tiles.get(tileKey(tx, ty))
+        if (!t) continue
+        for (const w of t.ground) {
+          let inside = false
+          for (let k = 0; k < w.gx.length && !inside; k++) inside = w.gx[k] >= gx0 && w.gx[k] <= gx1 && w.gy[k] >= gy0 && w.gy[k] <= gy1
+          // (o un tramo largo que cruza el recuadro sin vértices dentro)
+          if (!inside) {
+            let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity
+            for (let k = 0; k < w.gx.length; k++) {
+              x0 = Math.min(x0, w.gx[k])
+              x1 = Math.max(x1, w.gx[k])
+              y0 = Math.min(y0, w.gy[k])
+              y1 = Math.max(y1, w.gy[k])
+            }
+            inside = x1 >= gx0 && x0 <= gx1 && y1 >= gy0 && y0 <= gy1
+          }
+          if (inside) out.push(w)
+        }
+      }
+    }
+    return out
+  }
+
   // -------------------------------------------------------------------------
 
   private addTile(t: NetTile, vt: VectorTile): void {
@@ -615,7 +653,7 @@ export class BridgeNet {
               gx[j] = t.x * E + q.x * k
               gy[j] = t.y * E + q.y * k
             })
-            t.ground.push({ gx, gy, hw })
+            t.ground.push({ gx, gy, hw, cls })
           }
         }
         continue

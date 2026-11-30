@@ -47,6 +47,8 @@ const RAMP_MAX = 60
  * de golpe y los semirremolques se doblaban sobre la cresta.
  */
 const VCURVE = 30
+/** largo (m) en el que la rasante se funde con la altura del terreno en un extremo que vuelve al suelo */
+const PIN = 15
 /** el rebaje se funde con el terreno en los últimos metros de su ancho */
 const CARVE_BLEND = 6
 /** relleno de los accesos: talud del terraplén (m en horizontal por m de altura) */
@@ -433,6 +435,25 @@ export class ChainBuilder {
       c.deck[i] = sh / sw
       c.dTerm[i] = dMin
     }
+    // Un extremo que vuelve al suelo, a la altura de su terreno: la media ponderada con 1/distancia
+    // le da un peso de 1 a su propio terminal y de 1/d a los que estén a pocos metros (los de un
+    // ramal o una calzada paralela que acaban al lado), y con uno de esos 8 m más alto el tablero
+    // acababa 1,8 m por encima de la calle (Madrid, 40,4343 −3,7359). Se funde en PIN m.
+    for (const [node, end] of [
+      [startNode, 0],
+      [endNode, n - 1],
+    ] as Array<[BridgeNode, number]>) {
+      if (!this.net.isTerminal(node)) continue
+      const h = await this.terminalHeight(node)
+      if (h === null) continue
+      const delta = h - c.deck[end]
+      for (let i = 0; i < n; i++) {
+        const d = Math.abs(c.s[i] - c.s[end])
+        if (d >= PIN) continue
+        const t = 1 - d / PIN
+        c.deck[i] += delta * t * t * (3 - 2 * t)
+      }
+    }
 
     // tableros incrustados en el terreno: rebajarlo (y contar con el terreno ya rebajado). Si el
     // terreno bajo el eje queda 20 m o más por encima del de los lados (un tablero alto metido en
@@ -497,8 +518,14 @@ export class ChainBuilder {
     let maxClear = 0
     for (let i = 0; i < n; i++) maxClear = Math.max(maxClear, c.deck[i] - g[i])
     c.maxClear = maxClear
-    // (más de un 30 % de pendiente: escaleras o un dato raro)
-    c.draw = maxClear >= MIN_CLEAR && len >= 8 && Math.abs(c.deck[n - 1] - c.deck[0]) < 0.3 * len + 1
+    // (más de un 30 % de pendiente: escaleras o un dato raro). Las cadenas de menos de 8 m son
+    // recortes sueltos, salvo las que unen dos cruces de tableros: en un enlace OSM parte la
+    // calzada donde se juntan los ramales y ese trozo de 5 m es el que cierra el tablero (sin él
+    // quedaba un hueco con el canto a la vista: en Madrid, 40,4342 −3,7353, dos ramales de 10,5 m
+    // se juntan en un tablero de 14 m).
+    // (closed: los dos extremos son cruces de verdad, no el borde de una tesela aún sin cargar)
+    const link = !c.startTerminal && !c.endTerminal && c.closed
+    c.draw = maxClear >= MIN_CLEAR && (len >= 8 || (link && len >= 1)) && Math.abs(c.deck[n - 1] - c.deck[0]) < 0.3 * len + 1
     if (!c.draw) {
       c.carve = null
       return c
@@ -646,6 +673,9 @@ export class ChainBuilder {
         const [la, lo] = geoAt(d, o)
         const h = this.heights.sample(la, lo)
         if (h === null || t <= h + 0.05) continue
+        // (la calzada que sigue al puente, en sus primeros metros, nunca: una calle que pasa justo
+        // por debajo del extremo dejaba un surco de 1 m y 2 m de hondo al acabar el tablero)
+        if (Math.abs(o) <= hw + 0.3 && d >= -1 && d <= 3) continue
         const [gx, gy] = geoToUnit(la, lo)
         if (this.net.onGroundWay(gx, gy, 0.5, skip)) blocked[a * no + b] = 1
       }
@@ -994,6 +1024,7 @@ export class ChainBuilder {
     const { e, nn, lat0, lon0, mLat, mLon } = c
     const [fl, fr] = floor
     const [rl, rr] = reach
+    const guard = this.groundGuard(c, w, south, west, north, east, top, floor)
     c.carve = {
       key: `bridge:${c.key}`,
       south,
@@ -1041,9 +1072,85 @@ export class ChainBuilder {
         const left = fl[bi] + (fl[bi + 1] - fl[bi]) * bt
         const right = fr[bi] + (fr[bi + 1] - fr[bi]) * bt
         const base = left + (right - left) * Math.min(1, Math.max(0, (boff + reachL) / (reachL + reachR)))
-        return base < h ? h + k * (base - h) : h
+        if (base >= h) return h
+        const carved = h + k * (base - h)
+        // junto a una calle o vía a nivel del suelo que no pasa por debajo, en talud desde su borde
+        if (guard.length === 0) return carved
+        let allowed = Infinity
+        for (let q = 0; q < guard.length; q += 5) {
+          const ax = guard[q]
+          const ay = guard[q + 1]
+          const bx = guard[q + 2]
+          const by = guard[q + 3]
+          const edge = guard[q + 4]
+          const reachG = edge + FILL_SLOPE * (h - carved)
+          if (px < Math.min(ax, bx) - reachG || px > Math.max(ax, bx) + reachG || py < Math.min(ay, by) - reachG || py > Math.max(ay, by) + reachG) continue
+          const dx = bx - ax
+          const dy = by - ay
+          const l2 = dx * dx + dy * dy
+          const t = l2 > 1e-9 ? Math.min(1, Math.max(0, ((px - ax) * dx + (py - ay) * dy) / l2)) : 0
+          const dd = Math.hypot(px - ax - dx * t, py - ay - dy * t)
+          allowed = Math.min(allowed, Math.max(0, dd - edge) / FILL_SLOPE)
+          if (allowed === 0) return h
+        }
+        return Math.max(carved, h - allowed)
       },
     }
+  }
+
+  /**
+   * Calles y vías a nivel del suelo que el rebaje de un puente incrustado no debe hundir, como
+   * segmentos [ax, ay, bx, by, borde] en metros del plano de la cadena (borde = semiancho + 1 m).
+   * El rebaje se extiende a los lados del tablero hasta el suelo de al lado (hasta 125 m en los
+   * altos) y se llevaba por delante el acceso de otro puente paralelo que vuelve al suelo allí
+   * (en Fuenlabrada, 40,3364 −3,8518, un hoyo de 8 m justo al acabar el tablero de un ramal) o
+   * una calle que va junto al puente. Las que cruzan bajo el tablero no cuentan: el MDT las trae
+   * a la altura de la calzada y hay que bajarlas hasta el suelo, que es para lo que está el rebaje.
+   */
+  private groundGuard(c: Chain, w: Float32Array, south: number, west: number, north: number, east: number, top: Float32Array, floor: Float32Array[]): Float64Array {
+    const n = c.n
+    let depth = 0
+    for (let i = 0; i < n; i++) if (w[i] > 0) depth = Math.max(depth, top[i] - Math.min(floor[0][i], floor[1][i]))
+    const pad = FILL_SLOPE * depth + 10
+    const padLat = pad / c.mLat
+    const padLon = pad / c.mLon
+    const [gx0, gy1] = geoToUnit(south - padLat, west - padLon)
+    const [gx1, gy0] = geoToUnit(north + padLat, east + padLon)
+    const ways = this.net.groundWaysIn(gx0, gy0, gx1, gy1)
+    if (ways.length === 0) return new Float64Array(0)
+    const local = (gx: number, gy: number): [number, number] => {
+      const [la, lo] = unitToGeo(gx, gy)
+      return [(lo - c.lon0) * c.mLon, (la - c.lat0) * c.mLat]
+    }
+    // tramos del eje con rebaje (los que cruza una calle que pasa por debajo)
+    const axis: number[] = []
+    for (let i = 0; i + 1 < n; i++) if (w[i] > 0 || w[i + 1] > 0) axis.push(i)
+    const crosses = (ax: number, ay: number, bx: number, by: number): boolean => {
+      for (const i of axis) {
+        const cx = c.e[i]
+        const cy = c.nn[i]
+        const dx = c.e[i + 1] - cx
+        const dy = c.nn[i + 1] - cy
+        const ex = bx - ax
+        const ey = by - ay
+        const den = dx * ey - dy * ex
+        if (Math.abs(den) < 1e-9) continue
+        const u = ((ax - cx) * ey - (ay - cy) * ex) / den
+        const v = ((ax - cx) * dy - (ay - cy) * dx) / den
+        if (u >= -0.02 && u <= 1.02 && v >= 0 && v <= 1) return true
+      }
+      return false
+    }
+    const out: number[] = []
+    for (const way of ways) {
+      const pts: Array<[number, number]> = []
+      for (let k = 0; k < way.gx.length; k++) pts.push(local(way.gx[k], way.gy[k]))
+      let under = false
+      for (let k = 1; k < pts.length && !under; k++) under = crosses(pts[k - 1][0], pts[k - 1][1], pts[k][0], pts[k][1])
+      if (under) continue
+      for (let k = 1; k < pts.length; k++) out.push(pts[k - 1][0], pts[k - 1][1], pts[k][0], pts[k][1], way.hw + 1)
+    }
+    return Float64Array.from(out)
   }
 
   /** Pilas: vanos iguales a lo largo de la cadena, esquivando calzadas y vías que pasan por debajo. */
