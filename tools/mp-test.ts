@@ -72,12 +72,17 @@ try {
 
   const b = new Bot()
   await b.open()
-  b.send({ t: 'join', code: wa.code.toLowerCase(), ...profile('<b>Bea</b>') })
+  b.send({ t: 'join', code: wa.code.toLowerCase(), ...profile('<b>Bea</b>'), livery: 'metallic-blue' })
   const wb = await b.next('welcome')
   check(wb.peers.length === 1 && wb.peers[0].name === 'Ana' && wb.slot === 1, 'unirse (código en minúsculas) → ve a Ana, puesto 1')
   check(wb.c?.locationId === 'lemt26' && wb.c.simTime === 1.7e12 && wb.age >= 0, 'recibe las condiciones del anfitrión')
   const ja = await a.next('join')
   check(ja.peer.name === 'bBea/b', `el nombre se limpia de etiquetas («${ja.peer.name}»)`)
+  // color de catálogo del aparato (src/aircraft/liveries.ts): va con el perfil
+  check(wb.peers[0].livery === '' && ja.peer.livery === 'metallic-blue', 'el color del aparato llega con el perfil (vacío si no se eligió)')
+  b.send({ t: 'profile', ...profile('<b>Bea</b>'), livery: 'bright-red' })
+  const la = await a.next('profile')
+  check(la.id === wb.id && la.livery === 'bright-red', 'el cambio de color se avisa a la sala')
 
   b.send({ t: 's', ts: 1, sq: 0, st: 1, p: [1, 2, 3], q: [0, 0, 0, 1], v: [0, 0, 0], n: [0, 1, 0], hb: [0, 1.7, 0], rr: 300, er: 5000, hp: 0, hr: 0, rd: 0, ns: 0, sp: 0, sr: 0, g: 0 })
   const sa = await a.next('s')

@@ -79,6 +79,8 @@ export interface PeerInfo {
   passenger: boolean
   /** con flotadores (otro modelo del mismo aparato; no llega de versiones anteriores) */
   floats?: boolean
+  /** color de catálogo (id de aircraft/liveries.ts; vacío o ausente = el del modelo; no llega de versiones anteriores) */
+  livery?: string
   /** radio de voz: bits RADIO_ON / RADIO_OPUS (no llega de versiones anteriores: apagada) */
   radio?: number
   /** puesto en la sala (0 = anfitrión original): separa los puntos de salida */
@@ -164,10 +166,10 @@ export interface StateMsg {
 }
 
 export type ClientMsg =
-  | { t: 'create'; name: string; aircraft: string; passenger: boolean; floats?: boolean; radio?: number }
-  | { t: 'join'; code: string; name: string; aircraft: string; passenger: boolean; floats?: boolean; radio?: number }
+  | { t: 'create'; name: string; aircraft: string; passenger: boolean; floats?: boolean; livery?: string; radio?: number }
+  | { t: 'join'; code: string; name: string; aircraft: string; passenger: boolean; floats?: boolean; livery?: string; radio?: number }
   | { t: 'leave' }
-  | { t: 'profile'; name: string; aircraft: string; passenger: boolean; floats?: boolean; radio?: number }
+  | { t: 'profile'; name: string; aircraft: string; passenger: boolean; floats?: boolean; livery?: string; radio?: number }
   | { t: 'cond'; c: RoomConditions }
   | { t: 'chat'; text: string }
   | { t: 'ev'; k: 'crash'; text: string }
@@ -190,7 +192,7 @@ export type ServerMsg =
   | { t: 'join'; peer: PeerInfo }
   | { t: 'leave'; id: number }
   | { t: 'host'; id: number }
-  | { t: 'profile'; id: number; name: string; aircraft: string; passenger: boolean; floats?: boolean; radio?: number }
+  | { t: 'profile'; id: number; name: string; aircraft: string; passenger: boolean; floats?: boolean; livery?: string; radio?: number }
   | { t: 'cond'; c: RoomConditions }
   | { t: 'chat'; id: number; text: string }
   | { t: 'ev'; id: number; k: 'crash'; text: string }

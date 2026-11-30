@@ -28,6 +28,7 @@ import { AircraftLights } from './AircraftLights.ts'
 import { PilotRig } from './PilotRig.ts'
 import { BladeDisc } from './BladeDisc.ts'
 import { applyAircraftWear } from './AircraftWear.ts'
+import { paintLivery, type Livery } from './liveries.ts'
 
 export const SHADOW_ONLY_LAYER = 11
 
@@ -129,7 +130,11 @@ export class AircraftView {
   loaded = false
   private rotorRest = new Vector3()
 
-  constructor() {
+  /** el aparato que se pilota: sus palas en giro dan sombra (BladeShadow.ts) */
+  private readonly player: boolean
+
+  constructor(player = false) {
+    this.player = player
     this.root.add(this.model)
     this.model.position.copy(CG).negate()
     this.makeBlurDiscs()
@@ -177,8 +182,10 @@ export class AircraftView {
    * Carga un modelo (o lo cambia por otro: el anterior se descarta). `af`: su ficha de
    * vuelo, de la que salen el tamaño del rotor y de la hélice, las palas, la reductora…
    */
-  async load(url: string, af: Airframe = GENERIC): Promise<void> {
+  async load(url: string, af: Airframe = GENERIC, livery: Livery | null = null): Promise<void> {
     const token = ++this.loadToken
+    // (ya desde ahora: un setLivery que llegue mientras se descarga el modelo manda sobre este)
+    this.livery = livery
     const vis = visualSpec(af)
     let scene: Object3D
     let key = (url.split('/').pop() ?? '').replace(/\.glb$/i, '')
@@ -204,6 +211,16 @@ export class AircraftView {
     this.setupModel(scene)
     this.setCockpitView(this.cockpitView)
     this.loaded = true
+  }
+
+  /** color de catálogo con el que va pintado (liveries.ts); null = el del modelo */
+  private livery: Livery | null = null
+
+  /** Repinta el aparato cargado con otro de sus colores de catálogo (null: el del modelo). */
+  setLivery(livery: Livery | null): void {
+    if (livery === this.livery) return
+    this.livery = livery
+    if (this.loaded) for (const c of this.model.children) paintLivery(c, livery)
   }
 
   /** Quita el modelo cargado (cambio de aparato desde el menú). */
@@ -318,6 +335,7 @@ export class AircraftView {
       }
     })
 
+    if (this.livery) paintLivery(scene, this.livery)
     this.model.add(scene)
     scene.updateMatrixWorld(true)
     // polvo, barro de las ruedas, hollín del escape… (antes de mover nada: va por la postura de reposo)
@@ -369,9 +387,9 @@ export class AircraftView {
   private makeBlurDiscs(): void {
     const vis = this.vis
     // el rotor antes que la hélice (en vista de persecución la hélice queda delante)
-    this.rotorDisc = new BladeDisc({ radius: vis.rotorR, blades: vis.rotorBlades, cone: ROTOR_CONE, renderOrder: 3, fallback: ROTOR_BLADE })
+    this.rotorDisc = new BladeDisc({ radius: vis.rotorR, blades: vis.rotorBlades, cone: ROTOR_CONE, renderOrder: 3, fallback: ROTOR_BLADE, shadowSlot: this.player ? 0 : undefined })
     this.rotorDisc.mesh.rotation.x = -Math.PI / 2
-    this.propDisc = new BladeDisc({ radius: vis.propR, blades: vis.propBlades, cone: 0, renderOrder: 5, fallback: PROP_BLADE })
+    this.propDisc = new BladeDisc({ radius: vis.propR, blades: vis.propBlades, cone: 0, renderOrder: 5, fallback: PROP_BLADE, shadowSlot: this.player ? 1 : undefined })
     this.propDisc.mesh.rotation.y = Math.PI / 2
   }
 

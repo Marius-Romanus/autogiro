@@ -212,6 +212,25 @@ def project(target, pts_dirs, off):
     return out
 
 
+def continuous(q, label=''):
+    """Longest run of projected points without a jump. A ray that passes through the cockpit opening
+    lands on the floor or on the far wall inside it; tubed through, those points drew bars across the
+    cabin (seen from the seat as a red X in front of the panel)."""
+    if len(q) < 3:
+        return q
+    gaps = sorted((b - a).length for a, b in zip(q, q[1:]))
+    jump = max(0.03, 2.5 * gaps[len(gaps) // 2])
+    runs = [[q[0]]]
+    for a, b in zip(q, q[1:]):
+        if (b - a).length > jump:
+            runs.append([])
+        runs[-1].append(b)
+    best = max(runs, key=len)
+    if len(best) < len(q):
+        print('  crease %s: kept %d of %d points (dropped the ones that fell into the cockpit)' % (label, len(best), len(q)))
+    return best
+
+
 def panel_lines(pod):
     mb = MB('panel_lines')
     for sy in (1, -1):
@@ -248,7 +267,7 @@ def panel_lines(pod):
                 phi = 0.5 * math.pi * min(1.0, t * 2.2)
                 d = V(0, sy * math.sin(phi), math.cos(phi))
                 pts.append((R(x, z, 0.0) + V(0, sy * 0.15 * math.sin(phi), 0), d))
-            q = project(pod, pts, 0.0006)
+            q = continuous(project(pod, pts, 0.0006), 'hood %.2f %+d' % (x_top, sy))
             if len(q) > 2:
                 mb.tube(catmull(q, 3), 0.0024, 'Crease', n=6)
     # the same segment lines across the nose deck (front view: three gull-wing creases)
@@ -259,7 +278,7 @@ def panel_lines(pod):
             x = x0 + 0.045 * (math.cos(1.5 * math.pi * u) - 1) * 0.5 - 0.03 * abs(u)
             w = pod_y(x, -1.92)
             pts.append((R(x, -1.55, u * 0.74 * w), V(0, 0, 1)))
-        q = project(pod, pts, 0.0006)
+        q = continuous(project(pod, pts, 0.0006), 'deck %.2f' % x0)
         if len(q) > 2:
             mb.tube(catmull(q, 3), 0.0022, 'Crease', n=6)
     # moulded shoulder creases from the windscreen corners to the beak tip
@@ -270,7 +289,7 @@ def panel_lines(pod):
             x = lerp(1.62, 2.20, t)
             z = lerp(-1.76, -2.14, t ** 1.1)
             pts.append((R(x, z, 0.0), V(0, sy, 0.9).normalized()))
-        q = project(pod, pts, 0.0006)
+        q = continuous(project(pod, pts, 0.0006), 'shoulder %+d' % sy)
         if len(q) > 2:
             mb.tube(catmull(q, 3), 0.0022, 'Crease', n=6)
     return mb.finish(sharp_angle=60)

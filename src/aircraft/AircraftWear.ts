@@ -1,6 +1,10 @@
-// Desgaste de los aparatos: polvo posado, barro de las ruedas en los bajos, hollín tras el escape,
-// goma polvorienta, acero del escape recalentado y, sobre todo, un barniz que no brilla igual en
-// todas partes (lo que más delata a una pintura «de plástico»).
+// Desgaste de los aparatos: barro seco salpicado por las ruedas, mosquitos en lo que va por delante,
+// hollín tras el escape, un velo de polvo en lo que mira arriba, goma polvorienta y el acero del
+// escape recalentado.
+//
+// La pintura en sí no se toca. La primera versión variaba el color y el brillo del barniz a manchas
+// suaves por toda la carrocería y el aparato parecía mal pintado, no usado: la suciedad de verdad
+// va encima de una pintura pareja, tiene forma (motas, churretones) y está donde se ensucia.
 //
 // Se hace al cargar el modelo y en el shader, no en Blender: vale para todos los aparatos (y los que
 // vengan) sin volver a exportar ningún GLB ni añadirles texturas, y no cuesta dibujos de más.
@@ -8,7 +12,8 @@
 // - Al cargar, cada vértice recibe dos atributos: `wxP`, su posición en el marco del modelo en
 //   reposo (el ruido va pegado a la pieza aunque gire o se mueva, y a la misma escala en todas), y
 //   `wxM`, cuatro máscaras que dependen de dónde está la pieza en el aparato y por eso no pueden
-//   salir del shader: bajos y estela de las ruedas, cercanía al escape, caras que miran arriba.
+//   salir del shader: bajos y estela de las ruedas, cercanía al escape, caras que miran arriba y
+//   caras que miran hacia delante.
 // - Los materiales se reconocen por su nombre (los modelos comparten nomenclatura: Paint_*,
 //   Metal_Frame, Engine, Rubber, Steel_Exhaust…). Lo que no está en la lista no se toca: pilotos,
 //   lentes, botones y, sobre todo, las caras de los instrumentos.
@@ -34,7 +39,7 @@ export function wearFor(modelKey: string): number {
 }
 
 /**
- * Qué desgaste admite cada material: x suciedad (polvo, barro, manchas), y variación del brillo,
+ * Qué desgaste admite cada material: x suciedad (polvo, barro, mosquitos), y cuánto brillo le quita,
  * z hollín del escape, w clase (0 normal, 1 goma, 2 motor, 3 acero del escape).
  */
 const CLASSES: Array<[RegExp, [number, number, number, number]]> = [
@@ -58,38 +63,52 @@ uniform float wxWear;
 varying vec3 vWxP;
 varying vec4 vWxM;
 ${WX_COMMON_GLSL}
-// col: albedo; gloss: lo que sube la rugosidad (también la del barniz); M: bajos, escape, arriba
+// motas nítidas (barro seco, mosquitos): d = cuántas (0–1). De lejos, su cobertura media.
+float wxSpeck(vec3 p, float d) {
+  if (d <= 0.004) return 0.0;
+  float th = 1.0 - 0.38 * d;
+  float k = wxSeen3(p);
+  float s = k > 0.0 ? smoothstep(th - 0.035, th + 0.035, wxNoise3(p)) : 0.0;
+  return mix(0.45 * d * d, s, k);
+}
+// col: albedo; gloss: lo que sube la rugosidad (también la del barniz); M: bajos, escape, arriba, frente
 void wxAircraft(inout vec3 col, inout float gloss, vec3 P, vec4 M, vec4 cfg, float k) {
-  float m1 = wxBand3(P * 2.1);
-  float m2 = wxBand3(P * 13.0);
-  vec3 dustCol = vec3(0.36, 0.32, 0.27);
   if (cfg.w > 2.5) {
     // acero recalentado: del paja al pardo y al azulado, a tramos
     float heat = 0.5 + 0.5 * wxBand3(P * 5.0 + 3.7);
     col *= mix(vec3(1.0), mix(vec3(0.95, 0.70, 0.42), vec3(0.50, 0.52, 0.72), smoothstep(0.55, 0.9, heat)), 0.75 * k);
-    col *= 1.0 - 0.35 * k * smoothstep(0.1, 0.8, m2);
+    col *= 1.0 - 0.35 * k * smoothstep(0.1, 0.8, wxBand3(P * 13.0));
     gloss += 0.25 * k;
     return;
   }
-  col *= 1.0 + k * cfg.x * (0.08 * m1 + 0.05 * m2);
-  // polvo posado en lo que mira arriba y barro de las ruedas en los bajos, a ráfagas
-  float dust = M.b * (0.55 + 0.45 * m1) * cfg.x * k * 0.7;
-  float grime = M.r * smoothstep(-0.45, 0.45, wxBand3(P * 6.0) + 0.5 * m1) * cfg.x * k;
-  // hollín tras el escape, en churretones a lo largo
-  float soot = M.g * (0.7 + 0.3 * wxBand(vec2((P.y + P.z) * 11.0, P.x * 1.1))) * cfg.z * k;
+  // La pintura no se toca: ni el color ni el brillo cambian a manchas (eso es una mano mal dada, no
+  // uso). Lo que hay es suciedad encima, cada una con su forma y en su sitio.
+  vec3 dustCol = vec3(0.36, 0.32, 0.27);
+  float dirt = cfg.x * k;
   if (cfg.w > 1.5) {
-    // motor: película de aceite y polvo pegado
-    float oil = smoothstep(-0.2, 0.7, m1 + 0.6 * m2);
-    col = mix(col, col * vec3(0.55, 0.47, 0.36), 0.38 * k * oil);
-    grime = max(grime, 0.25 * k * (1.0 - oil));
+    // motor: película de aceite con polvo pegado
+    float oil = smoothstep(-0.2, 0.7, wxBand3(P * 2.1) + 0.6 * wxBand3(P * 13.0));
+    col = mix(col, col * vec3(0.55, 0.47, 0.36), 0.32 * k * oil);
+    gloss += 0.12 * k * (1.0 - oil);
   } else if (cfg.w > 0.5) {
-    // goma: polvo de la pista en la banda de rodadura
-    col = mix(col, dustCol * 0.75, k * (0.30 + 0.25 * m2));
+    // goma: el polvo de la pista, parejo, con algo de grano
+    col = mix(col, dustCol * 0.75, k * (0.22 + 0.06 * wxBand3(P * 40.0)));
     gloss += 0.2 * k;
   }
-  col = mix(col, dustCol, clamp(dust * 0.35 + grime * 0.55, 0.0, 0.8));
+  // barro seco de las ruedas: salpicaduras gruesas y finas
+  float mud = M.r * dirt;
+  float splat = max(wxSpeck(P * 95.0, mud), 0.8 * wxSpeck(P * 240.0 + 7.3, min(1.0, 1.3 * mud)));
+  // polvo posado en lo que mira arriba: un velo parejo que apaga el reflejo
+  float dust = 0.10 * M.b * dirt;
+  // mosquitos en lo que va por delante
+  float bugs = wxSpeck(P * 260.0 + 3.1, 0.45 * M.a * dirt);
+  // hollín tras el escape, en churretones a lo largo
+  float soot = M.g * (0.7 + 0.3 * wxBand(vec2((P.y + P.z) * 11.0, P.x * 1.1))) * cfg.z * k;
+  col = mix(col, dustCol, dust);
+  col = mix(col, vec3(0.21, 0.17, 0.125), 0.8 * splat);
+  col = mix(col, vec3(0.03, 0.025, 0.015), 0.75 * bugs);
   col = mix(col, vec3(0.012), clamp(0.6 * soot, 0.0, 0.6));
-  gloss += k * (cfg.y * (0.16 * m1 + 0.10 * m2) + 0.5 * dust + 0.6 * grime + 0.4 * soot);
+  gloss += cfg.y * (1.2 * dust + 0.7 * splat + 0.5 * bugs + 0.4 * soot);
 }
 `
 
@@ -124,7 +143,7 @@ function patchMaterial(mat: Material, cfg: [number, number, number, number], sha
       )
   }
   mat.customProgramCacheKey = function (this: Material) {
-    return `${prevKey.call(this)}|wear1`
+    return `${prevKey.call(this)}|wear2`
   }
   mat.needsUpdate = true
 }
@@ -195,7 +214,11 @@ export function applyAircraftWear(scene: Object3D, modelKey: string): void {
       P[3 * i + 1] = q16(_a.y)
       P[3 * i + 2] = q16(_a.z)
       if (spinning) continue
-      const ny = nor ? _b.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize().y : 0
+      if (nor) _b.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize()
+      else _b.set(0, 0, 0)
+      const ny = _b.y
+      // lo que mira hacia delante (ahí se estrellan los mosquitos)
+      const ahead = -_b.x * aft
       // bajos: cerca del suelo y más lo que mira hacia abajo; y la estela de cada rueda
       const h = _a.y - groundY
       let grime = (1 - smooth(0.1, 0.8, h)) * (0.4 + 0.6 * clamp01(0.3 - 1.4 * ny)) * 0.7
@@ -221,7 +244,7 @@ export function applyAircraftWear(scene: Object3D, modelKey: string): void {
       M[4 * i] = Math.round(255 * clamp01(grime))
       M[4 * i + 1] = Math.round(255 * soot)
       M[4 * i + 2] = Math.round(255 * smooth(0.35, 0.9, ny))
-      M[4 * i + 3] = 255
+      M[4 * i + 3] = Math.round(255 * smooth(0.55, 0.95, ahead))
     }
     g.setAttribute('wxP', new BufferAttribute(P, 3, true))
     g.setAttribute('wxM', new BufferAttribute(M, 4, true))

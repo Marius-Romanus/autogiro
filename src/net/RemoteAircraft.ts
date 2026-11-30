@@ -5,6 +5,7 @@ import { Matrix4, Quaternion, Vector3, type Camera, type Object3D, type Perspect
 import { Ellipsoid } from '@takram/three-geospatial'
 import { AircraftView, type AircraftPose } from '../aircraft/AircraftView.ts'
 import { aircraftById, aircraftUrl } from '../aircraft/catalog.ts'
+import { liveryOf } from '../aircraft/liveries.ts'
 import { airframeById } from '../sim/airframes.ts'
 import { t } from '../i18n.ts'
 import type { PeerInfo, StateMsg } from './protocol.ts'
@@ -175,13 +176,15 @@ export class RemoteAircraft {
     const m = aircraftById(info.aircraft)
     // (con flotadores, el modelo del juego de flotadores)
     const url = aircraftUrl(m, info.floats === true)
+    // su color de catálogo (un id que este aparato no tenga se queda en el del modelo)
+    const livery = liveryOf(m.id, info.livery)
     if (url !== this.model) {
       this.model = url
-      void this.view.load(`${import.meta.env.BASE_URL}${url}`, airframeById(m.id, info.floats === true)).then(() => {
+      void this.view.load(`${import.meta.env.BASE_URL}${url}`, airframeById(m.id, info.floats === true), livery).then(() => {
         this.view.setPassenger(this.info.passenger)
         if (this.envMap) this.view.setEnvMap(this.envMap)
       })
-    }
+    } else this.view.setLivery(livery)
     this.view.setPassenger(info.passenger)
   }
 

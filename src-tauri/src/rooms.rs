@@ -51,6 +51,8 @@ struct Client {
     passenger: bool,
     /// con flotadores (otro modelo 3D del mismo aparato)
     floats: bool,
+    /// color de catálogo (id; vacío = el del modelo)
+    livery: String,
     /// radio de voz: bits RADIO_ON / RADIO_OPUS del perfil
     radio: u8,
     slot: u32,
@@ -119,7 +121,7 @@ pub async fn handle_socket(rooms: Rooms, mut socket: WebSocket) {
         let id = s.next_id;
         s.clients.insert(
             id,
-            Client { tx, name: "Piloto".into(), aircraft: "generic".into(), passenger: false, floats: false, radio: 0, slot: 0, room: None },
+            Client { tx, name: "Piloto".into(), aircraft: "generic".into(), passenger: false, floats: false, livery: String::new(), radio: 0, slot: 0, room: None },
         );
         id
     };
@@ -204,7 +206,7 @@ impl State {
 
     fn info(&self, id: u64) -> Value {
         match self.clients.get(&id) {
-            Some(c) => json!({ "id": id, "name": c.name, "aircraft": c.aircraft, "passenger": c.passenger, "floats": c.floats, "radio": c.radio, "slot": c.slot }),
+            Some(c) => json!({ "id": id, "name": c.name, "aircraft": c.aircraft, "passenger": c.passenger, "floats": c.floats, "livery": c.livery, "radio": c.radio, "slot": c.slot }),
             None => Value::Null,
         }
     }
@@ -311,6 +313,7 @@ impl State {
             c.aircraft = if aircraft.is_empty() { "generic".into() } else { aircraft };
             c.passenger = truthy(m.get("passenger"));
             c.floats = truthy(m.get("floats"));
+            c.livery = clean_text(m.get("livery"), 32);
             c.radio = radio_flags(m.get("radio"));
         }
     }
@@ -369,7 +372,7 @@ impl State {
                 self.profile(id, &m);
                 if let Some(code) = room {
                     let c = &self.clients[&id];
-                    let msg = json!({ "t": "profile", "id": id, "name": c.name, "aircraft": c.aircraft, "passenger": c.passenger, "floats": c.floats, "radio": c.radio });
+                    let msg = json!({ "t": "profile", "id": id, "name": c.name, "aircraft": c.aircraft, "passenger": c.passenger, "floats": c.floats, "livery": c.livery, "radio": c.radio });
                     self.broadcast(&code, &msg, Some(id));
                 }
             }
@@ -605,7 +608,7 @@ mod tests {
         let id = s.next_id;
         s.clients.insert(
             id,
-            Client { tx, name: "Piloto".into(), aircraft: "generic".into(), passenger: false, floats: false, radio: 0, slot: 0, room: None },
+            Client { tx, name: "Piloto".into(), aircraft: "generic".into(), passenger: false, floats: false, livery: String::new(), radio: 0, slot: 0, room: None },
         );
         (id, rx)
     }

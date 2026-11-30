@@ -39,6 +39,8 @@ interface Client {
   passenger: boolean
   /** con flotadores (otro modelo 3D del mismo aparato) */
   floats: boolean
+  /** color de catálogo (id; vacío = el del modelo) */
+  livery: string
   /** radio de voz: bits RADIO_ON / RADIO_OPUS del perfil */
   radio: number
   slot: number
@@ -96,7 +98,7 @@ export function attachMultiplayer(server: Server, log: (msg: string) => void = (
     const data = JSON.stringify(m)
     for (const c of room.clients.values()) if (c !== except) send(c, data)
   }
-  const info = (c: Client): PeerInfo => ({ id: c.id, name: c.name, aircraft: c.aircraft, passenger: c.passenger, floats: c.floats, radio: c.radio, slot: c.slot })
+  const info = (c: Client): PeerInfo => ({ id: c.id, name: c.name, aircraft: c.aircraft, passenger: c.passenger, floats: c.floats, livery: c.livery, radio: c.radio, slot: c.slot })
 
   /**
    * Voz (mensaje binario): se reenvía con el id del emisor delante a los de su sala que tienen la
@@ -176,6 +178,7 @@ export function attachMultiplayer(server: Server, log: (msg: string) => void = (
     c.aircraft = cleanText(m.aircraft, 32) || 'generic'
     c.passenger = Boolean(m.passenger)
     c.floats = Boolean(m.floats)
+    c.livery = cleanText(m.livery, 32)
     c.radio = radioFlags(m.radio)
   }
 
@@ -187,6 +190,7 @@ export function attachMultiplayer(server: Server, log: (msg: string) => void = (
       aircraft: 'generic',
       passenger: false,
       floats: false,
+      livery: '',
       radio: 0,
       slot: 0,
       room: null,
@@ -271,7 +275,7 @@ export function attachMultiplayer(server: Server, log: (msg: string) => void = (
           return
         case 'profile':
           profile(c, m)
-          if (room) broadcast(room, { t: 'profile', id: c.id, name: c.name, aircraft: c.aircraft, passenger: c.passenger, floats: c.floats, radio: c.radio }, c)
+          if (room) broadcast(room, { t: 'profile', id: c.id, name: c.name, aircraft: c.aircraft, passenger: c.passenger, floats: c.floats, livery: c.livery, radio: c.radio }, c)
           return
         case 'cond': {
           if (!room || room.hostId !== c.id || !m.c || typeof m.c !== 'object') return
