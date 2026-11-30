@@ -20,6 +20,23 @@ export interface HeightSource {
   dispose(): void
 }
 
+/**
+ * fetch que reintenta los cortes de red (hasta 3 veces, a 1,5, 3 y 6 s). Una tesela de alturas
+ * que falla queda «sin datos» y los edificios, árboles y puentes de esa zona no se ponen (no hay
+ * suelo en que asentarlos): un corte de un segundo dejaba un trozo vacío toda la partida. Las
+ * respuestas del servidor (404…) no se reintentan.
+ */
+async function fetchRetry(url: string): Promise<Response> {
+  for (let i = 0; ; i++) {
+    try {
+      return await fetch(url)
+    } catch (err) {
+      if (i >= 3) throw err
+      await new Promise((r) => setTimeout(r, 1500 * 2 ** i))
+    }
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Cola de descargas sencilla (limita peticiones simultáneas por fuente)
 // ---------------------------------------------------------------------------
@@ -223,7 +240,7 @@ export class QMHeightSource implements HeightSource {
     entry.promise = this.ready
       .then(() => {
         if (!this.isAvailable(z, x, y)) throw new Error('no disponible')
-        return this.queue.run(() => fetch(`${this.baseUrl}${z}/${x}/${y}.terrain?v=${this.version}`))
+        return this.queue.run(() => fetchRetry(`${this.baseUrl}${z}/${x}/${y}.terrain?v=${this.version}`))
       })
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`)
@@ -340,7 +357,7 @@ export class TerrariumHeightSource implements HeightSource {
     const entry: Entry<GridTile> = { state: 'loading', data: null, promise: Promise.resolve(), used: ++this.clock }
     const src = this.url.replace('{z}', String(z)).replace('{x}', String(x)).replace('{y}', String(y))
     entry.promise = this.queue
-      .run(() => fetch(src))
+      .run(() => fetchRetry(src))
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`)
         return r.blob()

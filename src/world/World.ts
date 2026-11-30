@@ -21,6 +21,7 @@ import {
 } from 'three'
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js'
 import { TilesRenderer } from '3d-tiles-renderer'
+import { retryFailedCacheItems } from './cacheRetry'
 import * as TilesPlugins from '3d-tiles-renderer/plugins'
 import {
   GLTFExtensionsPlugin,
@@ -54,6 +55,10 @@ import { fixIgnAvailability, hasIgnTerrain, QMHeightSource, TerrariumHeightSourc
 import type { Quality, Settings } from '../config.ts'
 import { getLang } from '../i18n.ts'
 import { setWeatheringQuality } from '../render/weathering.ts'
+
+// estados de carga de una tesela (constants.js de la librería, que sus tipos no exportan)
+const TILE_FAILED = -1
+const TILE_UNLOADED = 0
 
 // BVH para raycasts rápidos contra la geometría de los tiles
 ;(BufferGeometry.prototype as any).computeBoundsTree = computeBoundsTree
@@ -215,7 +220,12 @@ export class World {
       const src = this.settings.imagery === 'auto' ? (spain ? 'pnoa' : 'esri') : this.settings.imagery
       const imageryUrl = src === 'pnoa' ? PNOA : ESRI
       // (donde Esri no tiene imagen a un nivel, la del nivel anterior en vez de su cartel gris)
-      const makeOverlay = () => skipEsriPlaceholders(new XYZTilesOverlay({ url: imageryUrl, levels: src === 'pnoa' ? 20 : 19 }))
+      const makeOverlay = () => {
+        const o = skipEsriPlaceholders(new XYZTilesOverlay({ url: imageryUrl, levels: src === 'pnoa' ? 20 : 19 }))
+        // una foto que falló se vuelve a descargar al pedirla otra vez (cacheRetry.ts)
+        retryFailedCacheItems(o.regionImageSource ?? o.imageSource)
+        return o
+      }
       const ign = usesIgnTerrain(this.settings, lat, lon)
       this.terrainKind = ign ? 'ign' : 'terrarium'
       const en = getLang() === 'en'
@@ -242,6 +252,7 @@ export class World {
         // el recorte de mallas con que la librería parte las teselas, sin el tirón (fastClip.ts)
         installFastClipper(overlayPlugin)
         tiles.registerPlugin(overlayPlugin)
+        if (typeof (overlayPlugin as any).resetFailedOverlays === 'function') this.overlayPlugin = overlayPlugin as any
         tiles.registerPlugin(new TilesFadePlugin({ fadeDuration: 300 }))
         // la malla más fina (nivel 16, ≈ 230 × 300 m por tesela) para el suelo del aparato
         const qm = new QMHeightSource(IGN_QM, 16)
@@ -257,7 +268,7 @@ export class World {
         this.terrain = new TerrariumMeshPlugin({
           url: TERRARIUM,
           maxZoom: 15,
-          overlay: makeOverlay(),
+          overlay: releaseFailedLocks(makeOverlay()),
           applyOverlayTexture: true,
           unlit: true,
         })
@@ -365,8 +376,66 @@ export class World {
       // el servicio del IGN declara teselas oceánicas de nivel bajo que luego no sirve (403): no es un fallo
       if (this.terrainKind === 'ign' && /\b40[34]\b/.test(msg)) return
       this.lastError = msg
+      this.lastErrorAt = performance.now()
       console.warn('Error cargando tiles:', e.url, msg)
+      // Un corte de red («Failed to fetch») o una foto que llega a medias («could not be decoded»,
+      // también cuando al equipo le falta memoria) dejaban la tesela fallida para siempre: un hueco
+      // en el suelo o un parche sin ortofoto. Se reintenta con esperas crecientes (2, 4, 8… hasta
+      // 60 s); un 4xx es definitivo.
+      if (/\b4\d\d\b/.test(msg)) return
+      const now = performance.now()
+      if (e.overlay) {
+        // la foto de una tesela del IGN: la tesela sigue cargada, sin ortofoto (ImageOverlayPlugin)
+        if (now - this.overlayErrAt > 120_000) this.overlayStreak = 0
+        this.overlayErrAt = now
+        if (this.overlayRetryAt === Infinity) this.overlayRetryAt = now + Math.min(60, 2 * 2 ** this.overlayStreak++) * 1000
+      } else if (e.tile) {
+        const n = (this.attempts.get(e.tile) ?? 0) + 1
+        this.attempts.set(e.tile, n)
+        if (n <= 8) this.retries.set(e.tile, now + Math.min(60, 2 ** n) * 1000)
+      }
     })
+  }
+
+  /** el overlay de la ortofoto sobre la malla del IGN (para reintentar sus fotos fallidas) */
+  private overlayPlugin: { resetFailedOverlays(): void } | null = null
+  private overlayRetryAt = Infinity
+  private overlayErrAt = -Infinity
+  private overlayStreak = 0
+
+  /** cuándo falló por última vez una tesela (performance.now) */
+  private lastErrorAt = -Infinity
+  /** teselas fallidas por la red que esperan su reintento, y cuándo toca */
+  private retries = new Map<any, number>()
+  /** intentos fallidos de cada tesela (débil: no retiene las que la librería suelta) */
+  private attempts = new WeakMap<object, number>()
+  /**
+   * Último error de carga si es de hace menos de `sec` segundos. Los fallos sueltos se reintentan
+   * solos (retryFailed): main.ts solo lo enseña si la salida no llega a cargar.
+   */
+  recentError(sec: number): string {
+    return performance.now() - this.lastErrorAt < sec * 1000 ? this.lastError : ''
+  }
+  /** vuelve a pedir las teselas que fallaron por la red cuando les toca (como resetFailedTiles, una a una) */
+  private retryFailed(now: number): void {
+    if (now >= this.overlayRetryAt) {
+      this.overlayRetryAt = Infinity
+      this.overlayPlugin?.resetFailedOverlays()
+    }
+    if (this.retries.size === 0) return
+    const { stats, lruCache } = this.tiles as any
+    for (const [tile, at] of this.retries) {
+      if (now < at) continue
+      this.retries.delete(tile)
+      // (si ya no está fallida —soltada por la caché—, nada que reintentar)
+      if (tile.internal?.loadingState !== TILE_FAILED) continue
+      stats.failed = Math.max(0, stats.failed - 1)
+      // Fuera de la caché, como cuando la librería la desaloja (lo deja todo como sin pedir). Solo
+      // con UNLOADED no basta (ni con resetFailedTiles de la 0.5.4): la tesela fallida sigue en la
+      // caché, requestTileContents no puede volver a añadirla y no se descarga nunca; sus hermanas
+      // tampoco se ven sin ella y esa zona se queda en un nivel grueso, borrosa.
+      if (!lruCache.remove(tile)) tile.internal.loadingState = TILE_UNLOADED
+    }
   }
 
   /**
@@ -432,6 +501,7 @@ export class World {
     // (así en un equipo lento no se retrasa más de la cuenta); cargando la salida, sin límite
     backgroundWork.beginFrame(this.settling ? Infinity : Math.max(4, Math.min(15, dt * 300)))
     this.tiles.setResolutionFromRenderer(this.camera, this.renderer)
+    this.retryFailed(now)
     this.tiles.update()
     this.buildings?.update(dt, this.camera.position)
     this.trees?.update(dt, this.camera.position)
@@ -706,6 +776,27 @@ export class World {
  * renderizador la dé por no visible, ese aviso la descuenta otra vez. Aquí el descuento de más
  * se ignora (la cuenta ya está a cero, que es lo cierto).
  */
+/**
+ * 3d-tiles-renderer 0.5.4 (relieve mundial): si la foto de una tesela falla, TerrainRGBMeshPlugin
+ * no suelta su reserva y la caché del overlay se queda con la promesa rechazada: al reintentar la
+ * tesela volvía a fallar sin pedir nada. Aquí quien recibe el fallo suelta su reserva, la entrada
+ * se borra y el reintento (World.retryFailed) la descarga de nuevo.
+ */
+function releaseFailedLocks<T extends object>(overlay: T): T {
+  const o = overlay as any
+  const lock = o.lockTexture
+  if (typeof lock !== 'function' || typeof o.releaseTexture !== 'function') return overlay
+  o.lockTexture = function (this: any, ...args: unknown[]) {
+    const p = lock.apply(this, args)
+    if (!(p instanceof Promise)) return p
+    return p.catch((err: any) => {
+      if (err?.name !== 'AbortError') this.releaseTexture(...args)
+      throw err
+    })
+  }
+  return overlay
+}
+
 function guardRegionCounts<T extends object>(overlay: T): T {
   const o = overlay as any
   const base = o.setRegionVisible
