@@ -37,7 +37,9 @@ autogiro no se pilota como un avión ni como un helicóptero.
   ambulancia BellComm C-44 MEDEVAC, el hidroautogiro Wilford XOZ-1 de la US Navy (1936), el Wallis WA-116, un
   fumigador que fumiga de verdad (tecla U), el compuesto Carter PAV y dos futuristas inventados, uno de
   ellos furtivo, cada uno con su motor, su rotor y su física. El Cavalon y el MT-03 se pueden poner
-  sobre los flotadores anfibios del fabricante para salir y amarizar en lagos y en el mar.
+  sobre los flotadores anfibios del fabricante para salir y amarizar en lagos y en el mar. Once llevan
+  su panel de instrumentos real y los mandos se mueven en la cabina, y los que tienen colores de
+  fábrica se pueden pintar con ellos.
 - **El mundo real.** En toda España vuelas sobre la ortofoto del PNOA y el relieve de 5 m del IGN,
   con los edificios de OpenStreetMap y del Catastro con sus tejados, y los árboles sacados de la propia
   foto. En todo el planeta hay mar, lagos y ríos con oleaje y reflejos, puentes en 3D por los que se
@@ -72,7 +74,9 @@ autogiro no se pilota como un avión ni como un helicóptero.
   Gaztelugatxe, el Teide, Es Vedrà, Ceuta y Melilla…), y por todo el mundo el Cervino, el
   Mont-Saint-Michel, la torre Eiffel, el Vaticano, la Costa Amalfitana, los fiordos noruegos, las
   pirámides de Guiza, el Taj Mahal, el monte Fuji, la Ciudad Prohibida, la bahía de Ha Long, Nueva
-  York, Las Vegas, el Gran Cañón, Machu Picchu, Iguazú, la Patagonia, Bora Bora…
+  York, Las Vegas, el Gran Cañón, Machu Picchu, Iguazú, la Patagonia, Bora Bora… Unos 35 monumentos
+  tienen su propio modelo 3D: la Alhambra, Guiza, la Acrópolis, la estatua de la Libertad, la Ópera de
+  Sídney, el Cristo Redentor…
 - **Con amigos.** Crea una sala, pasa el código y volad juntos hasta 8 pilotos, con chat y radio de voz.
 - **Accidentes realistas.** Si te la pegas, el aparato se rompe por piezas según los golpes.
 - **Repetición del vuelo.** Con `F4` (o «Ver repetición» tras un accidente) vuelves a ver los últimos
@@ -90,8 +94,13 @@ autogiro no se pilota como un avión ni como un helicóptero.
   has tocado, a cuánta velocidad, si ha sido sobre las ruedas principales o con la de morro, la deriva,
   la distancia al eje y a la zona de toma, la carrera y las vueltas del rotor, con una nota de 0 a 10 y
   un consejo concreto para la siguiente. Se puede quitar en la pestaña «Escuela».
-- **Teclado, ratón, mando o joystick/HOTAS**, con una ayuda al pilotaje opcional para volar con
-  teclado sin pelearte con el fugoide.
+- **Realidad virtual.** Con un visor (unas Meta Quest por Link o Air Link, o cualquiera con SteamVR)
+  vuelas sentado en la cabina, mirando alrededor con la cabeza, desde la app de escritorio o desde
+  Chrome o Edge.
+- **Teclado, ratón, mando o joystick/HOTAS**, todo configurable en *Menú › Mandos*: cambias cualquier
+  tecla o botón, inviertes los ejes y ves tus mandos en vivo. La app de escritorio lee también los
+  joysticks de más de 32 botones. Hay una ayuda al pilotaje opcional para volar con teclado sin
+  pelearte con el fugoide.
 - **En español e inglés.** El juego se pone en el idioma de tu ordenador y se cambia en el menú
   (botones `ES` / `EN`, arriba).
 
@@ -614,7 +623,9 @@ like an aeroplane nor like a helicopter.
   ambulance gyro, the US Navy's 1936 Wilford XOZ-1 seaplane gyro, the Wallis WA-116, a crop sprayer that
   really sprays (U key), the Carter PAV compound and two invented futuristic ones, one of them a stealth
   design, each with its own engine, rotor and physics. The Cavalon and the MT-03 can be fitted with the
-  maker's amphibious floats to take off from and land on lakes and the sea.
+  maker's amphibious floats to take off from and land on lakes and the sea. Eleven have their real
+  instrument panel and their controls move in the cockpit, and those with factory colours can be
+  painted in them.
 - **The real world.** All over Spain you fly over the IGN's PNOA orthophotos and 5 m terrain model,
   with OpenStreetMap and Land Registry buildings with their roofs, and trees detected in the photo
   itself. Outside Spain you get Esri satellite imagery. All over the planet there are seas, lakes and
@@ -648,7 +659,9 @@ like an aeroplane nor like a helicopter.
   Gaztelugatxe, Mount Teide, Es Vedrà, Ceuta and Melilla…), and worldwide the Matterhorn,
   Mont-Saint-Michel, the Eiffel Tower, the Vatican, the Amalfi Coast, the Norwegian fjords, the
   Pyramids of Giza, the Taj Mahal, Mount Fuji, the Forbidden City, Ha Long Bay, New York, Las Vegas,
-  the Grand Canyon, Machu Picchu, Iguazú, Patagonia, Bora Bora…
+  the Grand Canyon, Machu Picchu, Iguazú, Patagonia, Bora Bora… About 35 landmarks have their own 3D
+  model: the Alhambra, Giza, the Acropolis, the Statue of Liberty, the Sydney Opera House, Christ the
+  Redeemer…
 - **With friends.** Create a room, share the code and fly together, up to 8 pilots, with chat and voice radio.
 - **Realistic crashes.** If you crash, the aircraft breaks apart piece by piece depending on the impacts.
 - **Flight replay.** Press `F4` (or «Watch replay» after a crash) to watch the last 20 minutes again
@@ -667,8 +680,13 @@ like an aeroplane nor like a helicopter.
   the drift, how far you were from the centreline and the touchdown zone, the ground roll and the rotor
   rpm, with a grade from 0 to 10 and one specific tip for the next one. You can switch it off in the
   “School” tab.
-- **Keyboard, mouse, gamepad or joystick/HOTAS**, with an optional flying assist so you can fly with
-  the keyboard without fighting the phugoid.
+- **Virtual reality.** With a headset (a Meta Quest over Link or Air Link, or any SteamVR headset)
+  you fly sitting in the cockpit, looking around with your head, from the desktop app or from
+  Chrome or Edge.
+- **Keyboard, mouse, gamepad or joystick/HOTAS**, all configurable in *Menu › Controls*: remap any
+  key or button, invert axes and see your controllers live. The desktop app also reads joysticks with
+  more than 32 buttons. There is an optional flying assist so you can fly with the keyboard without
+  fighting the phugoid.
 - **In English and Spanish.** The game follows your computer's language, and you can switch it in the
   menu (`ES` / `EN` buttons at the top).
 

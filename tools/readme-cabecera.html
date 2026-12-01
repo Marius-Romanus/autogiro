@@ -53,8 +53,8 @@
   if (fondo) document.querySelector('.photo').style.setProperty('--fondo', 'url(' + JSON.stringify(fondo) + ')')
   document.getElementById('tag').textContent = en ? 'Fly a gyrocopter over the real world' : 'Vuela un autogiro sobre el mundo real'
   const chips = en
-    ? ['Real gyro physics', '21 gyrocopters', 'The whole planet', 'Multiplayer']
-    : ['Física de autogiro real', '21 autogiros', 'Todo el planeta', 'Multijugador']
+    ? ['Real physics', '21 gyrocopters', 'The whole planet', 'Multiplayer', 'Virtual reality']
+    : ['Física real', '21 autogiros', 'Todo el planeta', 'Multijugador', 'Realidad virtual']
   document.getElementById('chips').innerHTML = chips.map((c) => `<span>${c}</span>`).join('')
 </script>
 </body>
