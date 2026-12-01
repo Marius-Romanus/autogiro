@@ -16,3 +16,6 @@ COMO-PUBLICAR.md
 Publicar-version.cmd
 # tejados de OSM del mundo (tools/world-roofs-pack.ts): se suben a la versión «datos-tejados» de GitHub
 tejados-mundo-*.bin
+
+# vídeos promocionales (tráiler de YouTube e Instagram): pesan mucho, no van al repositorio
+promo/

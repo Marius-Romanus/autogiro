@@ -289,11 +289,13 @@ Para tomar: aproximación a 80–90 km/h y, a unos 6–8 m del suelo, tira de pa
   control. Mantén siempre carga positiva.
 - Vigila el **tacómetro del rotor** (amarillo = prerrotación, verde = vuelo) y, en cabina, el
   **hilo de guiñada** del parabrisas.
-- **Calor y altura.** La temperatura y el QNH del menú cambian la densidad del aire, y con ella el
-  rotor, la hélice y el motor. Un día de agosto a 38 °C en Casarrubios es como despegar a 1500 m:
-  la carrera se alarga un 20 %, para pasar 15 m hace falta casi un 40 % más de pista y se sube un
-  20 % peor (los turbo, como el Rotax 914, pierden bastante menos). El plan de vuelo te dice la
-  **altitud de densidad** de la salida. El anemómetro marca velocidad indicada, así que despegas y
+- **Calor, altura y humedad.** La temperatura, el QNH y el punto de rocío del menú cambian la
+  densidad del aire, y con ella el rotor, la hélice y el motor. Un día de agosto a 38 °C en
+  Casarrubios es como despegar a 1600 m: la carrera se alarga un 20 %, para pasar 15 m hace falta
+  casi un 30 % más de pista y se sube un 12 % peor. Con la altura el motor atmosférico pierde más
+  (a 2000 m da el 80 %) y ahí es donde gana un turbo como el Rotax 914, que aguanta toda su
+  potencia hasta 2450 m. El aire húmedo pesa menos y deja menos oxígeno al motor. El plan de vuelo
+  te dice la **altitud de densidad** de la salida. El anemómetro marca velocidad indicada, así que despegas y
   tomas a las mismas cifras aunque vayas más deprisa respecto al suelo; y el altímetro, calado al
   QNH, marca algo menos de lo que vuelas cuando hace calor (y más cuando hace frío).
 - **Combustible.** Eliges en el menú con cuánto sales (lleno de serie) y cuenta en el peso: con el
@@ -369,7 +371,7 @@ física. Desactívala en el menú para volar al 100 % a mano.
 
 Con un visor de realidad virtual puedes volar sentado en la cabina, mirando alrededor con la cabeza.
 
-- **Qué hace falta:** Windows, un visor con su programa abierto (SteamVR, Meta Link, etc.) y el juego en **Chrome o Edge**. Si usas la app de escritorio, en Ajustes tienes un botón que abre el mismo juego en el navegador.
+- **Qué hace falta:** Windows, un visor con su programa abierto (Meta Horizon Link para unas Quest por Link o Air Link, SteamVR para los demás) y la **app de escritorio**, o el juego en **Chrome o Edge**. Con unas Quest, la app usa Meta Horizon Link aunque tu sistema tenga SteamVR como programa de realidad virtual; si tienes los dos, puedes elegirlo en Ajustes. En el navegador, con unas Quest y SteamVR instalado, pon Meta Horizon Link como runtime de OpenXR activo (Meta Horizon Link › Ajustes › General).
 - **Cómo se entra:** en **Ajustes › Gráficos** activa «Realidad virtual». Si encuentra el visor, durante el vuelo aparece el botón **VR** en la barra de arriba. Sin visor no cambia nada.
 - **Con el visor puesto:** `F8` recentra la vista, `I` enseña u oculta la tablilla de avisos (alarmas, radio, guía y escuela, abajo a la izquierda) y `Esc` sale. Los relojes son los de la cabina.
 - **Mandos:** teclado, joystick, HOTAS y mando de consola funcionan igual. Con los mandos del visor: palanca en la palanquita derecha, pedales y gas en la izquierda, freno en el gatillo izquierdo, prerrotador en el agarre derecho y radio en el gatillo derecho.
@@ -425,6 +427,15 @@ y una montaña en medio corta la comunicación. Arriba ves quién habla y abajo,
   - *Menú → Escenario → Datos del Catastro descargados* muestra cada municipio guardado y lo que ocupa,
     con un botón para borrarlo (o borrarlo todo).
   - País Vasco y Navarra tienen catastro propio y no están incluidos: allí se ven solo los de OpenStreetMap.
+
+### Monumentos
+
+Unos 35 monumentos tienen su propio modelo 3D, hecho a partir de planos y fotos, en lugar del bloque de
+OpenStreetMap: entre otros, la torre Eiffel, el Tower Bridge, las pirámides de Guiza, la Acrópolis, la
+Alhambra, el acueducto y el alcázar de Segovia, la Giralda, la catedral de Toledo, el Mont-Saint-Michel, la
+torre de Pisa, la estatua de la Libertad, la Ópera de Sídney, la torre de Tokio, San Basilio, el Cristo
+Redentor, los moáis de Rapa Nui y los molinos de Campo de Criptana. Y en todo el mundo, las iglesias,
+catedrales, mezquitas y castillos salen de piedra y sin ventanas, no como bloques de pisos.
 
 ### Agua
 
@@ -855,10 +866,12 @@ To land: approach at 80–90 km/h and, about 6–8 m above the ground, pull the 
   control. Always keep positive load.
 - Keep an eye on the **rotor tachometer** (yellow = pre-rotation, green = flight) and, in the
   cockpit, on the **yaw string** on the windscreen.
-- **Hot and high.** The temperature and QNH in the menu change the air density, and with it the
-  rotor, the propeller and the engine. An August day at 38 °C at Casarrubios is like taking off at
-  1500 m: the ground roll gets 20 % longer, you need almost 40 % more runway to clear 15 m and you
-  climb 20 % worse (turbocharged engines such as the Rotax 914 lose much less). The flight plan shows
+- **Hot, high and humid.** The temperature, QNH and dew point in the menu change the air density,
+  and with it the rotor, the propeller and the engine. An August day at 38 °C at Casarrubios is like
+  taking off at 1600 m: the ground roll gets 20 % longer, you need almost 30 % more runway to clear
+  15 m and you climb 12 % worse. With altitude a normally aspirated engine loses more (80 % left at
+  2000 m), and that is where a turbocharged engine such as the Rotax 914 wins: it keeps full power
+  up to 2450 m. Humid air is lighter and leaves the engine less oxygen. The flight plan shows
   the departure's **density altitude**. The airspeed indicator shows indicated airspeed, so you take
   off and land at the same numbers even though you're faster over the ground; and the altimeter, set
   to QNH, reads a little less than your real altitude when it's hot (and more when it's cold).
@@ -994,6 +1007,15 @@ and a *TX* box above the instruments shows when you are transmitting. Its own vo
     button to delete it (or everything).
   - The Basque Country and Navarre have their own land registries and are not included: only
     OpenStreetMap buildings are shown there.
+
+### Landmarks
+
+About 35 landmarks have their own 3D model, built from plans and photos, instead of the OpenStreetMap
+block: among them the Eiffel Tower, Tower Bridge, the pyramids of Giza, the Acropolis, the Alhambra,
+Segovia's aqueduct and Alcázar, the Giralda, Toledo Cathedral, Mont-Saint-Michel, the Leaning Tower of
+Pisa, the Statue of Liberty, the Sydney Opera House, Tokyo Tower, Saint Basil's, Christ the Redeemer, the
+moai of Rapa Nui and the windmills of Campo de Criptana. And all over the world, churches, cathedrals,
+mosques and castles are built in stone and without windows, not as blocks of flats.
 
 ### Water
 

@@ -203,7 +203,7 @@ export class Replay {
   private simMs = 0
   private readonly dateObj = new Date(0)
   readonly ac = new ReplayAircraft()
-  private readonly vctl: Required<ViewControls> = { pitch: 0, roll: 0, yaw: 0, throttle: 0, wheelBrake: 0, prerotator: false }
+  private readonly vctl: Required<ViewControls> = { pitch: 0, roll: 0, yaw: 0, throttle: 0, wheelBrake: 0, prerotator: false, trim: 0, rotorBrake: false }
   private saved: Saved | null = null
   private readonly ui: ReplayUi
   private readonly host: ReplayHost
