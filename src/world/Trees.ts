@@ -34,6 +34,7 @@ import type { VectorTile } from '@mapbox/vector-tile'
 import type { GeoFrame } from './GeoFrame.ts'
 import type { HeightSource } from './HeightSource.ts'
 import { classifyRings, fetchVectorTile, latToY, loadOrthoMosaic, lonToX, xToLon, yToLat, Z } from './mapTiles.ts'
+import { LANDMARK_PATCHES, landmarkNear, replacedByLandmark } from './Landmarks.ts'
 import { Slicer, TileLayer, type LayerTile } from './TileLayer.ts'
 
 /** Umbrales del detector de copas (sRGB 0..255). */
@@ -284,6 +285,14 @@ export class Trees extends TileLayer<TreeTile> {
 
     // 4) árboles: posición sobre el MDT, tamaño, especie y color de la foto
     const keep = Math.min(1, this.maxPerTile / total)
+    // correcciones del relieve de los monumentos (el Corcovado, el Mont-Saint-Michel): los árboles,
+    // sobre el mismo suelo que el modelo y el terreno dibujado, ni flotando ni enterrados
+    const tN = yToLat(t.y, n)
+    const tS = yToLat(t.y + 1, n)
+    const tW = xToLon(t.x, n)
+    const tE = xToLon(t.x + 1, n)
+    const patches = LANDMARK_PATCHES.filter((p) => p.south < tN && p.north > tS && p.west < tE && p.east > tW)
+    const landmarkHere = landmarkNear(tS, tW, tN, tE)
     const byKind: Record<Kind, TreeInst[]> = { round: [], pine: [], cypress: [] }
     const col = new Color()
     for (let k = 0; k < total; k++) {
@@ -298,8 +307,12 @@ export class Trees extends TileLayer<TreeTile> {
       const fy = (y + (hash(x + 0.31, y + 0.77) - 0.5) * 0.8) / H
       const lat = yToLat(t.y + fy, n)
       const lon = xToLon(t.x + fx, n)
-      const h = this.heights.sample(lat, lon)
+      // (en la zona de un monumento modelado, sin árboles de la ortofoto: las sombras de los moáis o
+      // de las torres se leían como copas y salían árboles encima)
+      if (landmarkHere && replacedByLandmark(lat, lon)) continue
+      let h = this.heights.sample(lat, lon)
       if (h === null) continue
+      for (const p of patches) h = p.apply(lat, lon, h)
       // color medio de los píxeles de copa alrededor
       let r = 0
       let g = 0

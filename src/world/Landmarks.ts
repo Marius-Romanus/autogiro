@@ -25,6 +25,8 @@ import { GeoFrame } from './GeoFrame.ts'
 import type { HeightSource } from './HeightSource.ts'
 import type { TerrainPatch } from './Runways.ts'
 import { buildTowerBridge, inTowerBridgeZone, TOWER_BRIDGE, TOWER_BRIDGE_ZONE, towerBridgeRiverPatch } from './towerBridge.ts'
+import { LANDMARK_DEFS } from './landmarks/index.ts'
+import type { GroundFn } from './landmarks/kit.ts'
 
 interface Model {
   object: Group
@@ -51,9 +53,12 @@ interface Spec {
    * punto cuando el puente está cargado, y el modelo se rehace con ella); `fallback` mientras tanto
    */
   deck?: { lat: number; lon: number; fallback: number }
+  /** sin la estructura genérica de Bridges.ts en su zona (el modelo trae la suya) */
+  replacesBridge?: boolean
   /** corrección del relieve alrededor (Runways.setExtra: dibujo y física) */
   patch?: TerrainPatch
-  build(mats: Materials, deck: number): Model
+  /** ground: suelo bajo (a = norte, c = este) del modelo respecto al del centro */
+  build(mats: Materials, deck: number, ground?: GroundFn): Model
 }
 
 interface Item {
@@ -260,6 +265,21 @@ const SPECS: Spec[] = [
     patch: towerBridgeRiverPatch(),
     build: (mats, deck) => buildTowerBridge(mats.painted, deck),
   },
+  // los de landmarks/ (acueducto de Segovia…), con el suelo de cada punto del modelo
+  ...LANDMARK_DEFS.map(
+    (d): Spec => ({
+      id: d.id,
+      lat: d.lat,
+      lon: d.lon,
+      yaw: d.yaw,
+      replaces: d.replaces,
+      zone: d.zone,
+      extent: d.extent,
+      replacesBridge: d.replacesBridge,
+      patch: d.patch,
+      build: (mats, _deck, ground) => d.build(mats.painted, ground ?? (() => 0)),
+    }),
+  ),
 ]
 
 /**
@@ -276,14 +296,17 @@ export const LANDMARK_PATCHES: TerrainPatch[] = SPECS.flatMap((s) => (s.patch ? 
 
 /** ¿Lo dibuja un monumento modelado aparte? (Bridges.ts: sin estructura genérica ni pilas ahí) */
 export function bridgeReplacedByLandmark(lat: number, lon: number): boolean {
-  for (const s of SPECS) if (s.deck && s.zone?.(lat, lon)) return true
+  for (const s of SPECS) if ((s.deck || s.replacesBridge) && s.zone?.(lat, lon)) return true
   return false
 }
 
 /** ¿Hay algún monumento modelado dentro de este rectángulo (más su radio)? */
 export function landmarkNear(south: number, west: number, north: number, east: number): boolean {
-  const m = 0.002
-  return SPECS.some((s) => s.lat > south - m && s.lat < north + m && s.lon > west - m && s.lon < east + m)
+  return SPECS.some((s) => {
+    // (los largos, como el acueducto de Segovia, quitan edificios lejos de su centro)
+    const m = Math.max(0.002, ((s.extent ?? 70) + 30) / 75000)
+    return s.lat > south - m && s.lat < north + m && s.lon > west - m && s.lon < east + m
+  })
 }
 
 // ---------------------------------------------------------------------------
@@ -401,9 +424,12 @@ export class Landmarks {
   private async build(it: Item): Promise<void> {
     it.state = 'loading'
     const { lat, lon } = it.spec
+    const k = Math.PI / 180
+    const mLon = 111320 * Math.cos(lat * k)
     let ground: number | null = null
     try {
-      await this.heights.ensure(lat - 0.002, lon - 0.003, lat + 0.002, lon + 0.003)
+      const r = Math.max(200, (it.spec.extent ?? 70) + 50)
+      await this.heights.ensure(lat - r / 110574, lon - r / mLon, lat + r / 110574, lon + r / mLon)
       ground = this.heights.sample(lat, lon)
     } catch {
       ground = null
@@ -413,7 +439,18 @@ export class Landmarks {
       it.state = 'idle' // se reintenta en la próxima pasada
       return
     }
-    const model = it.spec.build(this.mats, it.spec.deck?.fallback ?? 0)
+    // suelo bajo un punto del modelo: (a, c) girados como el modelo (rotation.y = yaw) a este y norte
+    const g0 = ground
+    const yaw = it.spec.yaw * k
+    const groundAt: GroundFn = (a, c) => {
+      const x = c
+      const z = -a
+      const east = x * Math.cos(yaw) + z * Math.sin(yaw)
+      const north = -(-x * Math.sin(yaw) + z * Math.cos(yaw))
+      const h = this.heights.sample(lat + north / 110574, lon + east / mLon)
+      return h === null ? null : h - g0
+    }
+    const model = it.spec.build(this.mats, it.spec.deck?.fallback ?? 0, groundAt)
     it.ground = ground
     it.deckUsed = Number.NaN
     const root = new Group()

@@ -46,7 +46,7 @@ import { lampGridUniforms, nightUniforms, streetLampGLSL } from '../render/night
 import { ROOF_CONE, ROOF_DOME, ROOF_FLAT, ROOF_GABLED, ROOF_HIPPED, ROOF_ONION, ROOF_PYRAMIDAL, ROOF_ROUND, ROOF_SKILLION } from './osmRoofFormat.ts'
 import { osmRoofsTile, type OsmRoof } from './osmRoofs.ts'
 import { worldRoofsTile } from './worldRoofs.ts'
-import { landmarkNear, replacedByLandmark } from './Landmarks.ts'
+import { LANDMARK_PATCHES, landmarkNear, replacedByLandmark } from './Landmarks.ts'
 import type { RoofJob } from './roof.worker.ts'
 import { buildRoofs } from './roofClient.ts'
 import {
@@ -382,8 +382,8 @@ export class Buildings extends TileLayer<BuildingTile> {
     const slicer = new Slicer(6)
     const prisms: Prism[] = []
     const deferred: DeferredRoof[] = []
-    const add = (rings: Array<{ pts: Array<[number, number]>; cut: boolean[] }>, height: number, minHeight: number, colour: string | null, hangar: boolean, osmRoof: OsmRoof | null = null) =>
-      this.addBuilding(builder, t.frame, prisms, deferred, rings, toGeo, height, minHeight, colour, colours, E, hangar, t.x * E, t.y * E, osmRoof)
+    const add = (rings: Array<{ pts: Array<[number, number]>; cut: boolean[] }>, height: number, minHeight: number, colour: string | null, hangar: boolean, osmRoof: OsmRoof | null = null, historic = false) =>
+      this.addBuilding(builder, t.frame, prisms, deferred, rings, toGeo, height, minHeight, colour, colours, E, hangar, t.x * E, t.y * E, osmRoof, null, historic)
     let buildings = 0
     // monumentos modelados aparte (Landmarks.ts): fuera sus edificios de OSM
     const landmarkHere = landmarkNear(south, west, north, east)
@@ -398,15 +398,22 @@ export class Buildings extends TileLayer<BuildingTile> {
     // atraviesan los tableros (25 de Abril, Brooklyn, Verrazzano…): van como patas (towerCut)
     const decks = bridgeLines.length > 0 ? deckLines(vt, E, mPerPx, widthOf) : []
     const towersDone: Array<[number, number, number]> = []
+    // iglesias, catedrales, mezquitas, castillos y ruinas (puntos de interés de la tesela): los
+    // edificios que los contienen van de piedra y sin ventanas, no como bloques de pisos
+    const shrines = historicPoints(vt, E)
+    // contornos con partes que no llegan al suelo y pilas de partes concéntricas (cúpulas)
+    const groups = partGroups(vt, E, mPerPx, osmRoofs, worldRoofs)
 
     for (let i = 0; layer && i < layer.length; i++) {
       const f = layer.feature(i)
       if (f.type !== 3) continue
       const props = f.properties as Record<string, unknown>
-      const height = Number(props.render_height ?? 5) || 5
-      const minHeight = Number(props.render_min_height ?? 0) || 0
       const colour = typeof props.colour === 'string' ? props.colour : null
-      for (const polygon of classifyRings(f.loadGeometry())) {
+      let k = -1
+      for (const polygon of groups.polys.get(i) ?? classifyRings(f.loadGeometry())) {
+        k++
+        let height = Number(props.render_height ?? 5) || 5
+        let minHeight = Number(props.render_min_height ?? 0) || 0
         // recortar a la tesela (los edificios que la cruzan se reparten entre teselas)
         const rings: Array<{ pts: Array<[number, number]>; cut: boolean[] }> = []
         for (const ring of polygon) {
@@ -417,12 +424,23 @@ export class Buildings extends TileLayer<BuildingTile> {
         }
         if (rings.length === 0) continue
         osm.add(rings[0].pts)
-        if (props.hide_3d) continue // contorno con partes (building:part) que ya se dibujan
+        if (props.hide_3d) {
+          // contorno con partes (building:part) que ya se dibujan… salvo si ninguna llega al suelo
+          // (del campanario de Giotto, OSM solo trae el remate): el contorno, hasta la más baja
+          const fill = groups.fills.get(`${i}:${k}`)
+          if (fill === undefined) continue
+          height = fill
+          minHeight = 0
+        }
         if (bridgeLines.length > 0 && coversBridge(rings, bridgeLines)) continue
         if (landmarkHere) {
           const [cx, cy] = ringCentroidArea(rings[0].pts)
           const [la, lo] = toGeo(cx, cy)
           if (replacedByLandmark(la, lo)) continue
+          // (una huella larga y doblada —el acueducto de Segovia— tiene el centro fuera de ella:
+          // también cuenta si casi todos sus vértices caen en la zona del monumento)
+          const pts = rings[0].pts
+          if (pts.length >= 6 && pts.filter(([px, py]) => replacedByLandmark(...toGeo(px, py))).length >= 0.85 * pts.length) continue
         }
         // los que cruzan el borde: enteros en la tesela de su centroide si caben en su margen
         // (así llevan su tejado de OSM y no quedan partidos; p. ej. la pirámide de Keops)
@@ -476,7 +494,33 @@ export class Buildings extends TileLayer<BuildingTile> {
           }
           osmRoof = worldRoofs.match((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) * mPerPx, (y1 - y0) * mPerPx, mPerPx, E)
         }
-        if (add(draw, height, minHeight, colour, hangar, osmRoof)) buildings++
+        // (los rascacielos con una capilla dentro siguen siendo rascacielos, y un bloque de pisos con
+        // un local de culto en el bajo, bloque de pisos)
+        let historic = height <= 70 && shrines.shrines.some(([x, y, tall]) => (tall || height <= 25) && inRings(draw, x, y))
+        if (!historic && shrines.outlines.length > 0) {
+          const [cx, cy] = ringCentroidArea(draw[0].pts)
+          historic = shrines.outlines.some((o) => inRings(o, cx, cy))
+        }
+        if (props.hide_3d) osmRoof = null // (el relleno bajo las partes: el tejado es el de ellas)
+        // las piezas de una pila concéntrica con cúpula (el Capitolio de La Habana: tambor, cúpula y
+        // linterna, todas desde el suelo en OSM) son un monumento, no un bloque de pisos
+        if (groups.stacks.has(`${i}:${k}`)) historic = true
+        if (minHeight < 1 && !draw[0].cut.some(Boolean)) {
+          const [w, l] = footprintSize(draw[0].pts, mPerPx)
+          // tiras de menos de 1,5 m que suben más de 8 m (las barandillas de la escalera de Chichén
+          // Itzá, de 24 m): salen como muros sueltos; una muralla es más gruesa o más baja
+          if (w < 1.5 && height > 8) continue
+          // campanario: torre esbelta junto a una iglesia, sin tejado en OSM → piedra y chapitel
+          if (!osmRoof && !historic && height <= 120 && l <= 16 && height >= 2.5 * l) {
+            const [cx, cy] = ringCentroidArea(draw[0].pts)
+            const near = (50 / mPerPx) ** 2
+            if (shrines.shrines.some(([x, y, , worship]) => worship && (x - cx) ** 2 + (y - cy) ** 2 < near)) {
+              historic = true
+              osmRoof = { shape: ROOF_PYRAMIDAL, height, roofH: Math.min(1.4 * l, 0.3 * height), dir: null, angle: null, across: false, rgb: null, fromMaterial: false, part: false }
+            }
+          }
+        }
+        if (add(draw, height, minHeight, colour, hangar, osmRoof, historic)) buildings++
       }
       // trocear el trabajo: ~6 ms por fotograma
       if (!(await slicer.yield(signal))) return null
@@ -495,6 +539,8 @@ export class Buildings extends TileLayer<BuildingTile> {
         if (rings.length === 0) continue
         const [cx, cy] = ringCentre(rings[0].pts)
         if (osm.contains(cx, cy)) continue
+        // (lo que cae en un monumento modelado aparte, fuera: lo dibuja el modelo)
+        if (landmarkHere && replacedByLandmark(...toGeo(cx, cy))) continue
         // dentro de un aeródromo, solo lo de OSM: el Catastro registra como «construcción» de una
         // planta pistas y plataformas (en Casarrubios, 25 000 m² junto a la pista) y serían obstáculos
         if (aerodromes.length > 0 && inAnyPolygon(aerodromes, rings[0].pts)) continue
@@ -545,6 +591,8 @@ export class Buildings extends TileLayer<BuildingTile> {
     oy: number,
     osm: OsmRoof | null = null,
     tower: TowerLook | null = null,
+    /** iglesia, castillo, ruina… (historicPoints): de piedra y sin ventanas */
+    historic = false,
   ): boolean {
     // a coordenadas locales (curvatura incluida) y alturas del suelo
     const local: Vector3[][] = []
@@ -568,7 +616,7 @@ export class Buildings extends TileLayer<BuildingTile> {
         const v = frame.geoToWorld(lat, lon, 0, new Vector3())
         out.push(v)
         if (r === 0 && k % step === 0) {
-          const h = this.heights.sample(lat, lon)
+          const h = groundWithPatches(this.heights, lat, lon)
           if (h !== null) {
             gMin = Math.min(gMin, h)
             gMax = Math.max(gMax, h)
@@ -578,7 +626,7 @@ export class Buildings extends TileLayer<BuildingTile> {
       local.push(out)
     }
     const [clat, clon] = toGeo(cxp, cyp)
-    const hc = this.heights.sample(clat, clon)
+    const hc = groundWithPatches(this.heights, clat, clon)
     if (hc !== null) {
       gMin = Math.min(gMin, hc)
       gMax = Math.max(gMax, hc)
@@ -608,7 +656,7 @@ export class Buildings extends TileLayer<BuildingTile> {
     const seed = hash2(cxp + ox, cyp + oy)
     // nave: planta grande y poca altura (las manzanas de viviendas pasan de 10 m)
     // (en un aeropuerto grande, lo alto —torres, terminales— no es un hangar)
-    const industrial = (hangar && height <= 16) || (area > 2500 && height <= 10) || (area > 900 && height <= 6)
+    const industrial = !historic && ((hangar && height <= 16) || (area > 2500 && height <= 10) || (area > 900 && height <= 6))
     const wall = new Color()
     // color de fachada: en lo alto y en las partes, por casilla de ~8 m, para que las piezas
     // apiladas de una misma torre (building:part de OSM) no salgan cada una de un color
@@ -619,7 +667,7 @@ export class Buildings extends TileLayer<BuildingTile> {
     // de una pintura de fachada (osmColour.ts)
     const osmWall = parseOsmColour(colour)
     if (osmWall) wall.setRGB(...facadeColour(osmWall), SRGBColorSpace)
-    else wall.set(pickWall(wallSeed, height, industrial))
+    else wall.set(historic ? WALLS_STONE[Math.floor(seed * WALLS_STONE.length) % WALLS_STONE.length] : pickWall(wallSeed, height, industrial))
     const roof = new Color()
     const rc = colours ? roofFromOrtho(colours, rings, cxp, cyp, E) : null
     if (rc) roof.setRGB(rc[0], rc[1], rc[2], SRGBColorSpace)
@@ -644,7 +692,7 @@ export class Buildings extends TileLayer<BuildingTile> {
     // (ni en torres y cúpulas de OSM ni en las partes que empiezan en alto: campanarios,
     // chapiteles, linternas… no tienen pisos)
     const monument = parted || (osm !== null && (osm.shape === ROOF_PYRAMIDAL || osm.shape === ROOF_DOME || osm.shape === ROOF_ONION || osm.shape === ROOF_CONE))
-    const floorH = tower || industrial || monument || height < 3.2 ? 0 : height > 40 ? 3.4 : 3.0
+    const floorH = tower || industrial || monument || historic || height < 3.2 ? 0 : height > 40 ? 3.4 : 3.0
 
     // tejado mapeado en OSM: hasta dónde llegan las paredes y cuánto sube
     const plan = osm ? planOsmRoof(osm, local, top, base) : null
@@ -801,7 +849,13 @@ interface OsmRoofPlan {
   box: OrientedBox
   /** altura local media de la huella (curvatura) */
   yC: number
+  /** linterna sobre la cúpula (m; 0 = ninguna) */
+  lantern?: number
 }
+
+/** Una cúpula sube como mucho 1,6 veces su radio (Florencia: 36 m sobre 23); lo que OSM mida de
+ *  más en roof:height es la linterna (los 60 m de Santa Maria del Fiore la incluyen) */
+const DOME_MAX_RISE = 1.6
 
 const TAN30 = Math.tan((30 * Math.PI) / 180)
 const TAN12 = Math.tan((12 * Math.PI) / 180)
@@ -869,7 +923,12 @@ function planOsmRoof(osm: OsmRoof, local: Vector3[][], top: number, base: number
     }
   }
   if (rise < 0.3) return flat
-  return { kind, wallTop, rise, osm, xz, box, yC }
+  let lantern = 0
+  if (radial && osm.shape === ROOF_DOME && rise > DOME_MAX_RISE * rEq) {
+    lantern = rise - DOME_MAX_RISE * rEq
+    rise = DOME_MAX_RISE * rEq
+  }
+  return { kind, wallTop, rise, osm, xz, box, yC, lantern }
 }
 
 /** Dibuja el tejado planeado; devuelve lo que sube (0 si se quedó plano). */
@@ -919,7 +978,33 @@ function drawOsmRoof(
       const [cx, cz] = ringCentroid(xz)
       const profile = osm.shape === ROOF_DOME ? PROFILE_DOME : osm.shape === ROOF_ONION ? PROFILE_ONION : PROFILE_SPIRE
       b.mesh(radialRoof(xz, cx, cz, rise, profile, osm.shape !== ROOF_PYRAMIDAL), yC + yt, roofCol)
-      return rise
+      const lantern = plan.lantern ?? 0
+      if (lantern > 0.5) {
+        // linterna: tambor estrecho y chapitel encima, del color de la fachada; arranca un poco por
+        // debajo de la cima (la cúpula ya es estrecha ahí)
+        const k = 0.16
+        const small = Array.from(xz, (v, i) => (i % 2 === 0 ? cx : cz) + (v - (i % 2 === 0 ? cx : cz)) * k)
+        const y0 = yC + yt + rise * 0.97
+        const drum = lantern * 0.55
+        const n = small.length / 2
+        let area2 = 0
+        for (let i = 0; i < n; i++) {
+          const j = (i + 1) % n
+          area2 += small[2 * i] * small[2 * j + 1] - small[2 * j] * small[2 * i + 1]
+        }
+        const sign = area2 > 0 ? 1 : -1
+        for (let i = 0; i < n; i++) {
+          const j = (i + 1) % n
+          const a = new Vector3(small[2 * i], 0, small[2 * i + 1])
+          const c = new Vector3(small[2 * j], 0, small[2 * j + 1])
+          const len = Math.hypot(c.x - a.x, c.z - a.z)
+          if (len < 0.01) continue
+          // (como las fachadas: normal hacia fuera según el sentido del anillo)
+          b.wall(a, c, y0, y0 + drum, (sign * (c.z - a.z)) / len, (-sign * (c.x - a.x)) / len, 0, len, 0, drum, 0, wallCol)
+        }
+        b.mesh(radialRoof(small, cx, cz, lantern - drum + rise * 0.03, PROFILE_SPIRE, true), y0 + drum, roofCol)
+      }
+      return rise + lantern
     }
     case 'skillion': {
       // hacia dónde cae el agua: roof:direction o, sin ella, a lo ancho
@@ -1447,6 +1532,8 @@ const _grey = new Color()
 const WALLS_LOW = ['#efece4', '#efece4', '#ebe3d2', '#e6dcc6', '#ddcfb4', '#d9c3a0', '#e2c39b', '#d9a98a', '#b9775a', '#cfccc4']
 const WALLS_TALL = ['#e9e6de', '#ddd2bd', '#d3c3a6', '#c9b28e', '#b46c4f', '#a86448', '#bdbab3', '#cfcac0', '#9f5d43', '#e0d6c4']
 const WALLS_INDUSTRIAL = ['#cfcdc6', '#c4c2bb', '#d8d2c2', '#b9bcbd', '#e3e0d8', '#c8bfae']
+/** sillería de iglesias y castillos: de caliza clara a arenisca dorada (sin building:colour en OSM) */
+const WALLS_STONE = ['#d3cab6', '#c9bea5', '#c2b394', '#cdb995', '#bfb5a2', '#d8cdb3']
 
 function pickWall(seed: number, height: number, industrial: boolean): string {
   const list = industrial ? WALLS_INDUSTRIAL : height > 12 ? WALLS_TALL : WALLS_LOW
@@ -1696,7 +1783,223 @@ function clipRing(pts: Array<[number, number]>, E: number): { pts: Array<[number
   return { pts: out, cut }
 }
 
+/** clases de la capa poi (OpenMapTiles) que son edificios históricos: amenity=place_of_worship,
+ *  historic=castle/fort/ruins… */
+const HISTORIC_POI = new Set(['place_of_worship', 'castle'])
+/** …salvo los locales de culto en un bajo, que en OSM son un punto dentro de un bloque de pisos */
+const STOREFRONT_WORSHIP = /evang|adventist|pentecost|bautista|testigos|sal[oó]n del reino|kingdom hall|centro|comunidad|asociaci|oratorio|local |filadelfia|cristiana? de|ministerio|church of god|assembl|luz del mundo|biblique|bible/i
+/** en un edificio alto (más de 25 m: el de un bloque de pisos), el lugar de culto solo cuenta si su
+ *  nombre dice claramente que es un templo (en un bajo suelen ser asociaciones o centros sin nombre así).
+ *  Sin mezquitas ni sinagogas: las grandes van por partes (outlines) y las de nombre «Mezquita X» en un
+ *  edificio de 26 m suelen ser un bajo */
+const TEMPLE_NAME = /catedral|bas[ií]lica|iglesia|esgl[eé]sia|parr[oò]qui|templo|santuari|monasterio|monestir|convent|colegiata|col·legiata|ermita|\b(san|santa|santo|sant|st\.?|saint|sainte|s[ãa]o|santi|notre[- ]dame|our lady|nuestra se[ñn]ora|virgen)\b|sophia|sofya|cathedral|basilica|church|minster|abbey|chapel|temple|kirche|\bdom\b|m[üu]nster|[ée]glise|chiesa|duomo|igreja|\bs[ée]\b|kerk|ko[sś]ci[oó][lł]|katedr|bazylik|cerkiew|sobor|wat |pagoda|shrine|jinja|jing[uū]|-ji\b|собор|храм|церк|كنيسة|كاتدرائية|寺|神社|教会|教堂|大聖堂|성당|교회|사찰/i
+
+interface HistoricPoints {
+  /** iglesias, catedrales, mezquitas, castillos y ruinas, con si valen también en un edificio alto
+   *  y si son un lugar de culto: el edificio que los contiene es histórico */
+  shrines: Array<[number, number, boolean, boolean]>
+  /** contornos de edificios por partes (building:part) con uno de esos puntos, o con una atracción
+   *  o un monumento (la Giralda, la pirámide del Sol): todas sus partes son históricas. Un bloque de
+   *  pisos casi nunca está mapeado por partes, así que aquí las atracciones no confunden */
+  outlines: Array<Array<{ pts: Array<[number, number]> }>>
+}
+
+/** Puntos de interés históricos de la tesela, en sus unidades (las de la capa de edificios). */
+function historicPoints(vt: { layers: Record<string, any> }, E: number): HistoricPoints {
+  const out: HistoricPoints = { shrines: [], outlines: [] }
+  const layer = vt.layers.poi
+  const buildings = vt.layers.building
+  if (!layer || !buildings) return out
+  const k = E / (layer.extent || E)
+  // [x, y, de una iglesia o un castillo (si no, una atracción o un monumento)]
+  const any: Array<[number, number, boolean]> = []
+  for (let i = 0; i < layer.length; i++) {
+    const f = layer.feature(i)
+    if (f.type !== 1) continue
+    const cls = f.properties.class
+    const strong = HISTORIC_POI.has(cls)
+    if (!strong && !(cls === 'monument' || (cls === 'attraction' && f.properties.subclass === 'attraction'))) continue
+    const names = `${f.properties.name ?? ''} ${f.properties.name_en ?? ''} ${f.properties['name:latin'] ?? ''}`
+    if (cls === 'place_of_worship' && STOREFRONT_WORSHIP.test(names)) continue
+    const p = f.loadGeometry()[0]?.[0]
+    if (!p) continue
+    any.push([p.x * k, p.y * k, strong])
+    // (en lo alto, castillos y palacios sí; ruinas no: suelen estar bajo un edificio moderno)
+    const tall = cls === 'castle' ? f.properties.subclass !== 'ruins' : TEMPLE_NAME.test(names)
+    if (strong) out.shrines.push([p.x * k, p.y * k, tall, cls === 'place_of_worship'])
+  }
+  if (any.length === 0) return out
+  for (let i = 0; i < buildings.length; i++) {
+    const f = buildings.feature(i)
+    if (f.type !== 3 || !f.properties.hide_3d) continue
+    // una atracción dentro de un rascacielos por partes (el Empire State) no lo hace de piedra: solo
+    // hasta 120 m (la Giralda, 104); una catedral sí hasta 200 (la Sagrada Familia, 172; Colonia, 157)
+    const h = Number(f.properties.render_height ?? 0) || 0
+    if (h > 200) continue
+    for (const polygon of classifyRings(f.loadGeometry())) {
+      const rings = polygon.map((ring) => ({ pts: ring.map((p) => [p.x, p.y] as [number, number]) }))
+      if (any.some(([x, y, strong]) => (strong || h <= 120) && inRings(rings, x, y))) out.outlines.push(rings)
+    }
+  }
+  return out
+}
+
+/**
+ * Suelo con las correcciones del relieve de los monumentos (el Corcovado, la Acrópolis, el
+ * Mont-Saint-Michel…): los edificios de alrededor, sobre el mismo suelo que el terreno dibujado.
+ */
+function groundWithPatches(heights: HeightSource, lat: number, lon: number): number | null {
+  let h = heights.sample(lat, lon)
+  if (h === null) return null
+  for (const p of LANDMARK_PATCHES) if (lat > p.south && lat < p.north && lon > p.west && lon < p.east) h = p.apply(lat, lon, h)
+  return h
+}
+
+/** Ancho medio (2·área/perímetro) y lado mayor del rectángulo envolvente de una huella, en metros. */
+function footprintSize(pts: Array<[number, number]>, mPerPx: number): [number, number] {
+  let a = 0
+  let per = 0
+  let x0 = Infinity
+  let y0 = Infinity
+  let x1 = -Infinity
+  let y1 = -Infinity
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    a += pts[j][0] * pts[i][1] - pts[i][0] * pts[j][1]
+    per += Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1])
+    x0 = Math.min(x0, pts[i][0])
+    x1 = Math.max(x1, pts[i][0])
+    y0 = Math.min(y0, pts[i][1])
+    y1 = Math.max(y1, pts[i][1])
+  }
+  return [per > 0 ? (Math.abs(a) / per) * mPerPx : 0, Math.max(x1 - x0, y1 - y0) * mPerPx]
+}
+
+interface PartGroups {
+  /** contornos (hide_3d) cuyas partes no llegan al suelo → altura hasta la que se rellenan; clave «feature:polígono» */
+  fills: Map<string, number>
+  /** piezas de pilas concéntricas con cúpula, chapitel o bulbo (tambores y cúpulas de OSM) */
+  stacks: Set<string>
+  /** polígonos ya leídos de cada elemento de la capa (para no volver a decodificarlos) */
+  polys: Map<number, ReturnType<typeof classifyRings>>
+}
+
+/**
+ * Agrupa las piezas de la tesela: contornos con partes que empiezan todas en alto (el campanario de
+ * Giotto: solo el remate) y pilas de huellas concéntricas que suben desde el suelo con una cúpula o
+ * un chapitel encima (el Capitolio de La Habana). Coordenadas de la tesela (0..E).
+ */
+function partGroups(
+  vt: { layers: Record<string, any> },
+  E: number,
+  mPerPx: number,
+  esRoofs: Awaited<ReturnType<typeof osmRoofsTile>>,
+  wRoofs: Awaited<ReturnType<typeof worldRoofsTile>>,
+): PartGroups {
+  const out: PartGroups = { fills: new Map(), stacks: new Set(), polys: new Map() }
+  const layer = vt.layers.building
+  if (!layer) return out
+  interface Piece {
+    key: string
+    rings: Array<{ pts: Array<[number, number]> }>
+    cx: number
+    cy: number
+    area: number
+    bbox: [number, number, number, number]
+    h: number
+    minH: number
+    hide: boolean
+    whole: boolean
+  }
+  const pieces: Piece[] = []
+  for (let i = 0; i < layer.length; i++) {
+    const f = layer.feature(i)
+    if (f.type !== 3) continue
+    const p = f.properties
+    let k = -1
+    const polys = classifyRings(f.loadGeometry())
+    out.polys.set(i, polys)
+    for (const polygon of polys) {
+      k++
+      const rings = polygon.map((ring) => ({ pts: ring.map((q) => [q.x, q.y] as [number, number]) }))
+      const outer = rings[0].pts
+      if (outer.length < 3) continue
+      const [cx, cy, area] = ringCentroidArea(outer)
+      let x0 = Infinity
+      let y0 = Infinity
+      let x1 = -Infinity
+      let y1 = -Infinity
+      for (const [x, y] of outer) {
+        x0 = Math.min(x0, x)
+        x1 = Math.max(x1, x)
+        y0 = Math.min(y0, y)
+        y1 = Math.max(y1, y)
+      }
+      pieces.push({
+        key: `${i}:${k}`,
+        rings,
+        cx,
+        cy,
+        area,
+        bbox: [x0, y0, x1, y1],
+        h: Number(p.render_height ?? 5) || 5,
+        minH: Number(p.render_min_height ?? 0) || 0,
+        hide: Boolean(p.hide_3d),
+        whole: x0 >= 0 && y0 >= 0 && x1 <= E && y1 <= E,
+      })
+    }
+  }
+  // contornos cuyas partes empiezan todas a más de 3 m
+  for (const o of pieces) {
+    if (!o.hide || !o.whole) continue
+    let lowest = Infinity
+    let any = false
+    for (const q of pieces) {
+      if (q.hide || q.cx < o.bbox[0] || q.cx > o.bbox[2] || q.cy < o.bbox[1] || q.cy > o.bbox[3]) continue
+      if (!inRings(o.rings, q.cx, q.cy)) continue
+      any = true
+      lowest = Math.min(lowest, q.minH)
+    }
+    if (any && lowest > 3) out.fills.set(o.key, Math.min(lowest, o.h))
+  }
+  // pilas concéntricas: 3 piezas o más con el centro a menos de 2 m y áreas distintas, alguna con
+  // cúpula, bulbo, cono o chapitel en OSM y ninguna de más de 150 m (rascacielos escalonados no)
+  const cell = 2 / mPerPx
+  const byCell = new Map<string, Piece[]>()
+  for (const q of pieces) {
+    if (q.hide || !q.whole) continue
+    const key = `${Math.floor(q.cx / cell)},${Math.floor(q.cy / cell)}`
+    const list = byCell.get(key)
+    if (list) list.push(q)
+    else byCell.set(key, [q])
+  }
+  const seen = new Set<Piece>()
+  for (const [key, own] of byCell) {
+    if (own.every((q) => seen.has(q))) continue
+    // la pila: las piezas de esta casilla y de las ocho vecinas a menos de 2 m del centro de la primera
+    const [gx, gy] = key.split(',').map(Number)
+    const c0 = own[0]
+    const list: Piece[] = []
+    for (let dx = -1; dx <= 1; dx++)
+      for (let dy = -1; dy <= 1; dy++)
+        for (const q of byCell.get(`${gx + dx},${gy + dy}`) ?? []) if (Math.hypot(q.cx - c0.cx, q.cy - c0.cy) < cell) list.push(q)
+    for (const q of list) seen.add(q)
+    if (list.length < 3 || list.some((q) => q.h > 150)) continue
+    const areas = new Set(list.map((q) => Math.round(q.area * mPerPx * mPerPx)))
+    if (areas.size < 3) continue
+    const domed = list.some((q) => {
+      const r =
+        esRoofs?.match(q.cx, q.cy, q.area * mPerPx * mPerPx, mPerPx, E) ??
+        wRoofs?.match((q.bbox[0] + q.bbox[2]) / 2, (q.bbox[1] + q.bbox[3]) / 2, (q.bbox[2] - q.bbox[0]) * mPerPx, (q.bbox[3] - q.bbox[1]) * mPerPx, mPerPx, E) ??
+        null
+      return r !== null && (r.shape === ROOF_DOME || r.shape === ROOF_ONION || r.shape === ROOF_CONE || r.shape === ROOF_PYRAMIDAL)
+    })
+    if (domed) for (const q of list) out.stacks.add(q.key)
+  }
+  return out
+}
+
 /** Polígonos 'aerodrome' de la capa aeroway, en coordenadas de la tesela vectorial. */
+
 function aerodromePolygons(vt: { layers: Record<string, any> }, E: number): Ring[][] {
   const layer = vt.layers.aeroway
   const out: Ring[][] = []
