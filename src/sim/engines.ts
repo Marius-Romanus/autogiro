@@ -28,10 +28,11 @@ export interface EngineSpec {
   /** fracción del par máximo que da con el gas cerrado (ralentí) */
   idle: number
   /**
-   * Un atmosférico da potencia en proporción a la densidad del aire. Un turbo a
-   * pleno gas mantiene la presión de admisión, y con ella toda la potencia, hasta
-   * su altitud crítica (densidad `rhoCrit`) y por encima la pierde en proporción;
-   * con el gas cerrado no sopla y respira como un atmosférico.
+   * Un atmosférico pierde potencia con la altura (algo más deprisa que la densidad),
+   * con el calor (la mitad que la densidad) y con la humedad. Un turbo a pleno gas
+   * mantiene la presión de admisión, y con ella la potencia, hasta su altitud crítica
+   * (densidad `rhoCrit`) y por encima la pierde en proporción; con el gas cerrado no
+   * sopla y respira como un atmosférico. Las cuentas, en `engineAir` (airMass.ts).
    */
   turbo: boolean
   rhoCrit: number

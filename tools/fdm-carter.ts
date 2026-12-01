@@ -318,9 +318,12 @@ if (want('alt')) {
   const vm = vmaxAt([150, 165, 180, 195, 210, 225], isaDensity(5500), 5500)
   for (const l of vm.log) console.log(l)
   console.log(`máxima: ${f0(vm.ias)} km/h indicados, ${f0(vm.tas)} km/h verdaderos, μ ${vm.mu.toFixed(2)}`)
-  // (el Carter llevaba entonces un motor sobrealimentado: 325 hp a 5500 m; este IO-540 atmosférico da allí el 61 %)
-  check('Velocidad verdadera máxima a 5500 m con el IO-540 atmosférico', vm.tas, 230, 300, 'km/h')
-  check('μ a esa velocidad (Carter: hasta 1,16)', vm.mu, 0.55, 1.25, '', 2)
+  // (el Carter llevaba entonces un motor sobrealimentado: 325 hp a 5500 m; este IO-540 atmosférico da allí
+  // el 51 %: la regla de «media potencia a 18 000 ft», Gagg y Farrar con σ = 0,57, `engineAir` en
+  // airMass.ts. Hasta el 30-11-2026 el motor iba con la densidad, daba el 57 % y salían 250 km/h y μ 0,61;
+  // con la mitad de potencia va más despacio y el rotor no llega a frenarse tanto)
+  check('Velocidad verdadera máxima a 5500 m con el IO-540 atmosférico', vm.tas, 215, 300, 'km/h')
+  check('μ a esa velocidad (Carter: hasta 1,16)', vm.mu, 0.4, 1.25, '', 2)
 }
 
 // ---------------------------------------------------------------------------

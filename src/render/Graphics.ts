@@ -560,8 +560,9 @@ export class Graphics {
       overcast: { coverage: 0.62, base: 900, h1: 900, h2: 1600, density: 0.24, repeat: 110 },
     }
     const p = { ...presets[preset] }
-    // base más baja que la del preset (fórmula de Espy, sim/weather.ts): estratos con techo, más
-    // llanos y cerrados cuanto más bajos
+    // base más alta que la del preset (aire seco; fórmula de Espy, sim/weather.ts): las mismas nubes, más arriba
+    if (baseAgl !== null && baseAgl > p.base) p.base = baseAgl
+    // base más baja que la del preset: estratos con techo, más llanos y cerrados cuanto más bajos
     if (baseAgl !== null && baseAgl < p.base) {
       const low = Math.min(1, Math.max(0, (p.base - baseAgl) / p.base))
       p.base = baseAgl
@@ -605,7 +606,8 @@ export class Graphics {
       },
       {
         channel: 'b',
-        altitude: 7500,
+        // (cirros a 7500 m, o por encima de las capas densas si el suelo es alto y el aire muy seco)
+        altitude: Math.max(7500, this.cloudTop + 500),
         height: 500,
         densityScale: 0.003,
         shapeAmount: 0.4,

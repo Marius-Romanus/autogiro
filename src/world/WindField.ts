@@ -37,6 +37,13 @@ export interface WindConditions {
   speed: number
   clouds: 'clear' | 'fair' | 'scattered' | 'overcast'
   dayOfYear: number
+  /**
+   * Base de las nubes sobre el suelo (m) que sale de la temperatura y el punto de rocío del día
+   * (fórmula de Espy, sim/weather.ts), más alta o más baja que la de ese cielo: la convección llega
+   * hasta las nubes que se dibujan (con aire húmedo las térmicas no suben por dentro de ellas; con
+   * aire seco suben más y son más fuertes). Si falta o es null, la del cielo.
+   */
+  cloudBaseAgl?: number | null
 }
 
 /** fracción de cielo cubierto y base de las nubes sobre el suelo (m) de cada cielo (Graphics.setClouds) */
@@ -195,7 +202,7 @@ export class WindField {
       sinElev: sinSolarElevation(this.lat0, this.lon0, c.dayOfYear, utc),
       cloud: sky.cover,
       tempC: this.tempC,
-      cloudBaseAgl: sky.base,
+      cloudBaseAgl: sky.base === null ? null : (c.cloudBaseAgl ?? sky.base),
       heat: heatSinceSunrise(this.lat0, this.lon0, c.dayOfYear, utc, sky.cover, tK),
     })
     if (!this.wind) {

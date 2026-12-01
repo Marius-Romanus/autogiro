@@ -1828,7 +1828,6 @@ class App {
   private applySettings(initial: boolean): void {
     const s = this.settings
     this.wind.settings = { fromDeg: s.windFrom, speed: s.windSpeed * KT, turbulence: s.turbulence }
-    this.windField.setConditions({ enabled: s.terrainWind, fromDeg: s.windFrom, speed: s.windSpeed * KT, clouds: s.clouds, dayOfYear: s.dayOfYear })
     if (!s.terrainWind) this.wind.local = null
     this.air.set(s)
     // el mismo viento riza el agua
@@ -1848,6 +1847,8 @@ class App {
     this.gfx.setDate(this.simDate)
     // bruma, niebla y precipitación del día (y la base de las nubes que sale del punto de rocío)
     this.wx.apply(s, loc.lat, loc.lon, this.simDate, this.air)
+    // viento del terreno y térmicas: la convección llega hasta la base de las nubes que se dibujan
+    this.windField.setConditions({ enabled: s.terrainWind, fromDeg: s.windFrom, speed: s.windSpeed * KT, clouds: s.clouds, dayOfYear: s.dayOfYear, cloudBaseAgl: this.wx.cloudBaseAgl })
     if (initial) {
       this.lastStart = s.start
       this.lastPassenger = s.passenger

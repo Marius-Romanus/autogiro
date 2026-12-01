@@ -261,6 +261,18 @@ console.log('\n— Térmicas (Allen 2006 / Lenschow y Stephens 1980) —')
   check('invierno: núcleo más fuerte (m/s)', wn.max, 0, 1.3, 'térmicas flojas o ninguna')
   check('invierno: núcleo respecto al de verano', wn.max / sm.max, 0, 0.5, 'menos de la mitad que en verano (w* ∝ (H·zi)^⅓)')
   check('invierno: radio (m) respecto al de verano', wn.radius / Math.max(1, sm.radius), 0, 0.6, 'más estrechas (capa más baja)')
+  // la base de las nubes sale del punto de rocío (Espy, sim/weather.ts) y la capa convectiva llega hasta
+  // ella: tarde seca de verano (35 °C, rocío a 10 °C: cúmulos a 3100 m) y día húmedo (30 °C, rocío a
+  // 26 °C: a 500 m), los dos a las 16:30 locales
+  const dry = day(LEMT.lat, LEMT.lon, 196, 14.5, 0.22, 3100, 35, 6 * KT)
+  check('verano seco 16:30: zi (m)', dry.zi, 1800, 3100, 'capa convectiva de la meseta en verano: 2–3 km (la que da el calor del día, sin pasar de las nubes)', 0)
+  check('verano seco: w* (m/s)', dry.wstar, 2.2, 3.2, 'capa más alta, térmicas más fuertes: w* ∝ zi^⅓')
+  const dr = scan(dry, 0.3 * dry.zi)
+  check('verano seco: núcleo más fuerte (m/s)', dr.max, 3, 6.5, 'tardes de verano en la meseta: 3–5 m/s, con picos de 6')
+  check('verano seco: radio (m) respecto al de base a 1300 m', dr.radius / Math.max(1, sm.radius), 1.3, 2.8, 'más anchas (r ∝ zi)')
+  const humid = day(LEMT.lat, LEMT.lon, 196, 14.5, 0.22, 500, 30, 6 * KT)
+  check('verano húmedo: zi (m)', humid.zi, 499, 501, 'las térmicas no pasan de la base de las nubes', 0)
+  check('verano húmedo: núcleo más fuerte respecto al seco', scan(humid, 0.3 * humid.zi).max / dr.max, 0.2, 0.75, 'capa baja: térmicas flojas y estrechas')
   // noche y cielo cubierto
   const night = day(LEMT.lat, LEMT.lon, 196, 1, 0, null, 18, 6 * KT)
   check('noche: hay térmicas (0 = no)', thermalField(night, 196) ? 1 : 0, 0, 0, 'de noche, ninguna', 0)

@@ -13,7 +13,7 @@ import { partLabel, t } from '../i18n.ts'
 import { Compound } from './compound.ts'
 import { Hydro, waterCrashInfo, waterFlipInfo } from './hydro.ts'
 import { Powerplant } from './powerplant.ts'
-import { turboTempFactor } from './airMass.ts'
+import { engineAir, type EngineAir } from './airMass.ts'
 
 const DEG = Math.PI / 180
 const G = 9.80665
@@ -72,6 +72,8 @@ export interface Environment {
   oatC?: number
   dewPointC?: number
   pressure?: number
+  /** fracción de aire seco (p − e)/p que respira el motor; si falta, aire seco */
+  dryAir?: number
   /**
    * Agarre de las ruedas respecto al asfalto seco: multiplica el μ de frenada y el lateral
    * (`SURFACE_GRIP` en sim/weather.ts: mojado ≈ 0,66, nieve ≈ 0,38). Si falta, seco.
@@ -106,6 +108,7 @@ export const GEOM = GENERIC as Airframe & { noseWheel: Vector3 }
 /** posición del CG respecto al origen del modelo */
 export const CG = GENERIC.cg
 
+const _engAir: EngineAir = { aspirated: 1, boosted: 1 }
 const _v = new Vector3()
 const _v2 = new Vector3()
 const _f = new Vector3()
@@ -633,11 +636,12 @@ export class Autogyro {
     // propias curvas: `engine.gear` y `propCoef` en su ficha.)
     // (en un simulacro el instructor sujeta el gas a ralentí)
     const thr = Math.max(0, Math.min(1, this.pp.throttle(ctl.throttle)))
+    engineAir(env, this.af.engine.rhoCrit, _engAir)
     let T: number
     let Qp: number
     if (this.cmp && this.af.cspProp) {
       // hélice de paso variable con regulador (Carter PAV): `compound.ts`
-      this.cmp.propeller(dt, this, thr, vx, rho, ctl.prerotator, _prop)
+      this.cmp.propeller(dt, this, thr, vx, rho, _engAir.aspirated, ctl.prerotator, _prop)
       T = _prop.T
       Qp = _prop.Q
     } else {
@@ -663,10 +667,9 @@ export class Autogyro {
       // par del motor en el cigüeñal
       const rpm = this.engineRpm
       const dR = rpm - eng.rpmPeak
-      const na = rho / 1.225
-      // (turbo con aire caliente: la carga entra menos densa aunque mantenga la presión; airMass.ts)
-      const boost = Math.min(1, rho / eng.rhoCrit) * (eng.turbo ? turboTempFactor(env.oatC, env.pressure) : 1)
-      const air = eng.turbo ? na + (boost - na) * thr : na
+      // (lo que le hace el aire del día al motor: altura, calor y humedad; `engineAir` en airMass.ts)
+      const na = _engAir.aspirated
+      const air = eng.turbo ? na + (_engAir.boosted - na) * thr : na
       let Tmax = (eng.torquePeak - (dR < 0 ? eng.dropBelow : eng.dropAbove) * dR * dR) * air
       if (rpm > eng.rpmLimit) Tmax *= Math.max(0, 1 - ((rpm - eng.rpmLimit) / 250) * (5900 / eng.rpmLimit)) // limitador
       const Tfric = eng.friction[0] + eng.friction[1] * rpm

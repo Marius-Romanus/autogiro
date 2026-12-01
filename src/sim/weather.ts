@@ -101,7 +101,7 @@ export interface WeatherState {
   fogDepth: number
   /** por qué no hay niebla (o '' si la hay): para la nota del menú */
   fogWhy: '' | 'dry' | 'wind' | 'cloud' | 'day'
-  /** base de las nubes sobre el suelo (m) según Espy, o null si manda el preset */
+  /** base de las nubes sobre el suelo (m) según Espy (más alta o más baja que la del preset), o null si manda el preset */
   cloudBaseAgl: number | null
   kind: PrecipKind
   /** intensidad (mm/h) y extinción (1/m) de la lluvia y de la nieve por separado (la fase depende de la altura) */
@@ -113,7 +113,12 @@ export interface WeatherState {
 }
 
 const COVER: Record<CloudPreset, number> = { clear: 0, fair: 0.22, scattered: 0.4, overcast: 0.95 }
-const PRESET_BASE: Record<CloudPreset, number> = { clear: 1e9, fair: 1300, scattered: 1150, overcast: 900 }
+/**
+ * Tope de la base de las nubes (m sobre el suelo): 32 °C entre temperatura y punto de rocío, los
+ * cúmulos de una tarde de desierto. (Un día seco de verano en la meseta, con 25 °C de diferencia,
+ * los deja a unos 3100 m sobre el suelo.)
+ */
+export const CLOUD_BASE_MAX = 4000
 /** alcance visual del aire limpio del render (Rayleigh + aerosol de fondo de la atmósfera de takram) */
 const BASE_VIS = 150000
 const sat = (x: number) => Math.min(1, Math.max(0, x))
@@ -168,8 +173,10 @@ export function solveWeather(i: WeatherInput): WeatherState {
   const fogBeta = fog > 0.02 ? 3.912 / (150 + 550 * (1 - fog)) : 0
 
   // --- base de las nubes (Espy); con ISA, la de cada preset ---
-  // (los cúmulos nacen de las térmicas: nunca a ras de suelo; el cubierto sí baja a estratos)
-  const cloudBaseAgl = i.isa || i.clouds === 'clear' ? null : Math.min(PRESET_BASE[i.clouds], Math.max(i.clouds === 'overcast' ? 60 : 450, 125 * spread))
+  // (los cúmulos nacen de las térmicas: nunca a ras de suelo; el cubierto sí baja a estratos. Con el
+  // aire seco sube lo que diga la fórmula: hasta el 30-11-2026 no pasaba de la del preset, 900–1300 m,
+  // y las tardes secas de verano tenían las nubes, y con ellas las térmicas, a la altura de primavera)
+  const cloudBaseAgl = i.isa || i.clouds === 'clear' ? null : Math.min(CLOUD_BASE_MAX, Math.max(i.clouds === 'overcast' ? 60 : 450, 125 * spread))
 
   const rainBeta = precipExtinction(kind, rate, 0)
   const snowBeta = precipExtinction(kind, rate, 1)

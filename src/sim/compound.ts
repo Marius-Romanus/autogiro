@@ -461,7 +461,7 @@ export class Compound {
    * Hélice de paso variable y motor: devuelve el empuje (N) y el par absorbido por la hélice
    * (N·m) en `out`, y deja en el aparato las vueltas, la potencia y el flujo inducido.
    */
-  propeller(dt: number, ac: Autogyro, thr: number, vax: number, rho: number, prerot: boolean, out: { T: number; Q: number }): void {
+  propeller(dt: number, ac: Autogyro, thr: number, vax: number, rho: number, air: number, prerot: boolean, out: { T: number; Q: number }): void {
     const af = this.af
     const cp = af.cspProp!
     const eng = af.engine
@@ -502,7 +502,8 @@ export class Compound {
     this.propVi += (viT - this.propVi) * Math.min(1, dt / 0.06)
     // ---- motor (toma directa) ----
     const dR = rpm - eng.rpmPeak
-    let Tmax = (eng.torquePeak - (dR < 0 ? eng.dropBelow : eng.dropAbove) * dR * dR) * (rho / 1.225)
+    // (`air`: lo que le deja al motor el aire del día; `engineAir` en airMass.ts)
+    let Tmax = (eng.torquePeak - (dR < 0 ? eng.dropBelow : eng.dropAbove) * dR * dR) * air
     if (rpm > eng.rpmLimit) Tmax *= Math.max(0, 1 - (rpm - eng.rpmLimit) / 150)
     const Tfric = eng.friction[0] + eng.friction[1] * rpm
     let Qe: number

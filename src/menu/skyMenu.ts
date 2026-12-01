@@ -135,7 +135,8 @@ function drawNote(): void {
   if (st.fog > 0.02) parts.push(t('sky.note.fog', { m: fmt(Math.round(st.fogDepth / 5) * 5), v: fmtVisibility(3.912 / st.fogBeta) }))
   else if (!s.isa && s.oatC - s.dewPointC <= 2.5 && st.kind === 'none') parts.push(t(`sky.note.nofog.${st.fogWhy || 'day'}`))
   if (st.hazeBeta > 0) parts.push(t(s.visibility < 1000 ? 'sky.note.fogbank' : st.dust > 0.5 ? 'sky.note.dust' : 'sky.note.haze'))
-  if (st.cloudBaseAgl !== null && st.cloudBaseAgl < 880) parts.push(t('sky.note.base', { m: fmt(Math.round(st.cloudBaseAgl / 10) * 10), ft: fmt(Math.round((st.cloudBaseAgl * 3.28084) / 100) * 100) }))
+  // (la base que sale del punto de rocío: más baja o más alta que la del cielo elegido, 900–1300 m)
+  if (st.cloudBaseAgl !== null && (st.cloudBaseAgl < 880 || st.cloudBaseAgl > 1350)) parts.push(t('sky.note.base', { m: fmt(Math.round(st.cloudBaseAgl / 10) * 10), ft: fmt(Math.round((st.cloudBaseAgl * 3.28084) / 100) * 100) }))
   if (st.kind !== 'none') {
     parts.push(t('sky.note.vis', { v: fmtVisibility(st.visibility) }))
     parts.push(t(hooks.groundTempC() <= 1.5 ? 'sky.note.snow' : 'sky.note.wet'))

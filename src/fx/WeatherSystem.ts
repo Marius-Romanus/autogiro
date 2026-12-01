@@ -80,7 +80,7 @@ export class WeatherSystem {
     this.gfx.weather.set(this.state, this.oatC, this.ground, this.baseAgl)
   }
 
-  /** Base de las nubes sobre el suelo si es más baja que la del preset (para Graphics.setClouds). */
+  /** Base de las nubes sobre el suelo que sale del punto de rocío (para Graphics.setClouds y las térmicas); null: la del preset. */
   get cloudBaseAgl(): number | null {
     return this.state?.cloudBaseAgl ?? null
   }
