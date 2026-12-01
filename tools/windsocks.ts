@@ -1,5 +1,5 @@
 // Mangas de viento de OpenStreetMap (aeroway=windsock) → public/windsocks.bin para el juego
-// (src/world/Windsocks.ts). Las teselas de OpenFreeMap no las traen (la capa aeroway solo tiene
+// (src/core/world/Windsocks.ts). Las teselas de OpenFreeMap no las traen (la capa aeroway solo tiene
 // pistas, calles de rodaje, plataformas y el recinto), así que se piden una vez a Overpass: son
 // unas 11 400 en todo el mundo (noviembre de 2026), una sola consulta.
 //
@@ -9,7 +9,7 @@
 
 import { readFileSync, writeFileSync } from 'node:fs'
 import { zlibSync } from 'fflate'
-import { HEADER, MAGIC, RECORD, writeWindsock, type WindsockRecord } from '../src/world/windsockFormat.ts'
+import { HEADER, MAGIC, RECORD, writeWindsock, type WindsockRecord } from '../src/core/world/windsockFormat.ts'
 
 const MIRRORS = [
   'https://overpass-api.de/api/interpreter',

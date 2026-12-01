@@ -42,7 +42,7 @@ CG: no data -> sim convention, hub 0.33 m behind the CG, 0.15 m below the thrust
           [--povl out.png,lx,ly,lz,tx,ty,tz,f_px,w,h[,,pitch]]
   float overlay:     -- --no-export --solve float --fixf 700 --rotaz 50 --solve-out float.png
   landplane overlay: -- --landplane --solve land --rotaz 30 --solve-out land.png   (writes nothing)
-Outputs: public/models/wilford.glb, blender/wilford.blend, blender/previews/wilford/*.png
+Outputs: public/models/gyro/wilford.glb, blender/wilford.blend, blender/previews/wilford/*.png
 """
 import bpy, bmesh, math, os, sys
 from mathutils import Vector, Euler, Matrix
@@ -876,7 +876,7 @@ def build_cockpits():
     # seats: leather cushions on a light frame (the pilot's feet pass under the passenger's seat)
     period_seat(mb, H(*PILOT_HIP), PILOT_BACK, width=0.42)
     period_seat(mb, H(*PASS_HIP), PASS_BACK, width=0.42)
-    # pilot's wooden board under the rear windscreen, drawn live by the sim (src/aircraft/VintagePanel.ts):
+    # pilot's wooden board under the rear windscreen, drawn live by the sim (src/core/aircraft/VintagePanel.ts):
     # engine tachometer, rotor tachometer, altimeter, airspeed, oil pressure, oil temperature (Aero Digest
     # list) and a cross level
     E.panel(mb, H(-0.315, -1.125), 0.46, 0.17, 12, glare=False, live=('vintage_board', [

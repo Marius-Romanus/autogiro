@@ -1,6 +1,6 @@
-// Pistas de OpenStreetMap (capa aeroway de OpenFreeMap, la misma que usa src/world/Runways.ts)
+// Pistas de OpenStreetMap (capa aeroway de OpenFreeMap, la misma que usa src/core/world/Runways.ts)
 // alrededor de unas coordenadas: extremos del eje, longitud, rumbo verdadero y el punto de
-// salida 15 m dentro de cada extremo, para escribir las ubicaciones de src/config.ts.
+// salida 15 m dentro de cada extremo, para escribir las ubicaciones de src/core/config.ts.
 //
 //   node --experimental-strip-types tools/runway-info.ts 40.4936 -3.5668 [radio_km]
 

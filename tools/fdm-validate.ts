@@ -6,10 +6,10 @@
 // Claves de ajuste: pitch (°), cd0, cd2, inertia, cdA, propEta, headBase, headAft, headFwd, stabArea…
 // Secciones: glide level climb vert turn dual (por defecto, todas)
 import { Vector3 } from 'three'
-import { Autogyro, defaultControls, type Environment } from '../src/sim/autogyro.ts'
-import { AIRFRAMES } from '../src/sim/airframes.ts'
+import { Autogyro, defaultControls, type Environment } from '../src/families/gyro/sim/autogyro.ts'
+import { AIRFRAMES } from '../src/families/gyro/sim/airframes.ts'
 import { applyTune, pickAirframe } from './af-override.ts'
-import { isaDensity } from '../src/sim/atmosphere.ts'
+import { isaDensity } from '../src/core/sim/atmosphere.ts'
 
 const DT = 1 / 240
 const flat = { heightAt: (_x: number, _z: number, n: Vector3) => (n.set(0, 1, 0), 0) }
@@ -266,7 +266,7 @@ const REFS: Record<string, Ref> = {
     vmax: [185, 215], climbSolo: [5.5, 9.0], climbDual: [3.8, 6.5], glide: [4.0, 6.4], minSink: [3.3, 6.0],
     rpmGlide: [260, 305], rpmCruise: [265, 310], rpmDual: [285, 335],
   },
-  // Con los juegos de flotadores (src/sim/floatKit.ts): el suplemento sueco del manual del MTOsport con
+  // Con los juegos de flotadores (src/families/gyro/sim/floatKit.ts): el suplemento sueco del manual del MTOsport con
   // flotadores da 1,5 m/s de subida con dos a bordo (500 kg), mejor subida a 90 km/h y pérdida a 50 km/h;
   // el Cavalon Amphib pesa 75 kg más que el de ruedas (hasta 583 kg con dos): el rotor gira más deprisa
   'mt03+flot': { vmax: [120, 170], climbSolo: [2.5, 5.0], climbDual: [1.2, 2.6], glide: [3.3, 4.8], vmin: [35, 60] },

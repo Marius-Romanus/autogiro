@@ -3,7 +3,7 @@ SHARED LIBRARY of the traced aircraft scripts (gyrokit.py and build_<id>.py impo
 windscreen, bucket_seat, fin_loft, build_rudder_surface, build_registration, thicken_shell...).
 The two ELAs below were its first models, fitted by eye; they did not match the photos and were
 redone from scratch on photo overlays in build_ela07.py and build_ela10.py, which now write
-public/models/ela07.glb and ela10.glb. The old builders are kept only for reference and run with
+public/models/gyro/ela07.glb and ela10.glb. The old builders are kept only for reference and run with
 --legacy (they overwrite those GLBs).
 
 ELA Aviación (Córdoba) gyroplanes for the Autogiro web sim:
@@ -16,11 +16,11 @@ ELA Aviación (Córdoba) gyroplanes for the Autogiro web sim:
 Shapes were fitted to ELA factory photos (elaaviacion.com) and Wikimedia Commons photos.
 Reuses build_autogiro.py for rotor, head, prop, engine, wheels, export and previews, and pilot.py
 for the crew. Keeps the node contract AND the physics reference points (hub, head pivot, prop,
-wheels), so src/sim stays valid for every variant.
+wheels), so src/core/sim stays valid for every variant.
 
 Run headless (one variant per run):
   blender -b -P blender/build_ela.py -- --variant ela10 [--previews] [--only VIEW[,VIEW]] [--samples N]
-Outputs: public/models/<variant>.glb, blender/<variant>.blend, blender/previews/<variant>/*.png
+Outputs: public/models/gyro/<variant>.glb, blender/<variant>.blend, blender/previews/<variant>/*.png
 """
 import bpy, bmesh, math, os, sys
 from mathutils import Vector, Euler, Matrix
@@ -314,7 +314,7 @@ def bucket_seat(mb, hip, back_deg, width=0.44, headrest=True, cushion_len=0.42, 
 def panel(mb, pc, width, height, tilt_deg, gauges=True, glare=None, center='efis', live=None):
     """Instrument panel box with dummy gauges. center: 'efis' screen, 'compass' (1930s board) or None.
 
-    live = (node name, slots): period board whose instruments the sim draws (src/aircraft/VintagePanel.ts)
+    live = (node name, slots): period board whose instruments the sim draws (src/core/aircraft/VintagePanel.ts)
     instead of the dummy gauges. An empty with that name goes at the centre of the face, with
     extras['board'] = JSON {c: face centre (Blender coords), tilt, w, h, slots}; each slot is
     {k: kind, u: to the pilot's right, v: up the board, d: dial diameter} (m, from the face centre), or
@@ -1430,7 +1430,7 @@ def build_ela07():
 # ---------------------------------------------------------------------------
 def main():
     if '--legacy' not in ARGV:
-        # public/models/ela07.glb and ela10.glb now come from the traced scripts; this builder would
+        # public/models/gyro/ela07.glb and ela10.glb now come from the traced scripts; this builder would
         # overwrite them with the old eyeballed shapes
         raise SystemExit('build_ela.py is now only the shared library of the gyrokit scripts.\n'
                          'Build the ELAs with blender/build_ela07.py and blender/build_ela10.py '
@@ -1454,7 +1454,7 @@ def main():
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, VARIANT + '.blend'))
     except RuntimeError as ex:       # e.g. the .blend is open elsewhere: still export the GLB
         print('  !! could not save .blend:', ex)
-    B.GLB_PATH = os.path.join(ROOT, 'public', 'models', VARIANT + '.glb')
+    B.GLB_PATH = os.path.join(ROOT, 'public', 'models', 'gyro', VARIANT + '.glb')
     B.export_glb()
     B.verify_glb(B.GLB_PATH)
     pr = bpy.data.objects.get('pilot_rear')

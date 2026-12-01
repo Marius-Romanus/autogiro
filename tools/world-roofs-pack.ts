@@ -1,13 +1,13 @@
 // Empaqueta los tejados de OpenStreetMap de todo el mundo que saca tools/world-roofs-overture.py (de
-// Overture Maps, un TSV por archivo) en el fichero por zonas que lee el juego (src/world/worldRoofs.ts;
-// formato en src/world/osmRoofFormat.ts, «ROW1»).
+// Overture Maps, un TSV por archivo) en el fichero por zonas que lee el juego (src/core/world/worldRoofs.ts;
+// formato en src/core/world/osmRoofFormat.ts, «ROW1»).
 //
 //   node --experimental-strip-types tools/world-roofs-pack.ts <carpeta de TSV> [fecha=AAAAMMDD] [out=…]
 //
 // El fichero resultante (tejados-mundo-AAAAMMDD.bin, ~150 MB) no va en el instalador: se sube como
 // adjunto de la versión «datos-tejados» de GitHub y el juego pide por rangos, a través del servidor
 // local (server/tejados.ts y src-tauri/src/tejados.rs), solo las zonas por donde se vuela. Después,
-// poner su nombre en WORLD_ROOFS_FILE (src/world/worldRoofs.ts).
+// poner su nombre en WORLD_ROOFS_FILE (src/core/world/worldRoofs.ts).
 //
 // Columnas del TSV (sin cabecera; vacío = sin dato): x0 y0 x1 y1 (rectángulo envolvente, grados)
 // roof_shape height min_height roof_height roof_direction roof_orientation roof_color roof_material part
@@ -29,7 +29,7 @@ import {
   WORLD_INDEX,
   WORLD_MAGIC,
   WORLD_Z,
-} from '../src/world/osmRoofFormat.ts'
+} from '../src/core/world/osmRoofFormat.ts'
 
 const args = process.argv.slice(2)
 const dir = args.find((a) => !a.includes('='))

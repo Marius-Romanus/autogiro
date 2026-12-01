@@ -18,7 +18,7 @@ Traced on the dimensioned three-view of the POH (page 14 rendered 2084 x 2947; s
 (lever arms from the firewall). Hub frame as in gyrokit.py; `tv()` converts the pixels of the side view.
 
   blender -b -P blender/build_jro.py -- [--previews] [--only VIEW,...] [--overlay yaw,cx,cz,ppm,w,h,side]
-Outputs: public/models/jro.glb, blender/jro.blend, blender/previews/jro/*.png
+Outputs: public/models/gyro/jro.glb, blender/jro.blend, blender/previews/jro/*.png
 """
 import bpy, bmesh, math, os, sys
 from mathutils import Vector, Euler, Matrix

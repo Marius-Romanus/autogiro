@@ -1,6 +1,6 @@
 """
 Amphibious float kits for the AutoGyro Cavalon (Cavalon Amphib, C-FGYE) and the MT-03 (MTOamphib-style kit),
-used by `build_cavalon.py --floats` and `build_mt03.py --floats` (outputs public/models/<id>_floats.glb).
+used by `build_cavalon.py --floats` and `build_mt03.py --floats` (outputs public/models/gyro/<id>_floats.glb).
 
 Everything is in MODEL coordinates (Blender axes: +X forward, +Y left, +Z up; the sim reads x forward, y up,
 z right = -Blender y). A float is described by tables along x (hermite-interpolated, see FloatSpec):

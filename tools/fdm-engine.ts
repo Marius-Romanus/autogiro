@@ -1,8 +1,8 @@
 // Banco del grupo motopropulsor: régimen, potencia y empuje a distintas velocidades.
 //   node --experimental-strip-types tools/fdm-engine.ts [af=ela10] [propPitch=1.07]
 import { Vector3 } from 'three'
-import { Autogyro, defaultControls } from '../src/sim/autogyro.ts'
-import { airframeById } from '../src/sim/airframes.ts'
+import { Autogyro, defaultControls } from '../src/families/gyro/sim/autogyro.ts'
+import { airframeById } from '../src/families/gyro/sim/airframes.ts'
 const DT = 1 / 240
 const flat = { heightAt: (_x: number, _z: number, n: Vector3) => (n.set(0, 1, 0), 0) }
 const arg = (k: string) => process.argv.slice(2).find((a) => a.startsWith(k + '='))?.slice(k.length + 1)

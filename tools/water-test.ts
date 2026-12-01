@@ -4,19 +4,19 @@
 // Un lago (superficie a 0 m, fondo a 6 m) y varios casos: un autogiro de ruedas que llega al agua casi
 // parado flota unos segundos y se hunde; rasante a 80 km/h se estrella enseguida; uno con flotadores
 // (el genérico con un par de flotadores de prueba) flota nivelado, navega y despega. Y los de verdad: el
-// Wilford XOZ-1 y los aparatos con juego de flotadores (src/sim/floatKit.ts): en reposo, viraje con los
+// Wilford XOZ-1 y los aparatos con juego de flotadores (src/families/gyro/sim/floatKit.ts): en reposo, viraje con los
 // pedales (y hacia dónde), despegue, toque suave y toque que rompe los montantes; los anfibios, además,
 // amaraje con el tren abajo (vuelca) y en tierra con el tren abajo y arriba.
 
 import { Quaternion, Vector3 } from 'three'
-import { Autogyro, defaultControls, type Controls, type Environment } from '../src/sim/autogyro.ts'
-import { isaDensity } from '../src/sim/atmosphere.ts'
-import { AIRFRAMES, GENERIC, airframeById, type Airframe } from '../src/sim/airframes.ts'
-import { elementVolume } from '../src/sim/hydro.ts'
-import { FLOAT_KITS } from '../src/sim/floatKit.ts'
-import { CG } from '../src/sim/autogyro.ts'
-import { loadRapier, Wreck, WRECK_DT } from '../src/sim/wreck/Wreck.ts'
-import { fallbackShapes } from '../src/sim/wreck/shapes.ts'
+import { Autogyro, defaultControls, type Controls, type Environment } from '../src/families/gyro/sim/autogyro.ts'
+import { isaDensity } from '../src/core/sim/atmosphere.ts'
+import { AIRFRAMES, GENERIC, airframeById, type Airframe } from '../src/families/gyro/sim/airframes.ts'
+import { elementVolume } from '../src/core/sim/hydro.ts'
+import { FLOAT_KITS } from '../src/families/gyro/sim/floatKit.ts'
+import { CG } from '../src/families/gyro/sim/autogyro.ts'
+import { loadRapier, Wreck, WRECK_DT } from '../src/core/sim/wreck/Wreck.ts'
+import { fallbackShapes } from '../src/core/sim/wreck/shapes.ts'
 
 const DT = 1 / 240
 const DEG = Math.PI / 180

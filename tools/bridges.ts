@@ -1,10 +1,10 @@
 // Puentes con estructura conocida de todo el mundo, para public/bridges.bin (formato en
-// src/world/bridgeFormat.ts). Las teselas vectoriales traen el trazado de cada puente pero no
+// src/core/world/bridgeFormat.ts). Las teselas vectoriales traen el trazado de cada puente pero no
 // de qué tipo es; aquí se piden a Wikidata los puentes colgantes, atirantados, de arco y de
 // celosía con sus coordenadas y, si constan, su longitud, su vano mayor y su altura. Y, de
 // cualquier tipo, los que tienen gálibo (P2793, el paso libre bajo el tablero): con él el juego
 // sube el vano principal a su altura de verdad (los de vigas entran solo por eso). El juego
-// (src/world/Bridges.ts) casa cada registro con el puente de la tesela que pasa por ese punto.
+// (src/core/world/Bridges.ts) casa cada registro con el puente de la tesela que pasa por ese punto.
 //
 //   node --experimental-strip-types tools/bridges.ts [out=public/bridges.bin]
 //
@@ -28,7 +28,7 @@ import {
   RECORD,
   writeRecord,
   type BridgeRecord,
-} from '../src/world/bridgeFormat.ts'
+} from '../src/core/world/bridgeFormat.ts'
 
 const outArg = process.argv.find((a) => a.startsWith('out='))
 const OUT = outArg ? outArg.slice(4) : 'public/bridges.bin'

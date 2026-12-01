@@ -1,7 +1,7 @@
-// Combustible y fallos del motor (src/sim/powerplant.ts y fuel.ts), con el propio modelo de vuelo:
+// Combustible y fallos del motor (src/core/sim/powerplant.ts y fuel.ts), con el propio modelo de vuelo:
 //   node --experimental-strip-types tools/fdm-failures.ts [af=<id>] [-v]
 //  · planeo con el simulacro (motor al ralentí) frente a motor parado: el de ralentí planea algo mejor;
-//  · la tabla de planeo de la guía (src/sim/glideData.ts) sigue valiendo para la ficha actual;
+//  · la tabla de planeo de la guía (src/families/gyro/sim/glideData.ts) sigue valiendo para la ficha actual;
 //  · simulacro: el gas no responde, el motor sigue en marcha, «motor y al aire» y fin al tomar tierra;
 //  · agotamiento del combustible: tirones, parada y no vuelve a arrancar; la masa baja lo quemado;
 //  · consumo de una hora de crucero al 75 % de la potencia continua frente al dato publicado (una hora
@@ -9,11 +9,11 @@
 //  · fallos reales: parada, pérdida parcial, presión de aceite (gripa antes con potencia que al
 //    ralentí) y hielo en el carburador (solo con carburador; más con gas reducido).
 import { Vector3 } from 'three'
-import { Autogyro, defaultControls, type Controls, type Environment } from '../src/sim/autogyro.ts'
-import { PilotAssist } from '../src/sim/assist.ts'
-import { AIRFRAMES } from '../src/sim/airframes.ts'
-import { engineFuel, fuelSpec, sfcAt } from '../src/sim/fuel.ts'
-import { GLIDE, glideKey } from '../src/sim/glideData.ts'
+import { Autogyro, defaultControls, type Controls, type Environment } from '../src/families/gyro/sim/autogyro.ts'
+import { PilotAssist } from '../src/families/gyro/sim/assist.ts'
+import { AIRFRAMES } from '../src/families/gyro/sim/airframes.ts'
+import { engineFuel, fuelSpec, sfcAt } from '../src/core/sim/fuel.ts'
+import { GLIDE, glideKey } from '../src/families/gyro/sim/glideData.ts'
 import { DT, glideAt, landing, testEnv } from './glide-lib.ts'
 import { pickAirframe } from './af-override.ts'
 
@@ -87,7 +87,7 @@ function fly(f: Flight, secs: number, each?: (f: Flight) => boolean | void): voi
 // 1. Planeo: simulacro (ralentí) frente a motor parado, y la tabla de la guía
 // ---------------------------------------------------------------------------
 const g = GLIDE[glideKey(af)]
-if (!g) report('Tabla de planeo', false, `falta ${glideKey(af)} en src/sim/glideData.ts: node --experimental-strip-types tools/fdm-glide.ts --write`)
+if (!g) report('Tabla de planeo', false, `falta ${glideKey(af)} en src/families/gyro/sim/glideData.ts: node --experimental-strip-types tools/fdm-glide.ts --write`)
 else {
   const idle = glideAt(af, g.stickOff, 'idle')
   const off = glideAt(af, g.stickOff, 'off')

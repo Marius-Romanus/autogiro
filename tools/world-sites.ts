@@ -1,4 +1,4 @@
-// Sitios emblemáticos fuera de España (salidas en vuelo de src/config.ts, agrupadas por país).
+// Sitios emblemáticos fuera de España (salidas en vuelo de src/core/config.ts, agrupadas por país).
 //
 //   node --experimental-strip-types tools/world-sites.ts check    coordenadas frente a Nominatim (1 petición/s)
 //   node --experimental-strip-types tools/world-sites.ts spawns [id…]  salidas (tools/landmark-info.ts) como entradas de
@@ -330,12 +330,12 @@ async function spawns(): Promise<void> {
     }
     const lines = best!.out.trim().split('\n')
     console.error(`${s.id.padEnd(15)} ${lines[0]} → ${best!.msl} m de altitud, rumbo ${best!.hdg}`)
-    // entrada para LOCATIONS (src/config.ts) y textos en inglés (i18n.ts)
+    // entrada para LOCATIONS (src/core/config.ts) y textos en inglés (i18n.ts)
     const v = lines[lines.length - 1]
     cfg.push(`  { id: ${q(s.id)}, name: ${q(s.es)}, ${v}, country: ${q(s.cc)},\n    note: ${q(s.noteEs)} },`)
     en.push(`  'loc.${s.id}': ${q(s.en)},`, `  'loc.${s.id}.note': ${q(s.noteEn)},`)
   }
-  console.log(`// src/config.ts (LOCATIONS)\n${cfg.join('\n')}\n\n// src/i18n.ts (en)\n${en.join('\n')}`)
+  console.log(`// src/core/config.ts (LOCATIONS)\n${cfg.join('\n')}\n\n// src/core/i18n.ts (en)\n${en.join('\n')}`)
 }
 
 const q = (s: string) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`

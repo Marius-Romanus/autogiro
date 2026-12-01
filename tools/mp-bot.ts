@@ -11,8 +11,8 @@
 // Por defecto se conecta al servidor de Vite (npm run dev, puerto 5173).
 
 import { Matrix4, Quaternion, Vector3 } from 'three'
-import { RADIO_ON, type RoomConditions, type ServerMsg, type StateMsg } from '../src/net/protocol.ts'
-import { CODEC_ULAW, F_END, F_START, FRAME, RATE, packVoice, ulawEncode } from '../src/net/radio/codec.ts'
+import { RADIO_ON, type RoomConditions, type ServerMsg, type StateMsg } from '../src/core/net/protocol.ts'
+import { CODEC_ULAW, F_END, F_START, FRAME, RATE, packVoice, ulawEncode } from '../src/core/net/radio/codec.ts'
 
 const args = process.argv.slice(2)
 const serverIdx = args.indexOf('--server')

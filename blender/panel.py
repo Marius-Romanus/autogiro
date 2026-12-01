@@ -1,7 +1,7 @@
 """
 Instrument panel shaped like the ELA / AutoGyro carbon panels: its top follows the cabin section
 (canopy or cowl, found with rays in the panel plane), the shoulders carry the live instruments (drawn
-by the sim over `zone`, src/aircraft/Cockpit.ts) and a central console runs down between the pilot's
+by the sim over `zone`, src/core/aircraft/Cockpit.ts) and a central console runs down between the pilot's
 legs with the switches, ignition key, USB sockets, fuel LEDs, pneumatic gauge, radio and transponder.
 Leg wells are cut on both sides of the console.
 

@@ -1,6 +1,6 @@
 // Saca de un volcado de OpenStreetMap (.osm.pbf de Geofabrik) la forma del tejado de cada
 // edificio o parte de edificio que la tenga mapeada (roof:shape, roof:height, roof:direction,
-// roof:colour…) y la guarda en public/osm-roofs.bin para el juego (src/world/osmRoofs.ts).
+// roof:colour…) y la guarda en public/osm-roofs.bin para el juego (src/core/world/osmRoofs.ts).
 // Las teselas de OpenFreeMap traen la huella y la altura, pero no la forma del tejado: el juego
 // casa cada huella con su registro por el centroide y el área.
 //
@@ -27,7 +27,7 @@ import {
   parseMetres,
   RECORD,
   SHAPES,
-} from '../src/world/osmRoofFormat.ts'
+} from '../src/core/world/osmRoofFormat.ts'
 
 const files = process.argv.slice(2).filter((a) => !a.startsWith('out='))
 const outArg = process.argv.find((a) => a.startsWith('out='))

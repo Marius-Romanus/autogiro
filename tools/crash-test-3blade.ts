@@ -3,11 +3,11 @@
 // tocar el suelo girando. Usa las formas de respaldo (cajas), no el GLB.
 //   node --experimental-strip-types tools/crash-test-3blade.ts
 import { Quaternion, Vector3 } from 'three'
-import { loadRapier, Wreck, WRECK_DT } from '../src/sim/wreck/Wreck.ts'
-import { fallbackShapes } from '../src/sim/wreck/shapes.ts'
-import { CG } from '../src/sim/autogyro.ts'
-import { CIERVA_C30, propCoeffs } from '../src/sim/airframes.ts'
-import type { WreckSpec } from '../src/sim/wreck/parts.ts'
+import { loadRapier, Wreck, WRECK_DT } from '../src/core/sim/wreck/Wreck.ts'
+import { fallbackShapes } from '../src/core/sim/wreck/shapes.ts'
+import { CG } from '../src/families/gyro/sim/autogyro.ts'
+import { CIERVA_C30, propCoeffs } from '../src/families/gyro/sim/airframes.ts'
+import type { WreckSpec } from '../src/core/sim/wreck/parts.ts'
 
 const DEG = Math.PI / 180
 const RPM = (2 * Math.PI) / 60

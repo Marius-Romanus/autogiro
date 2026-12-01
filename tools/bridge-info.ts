@@ -1,5 +1,5 @@
 // Puentes de OpenStreetMap alrededor de unas coordenadas tal como los ve el juego
-// (src/world/bridgeNet.ts + bridgeChains.ts): cadenas de tramos, altura del tablero deducida
+// (src/core/world/bridgeNet.ts + bridgeChains.ts): cadenas de tramos, altura del tablero deducida
 // del terreno, luz libre, pilas, si el MDT del IGN lo lleva incrustado (se rebaja el terreno) y
 // el relleno de los accesos donde el MDT redondea el terraplén contra el estribo.
 //
@@ -9,11 +9,11 @@
 // los puentes que no se dibujan por no tener luz libre.
 
 import { readFileSync } from 'node:fs'
-import { QMHeightSource } from '../src/world/HeightSource.ts'
-import { BridgeNet } from '../src/world/bridgeNet.ts'
-import { ChainBuilder, type Chain } from '../src/world/bridgeChains.ts'
-import { planStructure } from '../src/world/bridgeShapes.ts'
-import { bridgeRecordsNear, setBridgeTable } from '../src/world/bridgeStructures.ts'
+import { QMHeightSource } from '../src/core/world/HeightSource.ts'
+import { BridgeNet } from '../src/core/world/bridgeNet.ts'
+import { ChainBuilder, type Chain } from '../src/core/world/bridgeChains.ts'
+import { planStructure } from '../src/core/world/bridgeShapes.ts'
+import { bridgeRecordsNear, setBridgeTable } from '../src/core/world/bridgeStructures.ts'
 
 const lat = Number(process.argv[2])
 const lon = Number(process.argv[3])

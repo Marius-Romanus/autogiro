@@ -1,5 +1,5 @@
 // (lo primero: envuelve fetch antes de que nada pida datos, y avisa si un bloqueador corta los del mapa)
-import './net/netWatch.ts'
+import './core/net/netWatch.ts'
 import {
   CubeCamera,
   HalfFloatType,
@@ -16,52 +16,52 @@ import {
   type Texture,
 } from 'three'
 import { SkyMaterial } from '@takram/three-atmosphere'
-import { LOCATIONS, loadSettings, locationName, locationNote, saveSettings, type Location, type Quality, type Settings } from './config.ts'
-import { applyI18n, getLang, locale, onLangChange, setLang, t, type Lang } from './i18n.ts'
-import { Graphics, LIGHT_LAYER } from './render/Graphics.ts'
-import { usesIgnTerrain, World, type GroundSample } from './world/World.ts'
-import { hasIgnTerrain } from './world/HeightSource.ts'
-import { setupCatastroMenu } from './world/catastro/catastroMenu.ts'
-import { Autogyro, defaultControls, type Environment, type GroundProvider } from './sim/autogyro.ts'
-import { WindModel } from './sim/atmosphere.ts'
-import { WindField } from './world/WindField.ts'
-import { AirModel } from './sim/airMass.ts'
-import { WeatherSystem } from './fx/WeatherSystem.ts'
-import { PilotAssist } from './sim/assist.ts'
-import { AircraftView, SHADOW_ONLY_LAYER } from './aircraft/AircraftView.ts'
-import { BEAM } from './aircraft/AircraftLights.ts'
-import { AIRCRAFT, aircraftById, aircraftName, aircraftNote, aircraftUrl } from './aircraft/catalog.ts'
-import { liveryOf } from './aircraft/liveries.ts'
-import { airframeById } from './sim/airframes.ts'
-import { Input } from './input/Input.ts'
-import { Vr, VR_DETAIL } from './vr/Vr.ts'
-import { setupVrUi } from './vr/vrUi.ts'
-import { camName, CameraRig, headingOf } from './camera/CameraRig.ts'
-import { Hud, type HudData } from './hud/Hud.ts'
-import { Guide } from './hud/Guide.ts'
-import { Telemetry, type TelemetryInfo } from './hud/Telemetry.ts'
-import { perf } from './hud/perf.ts'
-import { gpuHelpHtml } from './hud/gpuHelp.ts'
-import { Sound } from './audio/Sound.ts'
-import { Multiplayer } from './net/Multiplayer.ts'
-import { AirTraffic } from './airtraffic/AirTraffic.ts'
-import { CrashSystem, type AircraftState, type CrashWorld } from './crash/CrashSystem.ts'
-import { LocalWater } from './world/LocalWater.ts'
-import { CropSprayer } from './fx/SprayFx.ts'
-import { GearButton } from './hud/GearButton.ts'
-import type { RoomConditions } from './net/protocol.ts'
-import { WorldMap, type MapPick } from './menu/WorldMap.ts'
-import { buildLocationSelect, localizeLocationSelect, showDeparture, syncCurrentDeparture } from './menu/locationSelect.ts'
-import { menuBack, refreshMenuUi, setupMenuUi } from './menu/menuUi.ts'
-import { setupControlsMenu } from './menu/controlsMenu.ts'
-import { setupFuelMenu } from './menu/fuelMenu.ts'
-import { applyPowerplantSettings, powerplantFrame, powerplantGuide, powerplantHud, requestFailure, toggleEngine } from './hud/engineUi.ts'
-import { setupWeatherMenu, syncAirControls } from './menu/weatherMenu.ts'
-import { setupSkyMenu, syncSkyControls } from './menu/skyMenu.ts'
-import { localUtcOffset } from './menu/sun.ts'
-import { School } from './school/School.ts'
-import { setupSchoolMenu } from './school/schoolMenu.ts'
-import { Replay } from './replay/Replay.ts'
+import { LOCATIONS, loadSettings, locationName, locationNote, saveSettings, type Location, type Quality, type Settings } from './core/config.ts'
+import { applyI18n, getLang, locale, onLangChange, setLang, t, type Lang } from './core/i18n.ts'
+import { Graphics, LIGHT_LAYER } from './core/render/Graphics.ts'
+import { usesIgnTerrain, World, type GroundSample } from './core/world/World.ts'
+import { hasIgnTerrain } from './core/world/HeightSource.ts'
+import { setupCatastroMenu } from './core/world/catastro/catastroMenu.ts'
+import { Autogyro, defaultControls, type Environment, type GroundProvider } from './families/gyro/sim/autogyro.ts'
+import { WindModel } from './core/sim/atmosphere.ts'
+import { WindField } from './core/world/WindField.ts'
+import { AirModel } from './core/sim/airMass.ts'
+import { WeatherSystem } from './core/fx/WeatherSystem.ts'
+import { PilotAssist } from './families/gyro/sim/assist.ts'
+import { AircraftView, SHADOW_ONLY_LAYER } from './core/aircraft/AircraftView.ts'
+import { BEAM } from './core/aircraft/AircraftLights.ts'
+import { AIRCRAFT, aircraftById, aircraftName, aircraftNote, aircraftUrl } from './core/aircraft/catalog.ts'
+import { liveryOf } from './core/aircraft/liveries.ts'
+import { airframeById } from './families/gyro/sim/airframes.ts'
+import { Input } from './core/input/Input.ts'
+import { Vr, VR_DETAIL } from './core/vr/Vr.ts'
+import { setupVrUi } from './core/vr/vrUi.ts'
+import { camName, CameraRig, headingOf } from './core/camera/CameraRig.ts'
+import { Hud, type HudData } from './core/hud/Hud.ts'
+import { Guide } from './core/hud/Guide.ts'
+import { Telemetry, type TelemetryInfo } from './core/hud/Telemetry.ts'
+import { perf } from './core/hud/perf.ts'
+import { gpuHelpHtml } from './core/hud/gpuHelp.ts'
+import { Sound } from './core/audio/Sound.ts'
+import { Multiplayer } from './core/net/Multiplayer.ts'
+import { AirTraffic } from './core/airtraffic/AirTraffic.ts'
+import { CrashSystem, type AircraftState, type CrashWorld } from './core/crash/CrashSystem.ts'
+import { LocalWater } from './core/world/LocalWater.ts'
+import { CropSprayer } from './families/gyro/fx/SprayFx.ts'
+import { GearButton } from './core/hud/GearButton.ts'
+import type { RoomConditions } from './core/net/protocol.ts'
+import { WorldMap, type MapPick } from './core/menu/WorldMap.ts'
+import { buildLocationSelect, localizeLocationSelect, showDeparture, syncCurrentDeparture } from './core/menu/locationSelect.ts'
+import { menuBack, refreshMenuUi, setupMenuUi } from './core/menu/menuUi.ts'
+import { setupControlsMenu } from './core/menu/controlsMenu.ts'
+import { setupFuelMenu } from './core/menu/fuelMenu.ts'
+import { applyPowerplantSettings, powerplantFrame, powerplantGuide, powerplantHud, requestFailure, toggleEngine } from './core/hud/engineUi.ts'
+import { setupWeatherMenu, syncAirControls } from './core/menu/weatherMenu.ts'
+import { setupSkyMenu, syncSkyControls } from './core/menu/skyMenu.ts'
+import { localUtcOffset } from './core/menu/sun.ts'
+import { School } from './core/school/School.ts'
+import { setupSchoolMenu } from './core/school/schoolMenu.ts'
+import { Replay } from './core/replay/Replay.ts'
 
 const DT = 1 / 240
 const KT = 0.514444
@@ -81,7 +81,7 @@ class GroundCache implements GroundProvider {
     const n = this.n
     return this.p0.y - (n.x * (x - this.p0.x) + n.z * (z - this.p0.z)) / n.y
   }
-  /** agua alrededor del aparato (src/world/LocalWater.ts): flotación y fondo (sim/hydro.ts) */
+  /** agua alrededor del aparato (src/core/world/LocalWater.ts): flotación y fondo (sim/hydro.ts) */
   readonly water = new LocalWater()
   waterDepth(x: number, z: number): number {
     // (la lámina de agua del relieve es llana: en pendiente es la orilla seca de un embalse bajo, que el
@@ -109,14 +109,14 @@ class App {
   guide: Guide
   /** panel de rendimiento (F3) */
   telemetry: Telemetry
-  /** realidad virtual en la cabina (src/vr) */
+  /** realidad virtual en la cabina (src/core/vr) */
   vr!: Vr
   sound = new Sound()
   mp: Multiplayer
-  /** otros autogiros en los aeródromos (src/airtraffic) */
+  /** otros autogiros en los aeródromos (src/core/airtraffic) */
   airTraffic!: AirTraffic
   wind = new WindModel()
-  /** viento del terreno: relieve, obstáculos, térmicas y perfil del día (src/world/WindField.ts, src/sim/wind) */
+  /** viento del terreno: relieve, obstáculos, térmicas y perfil del día (src/core/world/WindField.ts, src/core/sim/wind) */
   windField = new WindField()
   assist = new PilotAssist()
   ground = new GroundCache()
@@ -147,24 +147,24 @@ class App {
   private groundEllipsoid = 650
   /** aire del día (temperatura y QNH del menú, anclados en el suelo de la salida): sim/airMass.ts */
   private air = new AirModel()
-  /** visibilidad, niebla, lluvia y nieve (src/fx/WeatherSystem.ts) */
+  /** visibilidad, niebla, lluvia y nieve (src/core/fx/WeatherSystem.ts) */
   private wx!: WeatherSystem
   private toastTimer = 0
   /** el botón «Relojes» ya refleja el estado del panel (updateHud) */
   private hudBtnSynced = false
   private worldKey = ''
   private orbitT = 0
-  /** mapa del mundo del menú para elegir la salida (src/menu/WorldMap.ts) */
+  /** mapa del mundo del menú para elegir la salida (src/core/menu/WorldMap.ts) */
   private worldMap = new WorldMap()
-  /** física de accidentes (despiece con Rapier, src/crash) */
+  /** física de accidentes (despiece con Rapier, src/core/crash) */
   crashSys: CrashSystem
-  /** fumigación del Gyro Tractor (src/fx/SprayFx.ts) */
+  /** fumigación del Gyro Tractor (src/families/gyro/fx/SprayFx.ts) */
   spray: CropSprayer
-  /** botón «Tren» de la barra superior, solo con tren que se recoge (src/hud/GearButton.ts) */
+  /** botón «Tren» de la barra superior, solo con tren que se recoge (src/core/hud/GearButton.ts) */
   gearBtn = new GearButton()
-  /** escuela: ejercicios con nota y la nota de cada toma (src/school) */
+  /** escuela: ejercicios con nota y la nota de cada toma (src/core/school) */
   school: School
-  /** grabación continua, repetición del vuelo y traza GPX/KML (src/replay) */
+  /** grabación continua, repetición del vuelo y traza GPX/KML (src/core/replay) */
   replay: Replay
   private crashShown = false
   /** estado al principio del fotograma (para rebobinar choques con obstáculos) */
@@ -208,7 +208,7 @@ class App {
 
     this.loadAircraft()
 
-    // multijugador por salas (src/net/Multiplayer.ts)
+    // multijugador por salas (src/core/net/Multiplayer.ts)
     this.mp = new Multiplayer(this, {
       toast: (msg) => this.toast(msg),
       applyConditions: (c) => this.applyRoomConditions(c),
@@ -221,7 +221,7 @@ class App {
       },
     })
 
-    // tráfico aéreo de los aeródromos (src/airtraffic): chocar con uno es como chocar con otro piloto
+    // tráfico aéreo de los aeródromos (src/core/airtraffic): chocar con uno es como chocar con otro piloto
     this.airTraffic = new AirTraffic({
       scene: this.gfx.scene,
       collide: (title, detail) => {
@@ -231,7 +231,7 @@ class App {
       },
     })
 
-    // escuela (src/school/School.ts): prepara sus ejercicios con los ajustes del menú y recoloca el aparato
+    // escuela (src/core/school/School.ts): prepara sus ejercicios con los ajustes del menú y recoloca el aparato
     this.school = new School({
       settings: this.settings,
       ac: this.ac,
@@ -264,7 +264,7 @@ class App {
       frozen: () => this.replay.frozen,
     })
 
-    // realidad virtual (src/vr): la sesión, su interfaz y la vuelta a la pantalla normal
+    // realidad virtual (src/core/vr): la sesión, su interfaz y la vuelta a la pantalla normal
     this.vr = new Vr({
       gfx: this.gfx,
       input: this.input,
@@ -364,7 +364,7 @@ class App {
     this.state = 'loading'
     this.loadingT = 0
     this.groundSeenT = 0
-    // geometría de vuelo del aparato elegido (ruedas, hélice, cola): ver sim/airframes.ts
+    // geometría de vuelo del aparato elegido (ruedas, hélice, cola): ver families/gyro/sim/airframes.ts
     this.ac.setAirframe(airframeById(s.aircraft, s.floats))
     this.ac.setLoad(s.passenger)
     // combustible del menú y fallos de motor (sim/powerplant.ts)
@@ -544,7 +544,7 @@ class App {
     this.handleActions()
     this.ctl.prerotator = false
     this.ctl.wheelBrake = 0
-    // repetición (src/replay): física, mandos, hora y viento parados mientras se ve y en la pausa de después
+    // repetición (src/core/replay): física, mandos, hora y viento parados mientras se ve y en la pausa de después
     const rp = this.replay.active
     const frozen = this.replay.frozen
     // realidad virtual: fuera del vuelo (menú, repetición) se vuelve a la pantalla; en él, sus mandos
@@ -631,7 +631,7 @@ class App {
     const sprayGround = this.ground.valid ? this.ground.heightAt(ac.pos.x, ac.pos.z, this.wv2) : null
     const sprayMsg = this.spray.update(dt, ac, this.view.root, this.wv, sprayGround, this.state === 'flying' && !this.menuOpen && !frozen)
     if (sprayMsg) this.toast(sprayMsg)
-    // agua: chapoteos, estela, rociones y soplado del rotor (src/fx/WaterFx.ts); el ruido del chapoteo
+    // agua: chapoteos, estela, rociones y soplado del rotor (src/core/fx/WaterFx.ts); el ruido del chapoteo
     // va por el sonido de los accidentes
     if (ac.onWater && this.sound.output) this.crashSys.attachAudio(this.sound.output.ctx, this.sound.output.node)
     if (!frozen) this.crashSys.updateWater(dt, ac, this.gfx.camera, this.state === 'flying' && !this.menuOpen, this.wv, this.waterDepthFn, this.surfaceFn)
@@ -663,7 +663,7 @@ class App {
       // (cargando la salida no hay fotograma que cuidar: terreno y capas se ponen al día cuanto antes)
       w.settling = this.state === 'loading'
       w.update()
-      // mangas de viento: el viento del sitio a la altura de la boca, con rachas (src/world/Windsocks.ts)
+      // mangas de viento: el viento del sitio a la altura de la boca, con rachas (src/core/world/Windsocks.ts)
       w.windsocks?.update(dt, this.gfx.camera, {
         field: this.settings.terrainWind ? this.windField : null,
         settings: this.wind.settings,
@@ -671,7 +671,7 @@ class App {
         exposure: this.gfx.renderer.toneMappingExposure,
         sunY: this.gfx.sunDirWorld.y,
       })
-      // tráfico (src/traffic): hora local del lugar, aparato posado para que lo esquiven
+      // tráfico (src/core/traffic): hora local del lugar, aparato posado para que lo esquiven
       if (w.traffic) {
         perf.mark('traffic')
         const tr = w.traffic
@@ -730,7 +730,7 @@ class App {
       water: Boolean(ac.af.floats?.length) && (ac.onWater || ac.af.keelGear === true || (ac.af.amphib !== undefined && !ac.gearDown)),
     })
     this.updateSound(dt)
-    // grabación continua del vuelo (src/replay)
+    // grabación continua del vuelo (src/core/replay)
     this.replay.record(dt)
     this.toastTimer -= dt
     if (this.toastTimer <= 0) $('toast').classList.remove('show')
@@ -743,7 +743,7 @@ class App {
     this.telemetry.update(this.telemetryInfo)
   }
 
-  /** Datos de la partida para el panel de telemetría (src/hud/Telemetry.ts). */
+  /** Datos de la partida para el panel de telemetría (src/core/hud/Telemetry.ts). */
   private readonly telemetryInfo = (): TelemetryInfo => {
     const w = this.world
     const ac = this.ac
@@ -780,7 +780,7 @@ class App {
   }
   private wv2 = new Vector3()
 
-  // ---- realidad virtual (src/vr) ----
+  // ---- realidad virtual (src/core/vr) ----
   private vrEye = new Vector3()
   /** alarmas, precauciones e indicación del último fotograma, para la tablilla de avisos del visor */
   private vrHud: HudData | null = null
@@ -794,7 +794,7 @@ class App {
   }
 
   /**
-   * Detalle del terreno en el visor (perfiles de src/vr/Vr.ts): con la sesión abierta, menos teselas y,
+   * Detalle del terreno en el visor (perfiles de src/core/vr/Vr.ts): con la sesión abierta, menos teselas y,
    * salvo en «Completo», sin el pase de normales del relieve; fuera de ella, lo de la calidad elegida.
    */
   private applyVrDetail(): void {
@@ -924,7 +924,7 @@ class App {
 
   /**
    * Accidente: en vez de congelar el aparato, arranca la simulación física de los
-   * restos (src/crash). El panel con el resumen sale cuando todo se ha parado.
+   * restos (src/core/crash). El panel con el resumen sale cuando todo se ha parado.
    * `extraBreak`: piezas que ya llegan rotas (p. ej. palas en un choque en el aire).
    */
   private showCrash(extraBreak: string[] = []): void {
@@ -1370,7 +1370,7 @@ class App {
   private setupMenu(): void {
     const s = this.settings
     applyI18n()
-    // salida desde el mapa del mundo o desde un lugar emblemático (src/menu/locationSelect.ts)
+    // salida desde el mapa del mundo o desde un lugar emblemático (src/core/menu/locationSelect.ts)
     buildLocationSelect($('location') as HTMLSelectElement, s, () => {
       refreshMenuUi()
       this.schedulePreview()
@@ -1464,7 +1464,7 @@ class App {
     $('passenger').addEventListener('change', () => this.previewMenu())
     bindCheck('floats')
     $('floats').addEventListener('change', () => this.previewMenu())
-    // combustible al salir y fallos de motor (src/menu/fuelMenu.ts): los fallos cambian ya en vuelo
+    // combustible al salir y fallos de motor (src/core/menu/fuelMenu.ts): los fallos cambian ya en vuelo
     setupFuelMenu(s, () => {
       if (this.state !== 'loading') applyPowerplantSettings(this.ac, s, false)
     })
@@ -1504,7 +1504,7 @@ class App {
     })
     for (const b of document.querySelectorAll<HTMLButtonElement>('[data-close]'))
       b.addEventListener('click', () => $(b.dataset.close!).classList.add('hidden'))
-    // idioma (src/i18n.ts): se guarda en este navegador
+    // idioma (src/core/i18n.ts): se guarda en este navegador
     for (const r of document.querySelectorAll<HTMLInputElement>('input[name=lang]'))
       r.addEventListener('change', () => r.checked && setLang(r.value as Lang))
     onLangChange(() => {
@@ -1514,7 +1514,7 @@ class App {
     })
     this.localizeMenu()
 
-    // pestañas, tarjetas, plan de vuelo y pantalla de ajustes (src/menu/menuUi.ts)
+    // pestañas, tarjetas, plan de vuelo y pantalla de ajustes (src/core/menu/menuUi.ts)
     setupMenuUi({
       settings: s,
       location: () => this.currentLocation(),
@@ -1529,7 +1529,7 @@ class App {
         refreshMenuUi()
       },
     })
-    // temperatura, QNH y tiempo real (src/menu/weatherMenu.ts)
+    // temperatura, QNH y tiempo real (src/core/menu/weatherMenu.ts)
     setupWeatherMenu({
       settings: s,
       location: () => this.currentLocation(),
@@ -1547,7 +1547,7 @@ class App {
       },
       refresh: () => refreshMenuUi(),
     })
-    // visibilidad, precipitación y punto de rocío (src/menu/skyMenu.ts)
+    // visibilidad, precipitación y punto de rocío (src/core/menu/skyMenu.ts)
     setupSkyMenu({
       settings: s,
       changed: () => {
@@ -1558,7 +1558,7 @@ class App {
       groundTempC: () => this.air.groundTempC(),
     })
     this.refreshMenu()
-    // Menú › Mandos: teclas y mandos de juego, con su prueba en vivo (src/menu/controlsMenu.ts)
+    // Menú › Mandos: teclas y mandos de juego, con su prueba en vivo (src/core/menu/controlsMenu.ts)
     setupControlsMenu({ input: this.input, settings: s, save: () => saveSettings(s) })
   }
 

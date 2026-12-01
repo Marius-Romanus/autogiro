@@ -1,0 +1,74 @@
+/* «País» del menú: campo que filtra la lista de países (src/core/menu/locationSelect.ts) */
+
+.combo {
+  position: relative;
+}
+
+.combo input {
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f6c400' stroke-width='2.2' stroke-linecap='square'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5 5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 15px;
+  cursor: pointer;
+}
+
+.combo input:focus {
+  cursor: text;
+}
+
+.combo-list {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 290px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 4px;
+  background: rgba(12, 14, 17, 0.98);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+}
+
+.combo-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.combo-item span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.combo-item small {
+  font: 600 14px var(--font-cond);
+  color: var(--muted);
+}
+
+.combo-item:hover,
+.combo-item.on {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.combo-item.on {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.combo-item.cur span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.combo-empty {
+  padding: 9px 10px;
+  color: var(--muted);
+  font-size: 14px;
+}

@@ -1,16 +1,16 @@
 // Banco de pruebas de la física de accidentes (sin navegador):
 //   node --experimental-strip-types tools/crash-test.ts [escenario]
 //
-// Cada escenario lanza el despiece del autogiro (src/sim/wreck) contra un suelo
+// Cada escenario lanza el despiece del autogiro (src/core/sim/wreck) contra un suelo
 // plano o una pared, con las formas de respaldo, y comprueba que el resultado es
 // físicamente coherente: nada se rompe en reposo ni en una toma firme, el tren se
 // rompe en una toma muy dura, las palas se parten al tocar el suelo girando, la
 // energía nunca crece, y el disco entero sigue cayendo a ~10 m/s en vertical.
 
 import { Quaternion, Vector3 } from 'three'
-import { loadRapier, Wreck, WRECK_DT, type WreckStart } from '../src/sim/wreck/Wreck.ts'
-import { fallbackShapes } from '../src/sim/wreck/shapes.ts'
-import { CG, GEOM } from '../src/sim/autogyro.ts'
+import { loadRapier, Wreck, WRECK_DT, type WreckStart } from '../src/core/sim/wreck/Wreck.ts'
+import { fallbackShapes } from '../src/core/sim/wreck/shapes.ts'
+import { CG, GEOM } from '../src/families/gyro/sim/autogyro.ts'
 
 const DEG = Math.PI / 180
 const RPM = (2 * Math.PI) / 60

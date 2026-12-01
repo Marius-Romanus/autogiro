@@ -9,8 +9,8 @@ Traced on Wikimedia Commons side photos (D-MTBI, D-MAWK, D-MMFS, D-MAAU, D-MLGH)
 (see gyrokit.py); scale from the 1.73 m propeller and the 5.08 m overall length.
 
   blender -b -P blender/build_mt03.py -- [--previews] [--only VIEW,...] [--overlay yaw,cx,cz,ppm,w,h]
-Outputs: public/models/mt03.glb, blender/mt03.blend, blender/previews/mt03/*.png
-  --floats: MTOamphib-style amphibious floats (see floatkit.py) -> ONLY public/models/mt03_floats.glb
+Outputs: public/models/gyro/mt03.glb, blender/mt03.blend, blender/previews/mt03/*.png
+  --floats: MTOamphib-style amphibious floats (see floatkit.py) -> ONLY public/models/gyro/mt03_floats.glb
             + blender/previews/mt03_floats/*.png
 """
 import bpy, bmesh, math, os, sys

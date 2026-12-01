@@ -1,9 +1,9 @@
-// Tiempo real (src/menu/openMeteo.ts): de la respuesta de Open-Meteo a los ajustes del simulador.
+// Tiempo real (src/core/menu/openMeteo.ts): de la respuesta de Open-Meteo a los ajustes del simulador.
 //   node --experimental-strip-types tools/weather-test.ts [en-vivo]
 // Sin argumentos no sale a la red: usa respuestas guardadas. Con «en-vivo» pide también el tiempo de
 // ahora en Casarrubios y en Nueva York y comprueba que la respuesta se entiende.
-import { cloudPreset, fetchRealWeather, gustTurbulence, localNow, parseOpenMeteo, realQnh, realWeatherSettings } from '../src/menu/openMeteo.ts'
-import { AirModel, QNH_STD, qnhFromStation } from '../src/sim/airMass.ts'
+import { cloudPreset, fetchRealWeather, gustTurbulence, localNow, parseOpenMeteo, realQnh, realWeatherSettings } from '../src/core/menu/openMeteo.ts'
+import { AirModel, QNH_STD, qnhFromStation } from '../src/core/sim/airMass.ts'
 
 let fails = 0
 function check(name: string, ok: boolean, text = ''): void {

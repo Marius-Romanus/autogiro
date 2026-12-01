@@ -14,7 +14,7 @@ Arregla · Fixes #
 - [ ] Física: `npm run fdm-test:all`, con la fuente de los datos nuevos · Physics: with the source of new data
 - [ ] Accidentes: `npm run crash-test` · Crashes
 - [ ] Multijugador: `npm run mp-test` · Multiplayer
-- [ ] Textos nuevos en español y en inglés (`src/i18n.ts`) · New text in both languages
+- [ ] Textos nuevos en español y en inglés (`src/core/i18n.ts`) · New text in both languages
 - [ ] Captura o vídeo si se ve el cambio · Screenshot or video if it's visible
 
 <!-- Marca solo las que apliquen. · Tick only the ones that apply. -->

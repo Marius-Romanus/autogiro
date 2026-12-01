@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/core/style.css" />
   </head>
   <body>
     <div id="app"></div>
@@ -24,7 +24,7 @@
     <div id="attribution"></div>
     <div id="toast"></div>
 
-    <!-- guía de pilotaje lateral: el contenido lo pone src/hud/Guide.ts según la fase -->
+    <!-- guía de pilotaje lateral: el contenido lo pone src/core/hud/Guide.ts según la fase -->
     <div id="tips" class="card hidden">
       <button class="close" type="button" aria-label="Ocultar guía (G)" data-i18n-attr="aria-label:guide.title">×</button>
       <div class="guide-body"></div>
@@ -33,7 +33,7 @@
     <div id="help" class="card hidden">
       <button class="close" data-close="help" aria-label="Cerrar" data-i18n-attr="aria-label:common.close">×</button>
       <h3 data-i18n="help.title">Mandos</h3>
-      <!-- teclas y botones: los pone src/menu/controlsMenu.ts según las asignaciones (Menú › Mandos) -->
+      <!-- teclas y botones: los pone src/core/menu/controlsMenu.ts según las asignaciones (Menú › Mandos) -->
       <div class="keys"></div>
       <p class="muted"></p>
     </div>
@@ -58,7 +58,7 @@
     <!-- Menú: pestañas (aparato, salida, hora y meteo, escenario, multijugador), el centro libre para
          ver el aparato en la escena, el plan de vuelo con «Volar» a la derecha y los ajustes en otra
          pantalla. Los selectores ocultos (aircraft, clouds, quality) siguen siendo la fuente de verdad:
-         las tarjetas y botones los cambian (src/menu/menuUi.ts). Estilo: src/menu/menu.css -->
+         las tarjetas y botones los cambian (src/core/menu/menuUi.ts). Estilo: src/core/menu/menu.css -->
     <div id="menu" class="overlay" data-tab="aparato" data-screen="main">
       <header class="m-head">
         <div class="m-brand">
@@ -128,7 +128,7 @@
             <div class="pane-head"><span class="m-kicker" data-i18n="menu.step1">Paso 1 de 4</span><h2 data-i18n="menu.pickAircraft">Elige el aparato</h2></div>
             <select id="aircraft" class="m-src" aria-hidden="true" tabindex="-1"></select>
             <div id="acCards" class="ac-cards" data-for="aircraft"></div>
-            <!-- colores de catálogo del fabricante (src/aircraft/liveries.ts): solo en los aparatos que los tienen -->
+            <!-- colores de catálogo del fabricante (src/core/aircraft/liveries.ts): solo en los aparatos que los tienen -->
             <div class="m-row m-livery" id="liveryRow" hidden>
               <span><b data-i18n="menu.liveryT">Color</b><small id="liveryNote"></small></span>
               <div id="liverySwatches" class="lv-swatches"></div>
@@ -137,14 +137,14 @@
               <span><b data-i18n="menu.passengerT">Con pasajero</b><small id="passengerNote"></small></span>
               <span class="m-sw"><input id="passenger" type="checkbox" /><i></i></span>
             </label>
-            <!-- solo en los aparatos que han volado con flotadores (src/sim/floatKit.ts); el Wilford los lleva de serie -->
+            <!-- solo en los aparatos que han volado con flotadores (src/families/gyro/sim/floatKit.ts); el Wilford los lleva de serie -->
             <label class="m-row" id="floatsRow" hidden>
               <span><b data-i18n="menu.floatsT">Con flotadores</b><small id="floatsNote"></small></span>
               <span class="m-sw"><input id="floats" type="checkbox" /><i></i></span>
             </label>
           </section>
 
-          <!-- 2 · salida: del mapa del mundo o un lugar emblemático (src/menu/locationSelect.ts) -->
+          <!-- 2 · salida: del mapa del mundo o un lugar emblemático (src/core/menu/locationSelect.ts) -->
           <section class="m-pane" data-pane="salida">
             <div class="pane-head"><span class="m-kicker" data-i18n="menu.step2">Paso 2 de 4</span><h2 data-i18n="menu.whereFrom">¿Desde dónde sales?</h2></div>
             <div class="m-seg" role="radiogroup" aria-label="Salida desde" data-i18n-attr="aria-label:menu.departFrom">
@@ -200,7 +200,7 @@
           <!-- 3 · hora y meteo -->
           <section class="m-pane" data-pane="meteo">
             <div class="pane-head"><span class="m-kicker" data-i18n="menu.step3">Paso 3 de 4</span><h2 data-i18n="menu.tabWeather">Hora y meteo</h2></div>
-            <!-- tiempo real de Open-Meteo en la salida (src/menu/weatherMenu.ts, openMeteo.ts) -->
+            <!-- tiempo real de Open-Meteo en la salida (src/core/menu/weatherMenu.ts, openMeteo.ts) -->
             <div class="wx-real">
               <button id="btn-realwx" type="button" class="m-mapbtn wx-btn">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3.2" /><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" /><path d="M9.5 20.5h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.4 1.3A2.9 2.9 0 0 0 9.5 20.5z" /></svg>
@@ -242,7 +242,7 @@
                 </div>
               </div>
             </div>
-            <!-- viento del terreno: relieve, obstáculos, térmicas y perfil del día (src/sim/wind) -->
+            <!-- viento del terreno: relieve, obstáculos, térmicas y perfil del día (src/core/sim/wind) -->
             <label class="m-row m-compact wind-terrain">
               <span><b data-i18n="menu.terrainWindT">Viento del relieve y térmicas</b><small data-i18n="menu.terrainWindD">Ascendencias de ladera, sotavento, abrigo de hangares y árboles, térmicas según el sol y el suelo, y cizalladura según la hora. La turbulencia sale del sitio: al 25 % queda tal cual</small></span>
               <span class="m-sw"><input id="terrainWind" type="checkbox" /><i></i></span>
@@ -262,7 +262,7 @@
                 <button type="button" data-value="overcast"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M4 12h32M2 18h36M5 24h30" /></svg><span data-i18n="menu.clouds.overcast">Cubierto</span></button>
               </div>
             </div>
-            <!-- aire del día: atmósfera estándar o temperatura y QNH (src/sim/airMass.ts) -->
+            <!-- aire del día: atmósfera estándar o temperatura y QNH (src/core/sim/airMass.ts) -->
             <div class="air-box">
               <span class="m-label" data-i18n="wx.air">Temperatura y presión</span>
               <label class="m-row m-compact">
@@ -381,15 +381,15 @@
             </div>
           </section>
 
-          <!-- 5 · escuela: ejercicios con nota y progreso; la pinta src/school/schoolMenu.ts en #school-slot -->
+          <!-- 5 · escuela: ejercicios con nota y progreso; la pinta src/core/school/schoolMenu.ts en #school-slot -->
           <section class="m-pane" data-pane="escuela">
             <div class="pane-head"><span class="m-kicker" data-i18n="school.kicker">Como en el curso</span><h2 data-i18n="school.title">Escuela de vuelo</h2></div>
-            <!-- fallos de motor del vuelo libre (src/menu/fuelMenu.ts): los ejercicios ponen los suyos -->
+            <!-- fallos de motor del vuelo libre (src/core/menu/fuelMenu.ts): los ejercicios ponen los suyos -->
             <div id="failBox" class="fail-box"></div>
             <div id="school-slot"></div>
           </section>
 
-          <!-- 6 · multijugador: la sección la pone src/net/Multiplayer.ts en #mp-slot -->
+          <!-- 6 · multijugador: la sección la pone src/core/net/Multiplayer.ts en #mp-slot -->
           <section class="m-pane" data-pane="multi">
             <div class="pane-head"><span class="m-kicker" data-i18n="menu.optional">Opcional</span><h2 data-i18n="menu.flyFriends">Vuela con amigos</h2></div>
             <div id="mp-slot"></div>

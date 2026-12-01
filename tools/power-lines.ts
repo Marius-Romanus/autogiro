@@ -1,7 +1,7 @@
 // Saca de los volcados de OpenStreetMap (.osm.pbf de Geofabrik) los tendidos eléctricos aéreos
 // (power=line, minor_line y los cable que van por el aire) y las líneas de teléfono mapeadas, con
 // sus apoyos (torres, postes, pórticos) y los guarda en public/power-es.bin para el juego
-// (src/world/powerSources.ts). Las teselas de OpenFreeMap no traen tendidos.
+// (src/core/world/powerSources.ts). Las teselas de OpenFreeMap no traen tendidos.
 //
 //   node --experimental-strip-types tools/power-lines.ts spain-latest.osm.pbf canary-islands-latest.osm.pbf
 //   node --experimental-strip-types tools/power-lines.ts info <lat> <lon> [radio m]     (lo que hay en el .bin)
@@ -13,7 +13,7 @@ import { closeSync, openSync, readFileSync, readSync, statSync, writeFileSync } 
 import { inflateSync } from 'node:zlib'
 import { PbfReader } from 'pbf'
 import { unzlibSync, zlibSync } from 'fflate'
-import { ByteWriter, DESIGN, HAS_HEIGHT, KIND, MAGIC, MATERIAL, NODE, parseCount, parsePowerWays, parseVoltageKV, parseWires, VERSION } from '../src/world/powerFormat.ts'
+import { ByteWriter, DESIGN, HAS_HEIGHT, KIND, MAGIC, MATERIAL, NODE, parseCount, parsePowerWays, parseVoltageKV, parseWires, VERSION } from '../src/core/world/powerFormat.ts'
 
 const OUT = 'public/power-es.bin'
 

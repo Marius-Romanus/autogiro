@@ -4,5 +4,5 @@
     "lib": ["ES2023"],
     "types": ["node"]
   },
-  "include": ["server", "src/net/protocol.ts", "tools/mp-test.ts", "tools/mp-bot.ts"]
+  "include": ["server", "src/core/net/protocol.ts", "tools/mp-test.ts", "tools/mp-bot.ts"]
 }

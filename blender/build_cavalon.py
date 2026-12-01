@@ -18,9 +18,9 @@ pilot_front, stick, throttle (centre console, his left hand), pedals, eye_front 
 the panel belong to that seat; pilot_rear is the person in the LEFT seat, with a static second stick.
 
   blender -b -P blender/build_cavalon.py -- [--previews] [--only VIEW,...] [--overlay yaw,cx,cz,ppm,w,h,side]
-Outputs: public/models/cavalon.glb, blender/cavalon.blend, blender/previews/cavalon/*.png
+Outputs: public/models/gyro/cavalon.glb, blender/cavalon.blend, blender/previews/cavalon/*.png
   --floats: Cavalon Amphib (C-FGYE) on amphibious floats (see floatkit.py) -> ONLY
-            public/models/cavalon_floats.glb + blender/previews/cavalon_floats/*.png
+            public/models/gyro/cavalon_floats.glb + blender/previews/cavalon_floats/*.png
 """
 import bpy, bmesh, math, os, sys
 from mathutils import Vector, Euler, Matrix

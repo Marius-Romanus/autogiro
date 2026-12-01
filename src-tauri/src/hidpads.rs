@@ -5,7 +5,7 @@
 //! segundo gatillo el 36, así que el juego no los veía (ni el panel «Dispositivos de juego» de
 //! Windows, que también se queda en 32). Aquí se leen esos mandos directamente por HID (hid.dll:
 //! `HidP_GetUsages` sobre cada informe de entrada) y la página los recibe por el WebSocket `/pads`
-//! del servidor local (server.rs) y los añade a los del navegador (src/input/pads.ts, por
+//! del servidor local (server.rs) y los añade a los del navegador (src/core/input/pads.ts, por
 //! fabricante y producto).
 //!
 //! Solo se abren los mandos de juego (página 1, uso 4 joystick / 5 mando / 8 multieje) con más de

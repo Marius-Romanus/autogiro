@@ -2,10 +2,10 @@
 // mismo código de ayuda al pilotaje que el juego.
 //   node --experimental-strip-types tools/fdm-scenarios.ts [filtro] [-v]
 import { Vector3 } from 'three'
-import { Autogyro, defaultControls, type Controls, type Environment } from '../src/sim/autogyro.ts'
-import { KEY_THROTTLE_RATE, keyPitchRate, PilotAssist } from '../src/sim/assist.ts'
-import { isaDensity } from '../src/sim/atmosphere.ts'
-import { AIRFRAMES } from '../src/sim/airframes.ts'
+import { Autogyro, defaultControls, type Controls, type Environment } from '../src/families/gyro/sim/autogyro.ts'
+import { KEY_THROTTLE_RATE, keyPitchRate, PilotAssist } from '../src/families/gyro/sim/assist.ts'
+import { isaDensity } from '../src/core/sim/atmosphere.ts'
+import { AIRFRAMES } from '../src/families/gyro/sim/airframes.ts'
 import { applyTune, pickAirframe } from './af-override.ts'
 
 const DT = 1 / 240

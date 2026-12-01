@@ -6,7 +6,7 @@ Run headless:
 
 Coordinate contract (meters): Blender +X forward, +Y left, +Z up; origin = CG.
 glTF export is +Y up -> three.js: +X forward, +Y up, +Z right.
-Outputs: blender/autogiro.blend, public/models/autogiro.glb, blender/previews/*.png
+Outputs: blender/autogiro.blend, public/models/gyro/autogiro.glb, blender/previews/*.png
 """
 import bpy, bmesh, math, os, sys, json, struct
 from mathutils import Vector, Matrix, Euler
@@ -14,7 +14,7 @@ from mathutils import Vector, Matrix, Euler
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 BLEND_PATH = os.path.join(HERE, "autogiro.blend")
-GLB_PATH = os.path.join(ROOT, "public", "models", "autogiro.glb")
+GLB_PATH = os.path.join(ROOT, "public", "models", "gyro", "autogiro.glb")
 PREVIEW_DIR = os.path.join(HERE, "previews")
 
 ARGV = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []

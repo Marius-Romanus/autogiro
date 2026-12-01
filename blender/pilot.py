@@ -579,7 +579,7 @@ def set_origin(ob, p):
 def build_pilot(name, hip, back_deg, hands, feet, head_pitch_deg=-4.0, knee_out=0.07, elbow_out=0.12,
                 stripe=True, helmet='open', rig=False):
     """rig=True: arms and legs are separate root objects so the sim can make the hands follow the
-    stick and throttle and the boots the pedals (src/aircraft/PilotRig.ts), origin on the joint:
+    stick and throttle and the boots the pedals (src/core/aircraft/PilotRig.ts), origin on the joint:
       <name>_arm{L,R}_up (shoulder) · _arm{L,R}_lo (elbow, forearm + cuff) · _hand{L,R} (wrist)
       <name>_leg{L,R}_up (hip, thigh + pocket) · _leg{L,R}_lo (knee) · _foot{L,R} (ankle, boot)"""
     ensure_materials()

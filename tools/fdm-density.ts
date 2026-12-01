@@ -1,4 +1,4 @@
-// Día caluroso y altura: el aire del menú (temperatura y QNH, src/sim/airMass.ts) frente a la atmósfera
+// Día caluroso y altura: el aire del menú (temperatura y QNH, src/core/sim/airMass.ts) frente a la atmósfera
 // estándar, en Casarrubios (LEMT, 625 m).
 //
 //   node --experimental-strip-types tools/fdm-density.ts [af=<id> ...]   (por defecto: generic y ela10)
@@ -40,10 +40,10 @@
 //    aerodinámica (V² ∝ 1/σ: +9 %). A igual altitud de presión el calor le quita lo mismo que a un
 //    atmosférico: donde el turbo gana es con la altura, no con la temperatura.
 import { Vector3 } from 'three'
-import { Autogyro, defaultControls, type Controls, type Environment } from '../src/sim/autogyro.ts'
-import { KEY_THROTTLE_RATE, keyPitchRate, PilotAssist } from '../src/sim/assist.ts'
-import { isaDensity } from '../src/sim/atmosphere.ts'
-import { AirModel, altimeterReading, densityAltitude, engineAir, isaPressure, isaTempC, qnhFromStation, stationPressure, type AirEnv } from '../src/sim/airMass.ts'
+import { Autogyro, defaultControls, type Controls, type Environment } from '../src/families/gyro/sim/autogyro.ts'
+import { KEY_THROTTLE_RATE, keyPitchRate, PilotAssist } from '../src/families/gyro/sim/assist.ts'
+import { isaDensity } from '../src/core/sim/atmosphere.ts'
+import { AirModel, altimeterReading, densityAltitude, engineAir, isaPressure, isaTempC, qnhFromStation, stationPressure, type AirEnv } from '../src/core/sim/airMass.ts'
 import { applyTune, pickAirframe } from './af-override.ts'
 
 const DT = 1 / 240

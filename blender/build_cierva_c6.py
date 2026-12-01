@@ -32,7 +32,7 @@ CG: no data -> the sim convention (hub 0.33 m behind the CG), 0.10 m under the t
 
   blender -b -P blender/build_cierva_c6.py -- [--previews] [--only VIEW,...] [--samples N] [--no-export]
           [--ovl side|top --ovl-out OUT.png]
-Outputs: public/models/cierva_c6.glb, blender/cierva_c6.blend, blender/previews/cierva_c6/*.png
+Outputs: public/models/gyro/cierva_c6.glb, blender/cierva_c6.blend, blender/previews/cierva_c6/*.png
 """
 import bpy, bmesh, math, os, sys
 from mathutils import Vector, Euler, Matrix
@@ -762,7 +762,7 @@ def build_cockpit():
         mb.faces(ring, [idx[::-1] if back else idx], 'Interior', smooth=False)
     period_seat(mb, P(*PILOT_HIP), PILOT_BACK)
     # small wooden board under the decking at the front of the cockpit, drawn live by the sim
-    # (src/aircraft/VintagePanel.ts): air speed, altimeter, engine and rotor revolution counters (the
+    # (src/core/aircraft/VintagePanel.ts): air speed, altimeter, engine and rotor revolution counters (the
     # rotor counter is an assumption: the game needs it), oil pulsator (oil pressure), cross level
     zb = bt(CK[0] + 0.02) - 0.20
     E.panel(mb, V(px(CK[0] + 0.05), 0, zb), 0.42, 0.16, 14, glare=False, live=('vintage_board', [
@@ -1087,7 +1087,7 @@ def main():
             bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, NAME + '.blend'))
         except RuntimeError as ex:
             print('  !! could not save .blend:', ex)
-        B.GLB_PATH = os.path.join(K.ROOT, 'public', 'models', NAME + '.glb')
+        B.GLB_PATH = os.path.join(K.ROOT, 'public', 'models', 'gyro', NAME + '.glb')
         B.export_glb()
         B.verify_glb(B.GLB_PATH)
     ov = K.arg('--ovl')

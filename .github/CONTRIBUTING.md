@@ -52,7 +52,7 @@ necesita además Rust. Para probar cambios no hace falta: con el navegador basta
 - Si tocas la **física** de un aparato: `npm run fdm-test:all`, y explica de dónde salen los datos nuevos.
 - Si tocas los **accidentes**: `npm run crash-test`.
 - Si tocas el **multijugador**: `npm run mp-test`.
-- Los textos que ve el jugador van **en español y en inglés** (`src/i18n.ts`).
+- Los textos que ve el jugador van **en español y en inglés** (`src/core/i18n.ts`).
 - El código y los comentarios van en español, como el resto del proyecto.
 - Una captura o un vídeo si el cambio se ve.
 
@@ -73,7 +73,7 @@ For code changes, please open an issue first for anything big. To run it you nee
 `npm install`, then `npm run dev` and open <http://localhost:5173>. Before a pull request, run
 `npm run typecheck` (plus `npm run fdm-test:all` for flight physics, `npm run crash-test` for crashes and
 `npm run mp-test` for multiplayer), and add any player-facing text in both Spanish and English
-(`src/i18n.ts`). Code comments are in Spanish.
+(`src/core/i18n.ts`). Code comments are in Spanish.
 
 By submitting a pull request you agree that your contribution is published under the project's
 [PolyForm Noncommercial 1.0.0](../LICENSE) license.

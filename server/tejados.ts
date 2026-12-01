@@ -1,6 +1,6 @@
 // /tejados/<fichero> → adjunto de la versión «datos-tejados» de GitHub, por rangos.
 //
-// Los tejados de OpenStreetMap de todo el mundo (src/world/worldRoofs.ts) son un fichero de ~150 MB
+// Los tejados de OpenStreetMap de todo el mundo (src/core/world/worldRoofs.ts) son un fichero de ~150 MB
 // del que el juego pide solo trozos (el índice y la zona por donde vuela). GitHub sirve los adjuntos
 // con rangos pero sin cabeceras CORS, así que la página no los puede pedir directamente: este
 // servidor (el de desarrollo de Vite y el de `npm run server`) hace de intermediario.

@@ -89,7 +89,7 @@ async fn check(app: &AppHandle) -> Result<(), Error> {
     Ok(())
 }
 
-/// Mismo criterio que el juego (src/i18n.ts): español, catalán, gallego o euskera → español.
+/// Mismo criterio que el juego (src/core/i18n.ts): español, catalán, gallego o euskera → español.
 fn spanish() -> bool {
     let lang = sys_locale::get_locale().unwrap_or_default().to_lowercase();
     ["es", "ca", "gl", "eu"].iter().any(|p| lang == *p || lang.starts_with(&format!("{p}-")))

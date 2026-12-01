@@ -1,4 +1,4 @@
-// Genera src/traffic/lhtData.ts: contornos simplificados de los países y territorios donde se
+// Genera src/core/traffic/lhtData.ts: contornos simplificados de los países y territorios donde se
 // circula por la izquierda, de Natural Earth (dominio público, admin 0 a escala 1:10 M).
 //
 //   node --experimental-strip-types tools/drive-side.ts
@@ -58,7 +58,7 @@ for (const f of gj.features) {
 const missing = [...LHT].filter((c) => !found.has(c))
 console.log(`${found.size} territorios, ${polys.length} polígonos, ${polys.reduce((s, p) => s + p.length / 2, 0)} vértices; sin datos: ${missing.join(' ')}`)
 writeFileSync(
-  'src/traffic/lhtData.ts',
+  'src/core/traffic/lhtData.ts',
   `// Generado por tools/drive-side.ts (Natural Earth, dominio público): países y territorios donde se\n// circula por la izquierda, polígonos [lon, lat, lon, lat…] simplificados (~400 m).\n\nexport const LHT_POLYS: number[][] = ${JSON.stringify(polys)}\n`,
 )
 

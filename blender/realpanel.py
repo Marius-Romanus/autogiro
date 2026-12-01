@@ -11,7 +11,7 @@ toward the pilot; `tilt` = how far the top leans forward (deg), `yaw` = rotation
 side console. Everything below is in METRES in that (u, v) frame.
 
 outline   closed polygon (u, v), any winding; helpers: rounded_rect(), arch(), mirror(), chaikin().
-slots     the LIVE instruments, drawn by the sim (src/aircraft/panel/instruments.ts) one per slot:
+slots     the LIVE instruments, drawn by the sim (src/core/aircraft/panel/instruments.ts) one per slot:
             dict(k=<kind>, u=, v=, d=<dial diameter>)            round
             dict(k=<kind>, u=, v=, w=, h=)                       rectangular
           kinds and their options (all optional):
@@ -56,7 +56,7 @@ slots     the LIVE instruments, drawn by the sim (src/aircraft/panel/instruments
           lamp ids: gen oilp fuel (low fuel) fuel75 fuel50 fuel25 (level above that fraction) trim0 prerot
             rbrake flight brake lowrotor engine pump lights cht tx rx on
             gearup geardown gearmove
-items     things modelled here and labelled by the sim (src/aircraft/PanelFace.ts):
+items     things modelled here and labelled by the sim (src/core/aircraft/PanelFace.ts):
             dict(type='toggle', id=, u=, v=, label='MASTER', led='g')   lever switch; ids with a function:
                  master avionics pump1 pump2 light strobe nav land acl (follow the lights),
                  rbrake (rotor brake), flight (AutoGyro pneumatic selector: up FLIGHT / down BRAKE),

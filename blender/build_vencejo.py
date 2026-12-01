@@ -19,7 +19,7 @@ Hub frame (gyrokit.py): X forward, Z up, origin on the rotor hub, metres. CG (si
 ahead of the hub and 0.85 m above the main axle (a concept: no data sheet).
 
   blender -b -P blender/build_vencejo.py -- [--previews] [--only VIEW,...] [--samples N] [--show-rear]
-Outputs: public/models/vencejo.glb, blender/vencejo.blend, blender/previews/vencejo/*.png
+Outputs: public/models/gyro/vencejo.glb, blender/vencejo.blend, blender/previews/vencejo/*.png
 """
 import bpy, bmesh, math, os, sys
 from mathutils import Vector, Euler, Matrix

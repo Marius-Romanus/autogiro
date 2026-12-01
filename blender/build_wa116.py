@@ -20,7 +20,7 @@ panel, stick, gear structure).
 
   blender -b -P blender/build_wa116.py -- [--previews] [--only VIEW,...] [--samples N] [--show-rear]
           [--overlay yaw,cx,cz,ppm,w,h[,side]] [--overlay-out path]
-Outputs: public/models/wa116.glb, blender/wa116.blend, blender/previews/wa116/*.png
+Outputs: public/models/gyro/wa116.glb, blender/wa116.blend, blender/previews/wa116/*.png
 """
 import bpy, bmesh, math, os, sys
 from mathutils import Vector, Euler, Matrix

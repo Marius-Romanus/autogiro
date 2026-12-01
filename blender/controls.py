@@ -1,7 +1,7 @@
 """
 Cockpit controls shared by the gyro build scripts (generic, ELA 07, ELA 10, Cierva C.30A).
 
-Moving parts are separate root nodes with their origin on the pivot; src/aircraft/AircraftView.ts
+Moving parts are separate root nodes with their origin on the pivot; src/core/aircraft/AircraftView.ts
 animates them from the controls:
   stick           centre stick, floor pivot (pitch and roll)
   throttle        lever in a quadrant on the left wall, pivot in the quadrant. Drawn at IDLE (lever
@@ -204,7 +204,7 @@ def rig_nodes(name='pilot_front'):
 # Controls of one aircraft: any node can declare how the sim moves it
 # ---------------------------------------------------------------------------
 def anim(ob, *specs):
-    """Declare how the sim animates node `ob` (src/aircraft/AircraftView.ts reads extras['anim']).
+    """Declare how the sim animates node `ob` (src/core/aircraft/AircraftView.ts reads extras['anim']).
     Each spec: dict(src=, axis=(x, y, z), angle=deg, move=(dx, dy, dz), parent='node').
       src     thr (throttle 0..1) · brake (wheel brake 0..1; stays at 1 with the parking brake) ·
               pre (pre-rotator 0..1 while engaged) · rbrake (rotor brake 0..1) · trim, pitch, roll,

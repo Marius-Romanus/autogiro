@@ -31,7 +31,7 @@ Rotax-915, 200-L-hopper, AgNav-Titanium.
   (--photocam renders the model from a solved photo camera, json {P: [Cx, Cy, Cz (hub frame), yaw, pitch,
   roll, f px], size}; --nospray leaves the booms out for the photos where they are folded; use with
   --no-export, it also re-saves the .blend)
-Outputs: public/models/tractor.glb, blender/tractor.blend, blender/previews/tractor/*.png
+Outputs: public/models/gyro/tractor.glb, blender/tractor.blend, blender/previews/tractor/*.png
 """
 import bpy, bmesh, math, os, sys, json
 from mathutils import Vector, Euler, Matrix

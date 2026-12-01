@@ -8,13 +8,13 @@
 
 import { writeFileSync } from 'node:fs'
 import { Vector3 } from 'three'
-import { GeoFrame } from '../src/world/GeoFrame.ts'
-import { fetchVectorTile, latToY, lonToX } from '../src/world/mapTiles.ts'
-import { buildNetwork, linkPose as linkPoseLocal, type Network } from '../src/traffic/network.ts'
-import { parseRoadTile, type RoadTile } from '../src/traffic/roads.ts'
-import { TrafficSim, VTYPES, type Veh } from '../src/traffic/sim.ts'
-import { driveSide } from '../src/traffic/driveSide.ts'
-import { buildRailNet, carGap, RailSim } from '../src/traffic/rail.ts'
+import { GeoFrame } from '../src/core/world/GeoFrame.ts'
+import { fetchVectorTile, latToY, lonToX } from '../src/core/world/mapTiles.ts'
+import { buildNetwork, linkPose as linkPoseLocal, type Network } from '../src/core/traffic/network.ts'
+import { parseRoadTile, type RoadTile } from '../src/core/traffic/roads.ts'
+import { TrafficSim, VTYPES, type Veh } from '../src/core/traffic/sim.ts'
+import { driveSide } from '../src/core/traffic/driveSide.ts'
+import { buildRailNet, carGap, RailSim } from '../src/core/traffic/rail.ts'
 const vec = new Vector3()
 
 const PLACES: Record<string, [number, number]> = {

@@ -1,9 +1,9 @@
-// Banco de pruebas del viento del terreno (src/sim/wind): perfil y giro con la altura, relieve,
+// Banco de pruebas del viento del terreno (src/core/sim/wind): perfil y giro con la altura, relieve,
 // estela de obstáculos, térmicas y turbulencia, contra la teoría y datos publicados.
 //   node --experimental-strip-types tools/wind-test.ts [v]
 // Cada línea: OK/FALLA, la magnitud, el valor del modelo y el rango esperado con su fuente.
 
-import { WindModel } from '../src/sim/atmosphere.ts'
+import { WindModel } from '../src/core/sim/atmosphere.ts'
 import {
   heatSinceSunrise,
   localProfile,
@@ -13,11 +13,11 @@ import {
   turnAt,
   turbulenceAt,
   type BoundaryLayer,
-} from '../src/sim/wind/boundaryLayer.ts'
-import { LocalWind, newWindSample, type SurfacePoint } from '../src/sim/wind/LocalWind.ts'
-import { buildReliefSync } from '../src/sim/wind/relief.ts'
-import { allenProfile, sampleThermals, thermalField, type ThermalSample } from '../src/sim/wind/thermals.ts'
-import { obstacleWake, type ObstacleGrid, type WakeSample } from '../src/sim/wind/wakes.ts'
+} from '../src/core/sim/wind/boundaryLayer.ts'
+import { LocalWind, newWindSample, type SurfacePoint } from '../src/core/sim/wind/LocalWind.ts'
+import { buildReliefSync } from '../src/core/sim/wind/relief.ts'
+import { allenProfile, sampleThermals, thermalField, type ThermalSample } from '../src/core/sim/wind/thermals.ts'
+import { obstacleWake, type ObstacleGrid, type WakeSample } from '../src/core/sim/wind/wakes.ts'
 
 let fails = 0
 let total = 0

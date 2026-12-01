@@ -2,14 +2,14 @@
 // velocidad de mejor planeo (con el motor al ralentí, como en un simulacro, y parado), fineza,
 // mínimo descenso y la altura de recogida que mejor funciona con el teclado.
 //   node --experimental-strip-types tools/fdm-glide.ts [id ...] [--write]
-// Con --write reescribe src/sim/glideData.ts (todos los aparatos). Hay que volver a pasarlo si
+// Con --write reescribe src/families/gyro/sim/glideData.ts (todos los aparatos). Hay que volver a pasarlo si
 // cambia la ficha de un aparato: tools/fdm-failures.ts avisa si la tabla se ha quedado vieja.
 import { writeFileSync } from 'node:fs'
-import { AIRFRAMES } from '../src/sim/airframes.ts'
-import { FLOAT_KITS } from '../src/sim/floatKit.ts'
+import { AIRFRAMES } from '../src/families/gyro/sim/airframes.ts'
+import { FLOAT_KITS } from '../src/families/gyro/sim/floatKit.ts'
 import { pickAirframe } from './af-override.ts'
 import { bestOf, landing, polar } from './glide-lib.ts'
-import { GLIDE, type GlideData } from '../src/sim/glideData.ts'
+import { GLIDE, type GlideData } from '../src/families/gyro/sim/glideData.ts'
 
 const args = process.argv.slice(2)
 const write = args.includes('--write')
@@ -89,6 +89,6 @@ export function glideFor(af: Airframe): GlideData {
   return GLIDE[glideKey(af)] ?? GLIDE[af.id] ?? { best: 85, ratio: 4.7, sink: -5, minSink: -4.4, minSinkV: 55, bestOff: 85, ratioOff: 4.5, sinkOff: -5.3, stickOff: 0.2, flare: 6 }
 }
 `
-  writeFileSync(new URL('../src/sim/glideData.ts', import.meta.url), src)
-  console.log('src/sim/glideData.ts escrito')
+  writeFileSync(new URL('../src/families/gyro/sim/glideData.ts', import.meta.url), src)
+  console.log('src/families/gyro/sim/glideData.ts escrito')
 }

@@ -24,7 +24,7 @@ import {
   parseMetres,
   RECORD,
   SHAPES,
-} from '../src/world/osmRoofFormat.ts'
+} from '../src/core/world/osmRoofFormat.ts'
 
 const FILE = 'public/osm-roofs.bin'
 // el principal y espejos públicos (si uno está saturado, se prueba otro)

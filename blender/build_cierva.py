@@ -18,7 +18,7 @@ a direct child of the root with its origin on its pivot. Fuselage datum level.
 
 Run headless:
   blender -b -P blender/build_cierva.py -- [--previews] [--only VIEW[,VIEW]] [--samples N] [--show-rear]
-Outputs: public/models/cierva_c30a.glb, blender/cierva_c30a.blend, blender/previews/cierva/*.png
+Outputs: public/models/gyro/cierva_c30a.glb, blender/cierva_c30a.blend, blender/previews/cierva/*.png
 """
 import bpy, bmesh, math, os, sys
 from mathutils import Vector, Euler, Matrix
@@ -473,7 +473,7 @@ def build_cockpits():
                rot=Euler((0, math.radians(-back), 0)))
         mb.box(hip + V(0.10, 0, -0.22), (0.38, 0.40, 0.12), 'Interior', bevel=0.02, segs=1)
     # pilot's instrument board (wood) under the rear windscreen, drawn live by the sim
-    # (src/aircraft/VintagePanel.ts): the instruments kept with the Science Museum's C.30A (air speed,
+    # (src/core/aircraft/VintagePanel.ts): the instruments kept with the Science Museum's C.30A (air speed,
     # altimeter, engine and rotor revolution counters, oil pressure, compass) plus the oil thermometer and
     # cross level of the C.30 equipment list; compass in the middle, out of the way of the hanging column
     # (which hides the middle of the board from the pilot: the cross level goes to the left)
@@ -1076,7 +1076,7 @@ def main():
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, NAME + '.blend'))
     except RuntimeError as ex:
         print('  !! could not save .blend:', ex)
-    B.GLB_PATH = os.path.join(ROOT, 'public', 'models', NAME + '.glb')
+    B.GLB_PATH = os.path.join(ROOT, 'public', 'models', 'gyro', NAME + '.glb')
     B.REQUIRED = REQUIRED
     B.export_glb()
     B.verify_glb(B.GLB_PATH)

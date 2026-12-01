@@ -19,7 +19,7 @@ level, 6.0 m, f = 2360 px; track 1.73 m, wheelbase 1.99 m, end fins 1.74 m apart
 
   blender -b -P blender/build_niki.py -- [--previews] [--only VIEW,...] [--persp] [--show-rear]
   --persp renders blender/previews/niki/persp_side_a.png from the solved camera of side_a (1920x1336).
-Outputs: public/models/niki.glb, blender/niki.blend, blender/previews/niki/*.png
+Outputs: public/models/gyro/niki.glb, blender/niki.blend, blender/previews/niki/*.png
 """
 import bpy, bmesh, math, os, sys
 from mathutils import Vector, Euler, Matrix

@@ -1,4 +1,4 @@
-// Punto de salida en vuelo hacia un sitio emblemático, para las ubicaciones de src/config.ts:
+// Punto de salida en vuelo hacia un sitio emblemático, para las ubicaciones de src/core/config.ts:
 // a `dist` metros del sitio con rumbo hacia él, a la altura que deja `altura` m sobre el sitio
 // y al menos 150 m sobre el relieve del trayecto (±200 m a los lados, hasta 600 m más allá).
 // Relieve de Terrarium (AWS Terrain Tiles, z13): suaviza los peñones y los tajos estrechos, así

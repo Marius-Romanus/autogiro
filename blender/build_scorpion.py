@@ -14,7 +14,7 @@ checked with the 4.00-6 main tyres (R 0.18 m = 50 px) and the other photos (Oshk
 
   blender -b -P blender/build_scorpion.py -- [--previews] [--only VIEW,...] [--show-rear]
                                               [--overlay yaw,cx,cz,ppm,w,h[,side]]
-Outputs: public/models/scorpion.glb, blender/scorpion.blend, blender/previews/scorpion/*.png
+Outputs: public/models/gyro/scorpion.glb, blender/scorpion.blend, blender/previews/scorpion/*.png
 """
 import bpy, bmesh, math, os, sys
 from mathutils import Vector, Euler, Matrix

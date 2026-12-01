@@ -3,10 +3,10 @@
 // fija la velocidad) y la toma con recogida a una altura dada, con el mismo «piloto de teclado» y
 // la misma ayuda al pilotaje que tools/fdm-scenarios.ts.
 import { Vector3 } from 'three'
-import { Autogyro, defaultControls, type Controls, type Environment } from '../src/sim/autogyro.ts'
-import { keyPitchRate, PilotAssist } from '../src/sim/assist.ts'
-import { isaDensity } from '../src/sim/atmosphere.ts'
-import type { Airframe } from '../src/sim/airframes.ts'
+import { Autogyro, defaultControls, type Controls, type Environment } from '../src/families/gyro/sim/autogyro.ts'
+import { keyPitchRate, PilotAssist } from '../src/families/gyro/sim/assist.ts'
+import { isaDensity } from '../src/core/sim/atmosphere.ts'
+import type { Airframe } from '../src/families/gyro/sim/airframes.ts'
 
 export const DT = 1 / 240
 const flat = { heightAt: (_x: number, _z: number, n: Vector3) => (n.set(0, 1, 0), 0) }

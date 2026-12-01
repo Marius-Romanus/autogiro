@@ -1,4 +1,4 @@
-// Tráfico aéreo de los aeródromos (src/airtraffic) sin render: media hora de tráfico con el modelo
+// Tráfico aéreo de los aeródromos (src/core/airtraffic) sin render: media hora de tráfico con el modelo
 // de vuelo completo de cada aparato y su piloto simulado.
 //
 //   node --experimental-strip-types tools/air-traffic-test.ts [filtro] [-v] [seed=N] [min=30]
@@ -12,10 +12,10 @@
 //  · que con el aparato del jugador parado en la pista nadie entra en ella ni toma: esperan o frustran;
 //  · que con el jugador en final nadie entra en pista, y que se apartan de un jugador que cruza el circuito.
 import { Vector3 } from 'three'
-import { AIRFRAMES } from '../src/sim/airframes.ts'
-import { Airfield, lemtRaw, type RawAirfield } from '../src/airtraffic/airfield.ts'
-import { AI_FLEET } from '../src/airtraffic/fleet.ts'
-import { AirTrafficSim, type Density, type PlayerState, type SimHost } from '../src/airtraffic/sim.ts'
+import { AIRFRAMES } from '../src/families/gyro/sim/airframes.ts'
+import { Airfield, lemtRaw, type RawAirfield } from '../src/core/airtraffic/airfield.ts'
+import { AI_FLEET } from '../src/families/gyro/ai/fleet.ts'
+import { AirTrafficSim, type Density, type PlayerState, type SimHost } from '../src/core/airtraffic/sim.ts'
 
 const arg = (k: string, d: string) => process.argv.find((a) => a.startsWith(k + '='))?.slice(k.length + 1) ?? d
 const verbose = process.argv.includes('-v')

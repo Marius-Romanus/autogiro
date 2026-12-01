@@ -40,7 +40,7 @@ end up only 0.23 m ahead of the CG: it noses over at the first touch of the brak
 
   blender -b -P blender/build_cierva_c19.py -- [--previews] [--only VIEW,...] [--show-rear] [--samples N]
           [--no-export] [--solve PHOTO --solve-out out.png [--fixf F] [--rotaz deg]]
-Outputs: public/models/cierva_c19.glb, blender/cierva_c19.blend, blender/previews/cierva_c19/*.png
+Outputs: public/models/gyro/cierva_c19.glb, blender/cierva_c19.blend, blender/previews/cierva_c19/*.png
 """
 import bpy, bmesh, math, os, sys, json
 from mathutils import Vector, Euler, Matrix
@@ -800,7 +800,7 @@ def build_cockpits():
         mb.faces(ring, [idx[::-1] if Xb < 0 else idx], 'Interior', smooth=False)
     period_seat(mb, H(*PILOT_HIP), PILOT_BACK, width=0.40)
     period_seat(mb, H(*PASS_HIP), PASS_BACK, width=0.40)
-    # pilot's wooden board under the rear windscreen, drawn live by the sim (src/aircraft/VintagePanel.ts)
+    # pilot's wooden board under the rear windscreen, drawn live by the sim (src/core/aircraft/VintagePanel.ts)
     E.panel(mb, H(-0.545, -1.075), 0.44, 0.17, 12, glare=False, live=('vintage_board', [
         {'k': 'asi', 'u': -0.153, 'v': 0.022, 'd': 0.074},
         {'k': 'alt', 'u': -0.051, 'v': 0.022, 'd': 0.074},

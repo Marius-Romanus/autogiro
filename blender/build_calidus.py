@@ -18,7 +18,7 @@ the copper D-M... (01.jpg) and the cockpit photo (09.jpg). Centre of gravity: si
 ahead of the hub; height from UK CAA data sheet BG04 (0.795-0.895 m above the main axle -> 0.845).
 
   blender -b -P blender/build_calidus.py -- [--previews] [--only VIEW,...] [--overlay yaw,cx,cz,ppm,w,h,side]
-Outputs: public/models/calidus.glb, blender/calidus.blend, blender/previews/calidus/*.png
+Outputs: public/models/gyro/calidus.glb, blender/calidus.blend, blender/previews/calidus/*.png
 """
 import bpy, bmesh, math, os, sys
 from mathutils import Vector, Euler, Matrix

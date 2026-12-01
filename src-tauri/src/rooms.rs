@@ -1,6 +1,6 @@
 //! Servidor de salas del multijugador para la app de escritorio.
 //!
-//! Es una traducción a Rust de `server/rooms.ts` (mismo protocolo: `src/net/protocol.ts`),
+//! Es una traducción a Rust de `server/rooms.ts` (mismo protocolo: `src/core/net/protocol.ts`),
 //! para que la app no tenga que llevar Node dentro. Si cambias el protocolo o las reglas de
 //! las salas en un lado, cámbialo también en el otro. Para probar este servidor con la misma
 //! batería que el de Node: arranca la app y lanza
@@ -8,7 +8,7 @@
 //!
 //! No simula nada: cada cliente es dueño de su autogiro y el servidor solo reparte los
 //! mensajes dentro de la sala (estado, chat, condiciones del anfitrión y la voz de la radio,
-//! en mensajes binarios: ver `src/net/protocol.ts`).
+//! en mensajes binarios: ver `src/core/net/protocol.ts`).
 
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};

@@ -8,11 +8,11 @@
 
 import { writeFileSync } from 'node:fs'
 import { Vector3 } from 'three'
-import { GeoFrame } from '../src/world/GeoFrame.ts'
-import { fetchVectorTile, latToY, lonToX } from '../src/world/mapTiles.ts'
-import { parseRoadTile, type RoadTile } from '../src/traffic/roads.ts'
-import { buildFerryRoutes } from '../src/traffic/ferry.ts'
-import { BOATS, MarineSim, buildMarine, hullClear, type Vessel } from '../src/traffic/marine.ts'
+import { GeoFrame } from '../src/core/world/GeoFrame.ts'
+import { fetchVectorTile, latToY, lonToX } from '../src/core/world/mapTiles.ts'
+import { parseRoadTile, type RoadTile } from '../src/core/traffic/roads.ts'
+import { buildFerryRoutes } from '../src/core/traffic/ferry.ts'
+import { BOATS, MarineSim, buildMarine, hullClear, type Vessel } from '../src/core/traffic/marine.ts'
 
 const PLACES: Record<string, [number, number]> = {
   barcelona: [41.372, 2.19],

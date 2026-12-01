@@ -16,7 +16,7 @@ Hub frame (gyrokit.py): X forward, Z up, origin on the rotor hub, metres. CG (si
 1.72 m below it (0.87 m above the main axle).
 
   blender -b -P blender/build_sigilo.py -- [--previews] [--only VIEW,...] [--samples N] [--show-rear] [--no-export]
-Outputs: public/models/sigilo.glb, blender/sigilo.blend, blender/previews/sigilo/*.png
+Outputs: public/models/gyro/sigilo.glb, blender/sigilo.blend, blender/previews/sigilo/*.png
 """
 import bpy, bmesh, json, math, os, struct, sys
 from mathutils import Vector, Euler, Matrix

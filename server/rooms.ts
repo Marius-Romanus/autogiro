@@ -29,7 +29,7 @@ import {
   type PeerInfo,
   type RoomConditions,
   type ServerMsg,
-} from '../src/net/protocol.ts'
+} from '../src/core/net/protocol.ts'
 
 interface Client {
   ws: WebSocket

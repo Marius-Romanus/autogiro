@@ -35,7 +35,7 @@ optional paramedic seat behind the pilot is not carried at 560 kg).
 
   blender -b -P blender/build_c44.py -- [--previews] [--only VIEW,...] [--show-rear]
                                         [--overlay yaw,cx,cz,ppm,w,h,side] [--overlay-out file.png]
-Outputs: public/models/c44.glb, blender/c44.blend, blender/previews/c44/*.png
+Outputs: public/models/gyro/c44.glb, blender/c44.blend, blender/previews/c44/*.png
 """
 import bpy, bmesh, math, os, sys
 from mathutils import Vector, Euler, Matrix, noise

@@ -1,5 +1,5 @@
 // Mide en un GLB los puntos que necesita la física (ruedas, hélice, cola, morro…).
-//   node tools/model-geom.mjs public/models/ela07.glb [...]
+//   node tools/model-geom.mjs public/models/gyro/ela07.glb [...]
 // Ejes del modelo: x adelante, y arriba, z derecha; origen del modelo = referencia común.
 import fs from 'node:fs'
 

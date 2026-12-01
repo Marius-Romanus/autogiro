@@ -9,10 +9,10 @@
 //    (325 km/h verdaderos a 5500 m); ascenso > 500 ft/min a 4100 m
 //  · salto de 15-40 m con 1,9 t; toma casi sin carrera con la energía del rotor
 import { Vector3 } from 'three'
-import { Autogyro, defaultControls, type Controls, type Environment } from '../src/sim/autogyro.ts'
-import { AIRFRAMES } from '../src/sim/airframes.ts'
-import { KEY_THROTTLE_RATE, keyPitchRate, PilotAssist } from '../src/sim/assist.ts'
-import { isaDensity } from '../src/sim/atmosphere.ts'
+import { Autogyro, defaultControls, type Controls, type Environment } from '../src/families/gyro/sim/autogyro.ts'
+import { AIRFRAMES } from '../src/families/gyro/sim/airframes.ts'
+import { KEY_THROTTLE_RATE, keyPitchRate, PilotAssist } from '../src/families/gyro/sim/assist.ts'
+import { isaDensity } from '../src/core/sim/atmosphere.ts'
 import { applyTune, pickAirframe } from './af-override.ts'
 
 const DT = 1 / 240

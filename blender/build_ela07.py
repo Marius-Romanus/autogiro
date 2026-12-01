@@ -18,7 +18,7 @@ width", maintenance manual) and the factory 3/4 photos (Cougar.jpg, 21.jpg).
 
   blender -b -P blender/build_ela07.py -- [--previews] [--only VIEW,...] [--show-rear]
                                            [--overlay yaw,cx,cz,ppm,w,h[,side]]
-Outputs: public/models/ela07.glb, blender/ela07.blend, blender/previews/ela07/*.png
+Outputs: public/models/gyro/ela07.glb, blender/ela07.blend, blender/previews/ela07/*.png
 """
 import bpy, bmesh, math, os, sys
 from mathutils import Vector, Euler, Matrix

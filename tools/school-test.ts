@@ -1,17 +1,17 @@
-// Banco de la nota de la toma (src/school): el «piloto de teclado» de los escenarios hace tomas
+// Banco de la nota de la toma (src/core/school): el «piloto de teclado» de los escenarios hace tomas
 // buenas y malas y se comprueba que la nota las distingue.
 //   node --experimental-strip-types tools/school-test.ts [af=<id>] [-v]
 // Tomas: recogida bien hecha, toma dura (recogida tardía), toma plana y rápida con la rueda de
 // morro, toma larga (pasada la mitad de la pista), toma cruzada (viento de lado sin corregir) y
 // toma de precisión en el punto y lejos de él.
 import { Vector3 } from 'three'
-import { Autogyro, defaultControls, type Controls, type Environment } from '../src/sim/autogyro.ts'
-import { KEY_THROTTLE_RATE, keyPitchRate, PilotAssist } from '../src/sim/assist.ts'
-import { isaDensity } from '../src/sim/atmosphere.ts'
-import { AIRFRAMES } from '../src/sim/airframes.ts'
-import { glideFor } from '../src/sim/glideData.ts'
-import { LandingRecorder, type RunwayLocator } from '../src/school/LandingRecorder.ts'
-import { gradeLanding, type LandingGrade, type LandingSample } from '../src/school/landingScore.ts'
+import { Autogyro, defaultControls, type Controls, type Environment } from '../src/families/gyro/sim/autogyro.ts'
+import { KEY_THROTTLE_RATE, keyPitchRate, PilotAssist } from '../src/families/gyro/sim/assist.ts'
+import { isaDensity } from '../src/core/sim/atmosphere.ts'
+import { AIRFRAMES } from '../src/families/gyro/sim/airframes.ts'
+import { glideFor } from '../src/families/gyro/sim/glideData.ts'
+import { LandingRecorder, type RunwayLocator } from '../src/core/school/LandingRecorder.ts'
+import { gradeLanding, type LandingGrade, type LandingSample } from '../src/core/school/landingScore.ts'
 
 const DT = 1 / 240
 const verbose = process.argv.includes('-v')

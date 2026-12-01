@@ -6,7 +6,7 @@
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { attachMultiplayer } from '../server/rooms.ts'
-import { BIN_VOICE, MAX_PLAYERS, VOICE_BURST, VOICE_MAX } from '../src/net/protocol.ts'
+import { BIN_VOICE, MAX_PLAYERS, VOICE_BURST, VOICE_MAX } from '../src/core/net/protocol.ts'
 
 const server = createServer()
 const mp = attachMultiplayer(server)
@@ -78,7 +78,7 @@ try {
   check(wb.c?.locationId === 'lemt26' && wb.c.simTime === 1.7e12 && wb.age >= 0, 'recibe las condiciones del anfitrión')
   const ja = await a.next('join')
   check(ja.peer.name === 'bBea/b', `el nombre se limpia de etiquetas («${ja.peer.name}»)`)
-  // color de catálogo del aparato (src/aircraft/liveries.ts): va con el perfil
+  // color de catálogo del aparato (src/core/aircraft/liveries.ts): va con el perfil
   check(wb.peers[0].livery === '' && ja.peer.livery === 'metallic-blue', 'el color del aparato llega con el perfil (vacío si no se eligió)')
   b.send({ t: 'profile', ...profile('<b>Bea</b>'), livery: 'bright-red' })
   const la = await a.next('profile')

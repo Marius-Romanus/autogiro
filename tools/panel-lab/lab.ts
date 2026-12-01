@@ -21,11 +21,11 @@
 //   pilot=1 deja ver al piloto (en las vistas de cabina se oculta, como en el simulador)
 
 import { AmbientLight, Color, DirectionalLight, HemisphereLight, Object3D, PerspectiveCamera, Quaternion, Scene, Vector3, WebGLRenderer, SRGBColorSpace, ACESFilmicToneMapping, Euler } from 'three'
-import { AircraftView, type AircraftPose, type ViewControls } from '../../src/aircraft/AircraftView.ts'
-import { airframeById } from '../../src/sim/airframes.ts'
-import { aircraftById, aircraftUrl } from '../../src/aircraft/catalog.ts'
-import { Hud, type HudData } from '../../src/hud/Hud.ts'
-import { LIGHT_LAYER, OVERLAY_LAYER } from '../../src/render/Graphics.ts'
+import { AircraftView, type AircraftPose, type ViewControls } from '../../src/core/aircraft/AircraftView.ts'
+import { airframeById } from '../../src/families/gyro/sim/airframes.ts'
+import { aircraftById, aircraftUrl } from '../../src/core/aircraft/catalog.ts'
+import { Hud, type HudData } from '../../src/core/hud/Hud.ts'
+import { LIGHT_LAYER, OVERLAY_LAYER } from '../../src/core/render/Graphics.ts'
 
 const q = new URLSearchParams(location.search)
 const numQ = (k: string, def: number): number => (q.has(k) && isFinite(+q.get(k)!) ? +q.get(k)! : def)

@@ -4,12 +4,12 @@
 // se asientan con la cola apoyada; su hélice está delante y toca si el morro baja.
 //   node --experimental-strip-types tools/fdm-ground.ts
 import { Vector3 } from 'three'
-import { Autogyro, defaultControls, type Environment } from '../src/sim/autogyro.ts'
-import { SURFACE_GRIP } from '../src/sim/weather.ts'
-import { AIRFRAMES, airframeById } from '../src/sim/airframes.ts'
-import { FLOAT_KITS } from '../src/sim/floatKit.ts'
-import { isaDensity, WindModel } from '../src/sim/atmosphere.ts'
-import { PilotAssist } from '../src/sim/assist.ts'
+import { Autogyro, defaultControls, type Environment } from '../src/families/gyro/sim/autogyro.ts'
+import { SURFACE_GRIP } from '../src/core/sim/weather.ts'
+import { AIRFRAMES, airframeById } from '../src/families/gyro/sim/airframes.ts'
+import { FLOAT_KITS } from '../src/families/gyro/sim/floatKit.ts'
+import { isaDensity, WindModel } from '../src/core/sim/atmosphere.ts'
+import { PilotAssist } from '../src/families/gyro/sim/assist.ts'
 
 const DT = 1 / 240
 const flat = { heightAt: (_x: number, _z: number, n: Vector3) => (n.set(0, 1, 0), 0) }

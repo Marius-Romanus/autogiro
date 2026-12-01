@@ -5,7 +5,7 @@ Cavalon, ELA 07 Scorpion, DTA J-RO, Niki Lightning, Carter PAV and Sport Copter 
 Every aircraft is traced on side photos / factory three-views in a HUB FRAME: origin on the rotor
 teeter bolt (head un-tilted), X forward, Z up, metres. `Ref(cg)` turns that frame into model
 coordinates, whose origin is placed so that the centre of gravity falls on (0.08, 0.10) like every
-model of the sim (CG_COMMON in src/sim/airframes.ts). Blender axes: +X forward, +Y left, +Z up.
+model of the sim (CG_COMMON in src/families/gyro/sim/airframes.ts). Blender axes: +X forward, +Y left, +Z up.
 
 Reuses build_autogiro.py (mesh builder, engine, wheels, export, previews), build_ela.py (stationed
 fuselage, seats, fins) and pilot.py / controls.py / panel.py (crew, moving controls, instrument panel).
@@ -774,7 +774,7 @@ def make_eye(p):
 
 
 def lamp_node(kind, p, tag=None):
-    """Empty `lamp_<kind>[_<tag>]`: one light emitter of the sim (src/aircraft/AircraftLights.ts).
+    """Empty `lamp_<kind>[_<tag>]`: one light emitter of the sim (src/core/aircraft/AircraftLights.ts).
     kind: navL (red, left = +Y), navR (green), tail (white, seen from behind), strobeL / strobeR (white
     double flash, both together), beacon (single flash, out of phase with the strobes; tag 'red' or
     'amber' gives that colour), landing (white beam forwards).
@@ -911,7 +911,7 @@ def run(name, build, livery=None, views=None, glb=None, rest_ground=None):
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, name + '.blend'))
     except RuntimeError as ex:
         print('  !! could not save .blend:', ex)
-    B.GLB_PATH = glb or os.path.join(ROOT, 'public', 'models', name + '.glb')
+    B.GLB_PATH = glb or os.path.join(ROOT, 'public', 'models', 'gyro', name + '.glb')
     if '--no-export' not in ARGV:
         B.export_glb()
         B.verify_glb(B.GLB_PATH)
@@ -932,8 +932,8 @@ def run(name, build, livery=None, views=None, glb=None, rest_ground=None):
             'side': dict(loc=(0.0, 18.0, 0.30), target=(-0.4, 0.0, 0.30), ortho=9.4, rotor=0, prop=0),
             'top': dict(loc=(-0.3, 0.0, 30.0), target=(-0.3, 0.0, 0.0), ortho=9.6, rotor=30, prop=0),
             'rear_three_quarter': dict(loc=(-8.0, -6.6, 2.8), target=(-0.6, 0.0, 0.45), lens=35, rotor=-40, prop=40),
-            # menu card picture (public/models/thumbs/<id>.jpg): render with --show-rear, then
-            # magick <thumb.png> -resize 800x450 -quality 82 public/models/thumbs/<id>.jpg
+            # menu card picture (public/models/gyro/thumbs/<id>.jpg): render with --show-rear, then
+            # magick <thumb.png> -resize 800x450 -quality 82 public/models/gyro/thumbs/<id>.jpg
             'thumb': dict(extra=True, loc=(5.2, -5.6, 4.6), target=(-0.5, 0.0, 0.0), lens=38, rotor=-25, prop=10),
             'photo_side': dict(extra=True, loc=(1.2, -16.0, 0.9), target=(-0.3, 0.0, 0.2), lens=85, rotor=-30, prop=10),
             'photo_front': dict(extra=True, loc=(9.0, 0.6, 0.15), target=(0.0, 0.0, 0.25), lens=55, rotor=90, prop=0),

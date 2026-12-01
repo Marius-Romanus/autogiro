@@ -25,7 +25,7 @@ nose 4.00-4 = 0.31 m) -> length 4.99 m, hub 2.76 m above the ground. Widths from
 
   blender -b -P blender/build_ela10.py -- [--previews] [--only VIEW,...] [--show-rear] [--samples N]
                                            [--povl out.png[,scale]]   (perspective overlay of photo n02)
-Outputs: public/models/ela10.glb, blender/ela10.blend, blender/previews/ela10/*.png
+Outputs: public/models/gyro/ela10.glb, blender/ela10.blend, blender/previews/ela10/*.png
 """
 import bpy, bmesh, math, os, sys
 from mathutils import Vector, Euler, Matrix

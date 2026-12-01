@@ -1,4 +1,4 @@
-// Lista de aeródromos del mundo para el mapa del menú (src/menu/WorldMap.ts), sacada de
+// Lista de aeródromos del mundo para el mapa del menú (src/core/menu/WorldMap.ts), sacada de
 // OurAirports (https://ourairports.com/data/, dominio público).
 //
 //   curl -L -o airports.csv https://davidmegginson.github.io/ourairports-data/airports.csv

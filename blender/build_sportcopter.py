@@ -7,8 +7,8 @@ two-blader, tricycle gear (polymer main suspension, trailing-arm nose wheel), st
 a big fin + rudder, a stabiliser on the boom and two end plates under its tips, small tail wheel.
 
 Two variants (everything except the fairing is identical):
-  --variant open    bare frame                       -> public/models/sclightning.glb
-  --variant faired  nose pod + windscreen + roof     -> public/models/sclightning_f.glb
+  --variant open    bare frame                       -> public/models/gyro/sclightning.glb
+  --variant faired  nose pod + windscreen + roof     -> public/models/gyro/sclightning_f.glb
                     header (Vancraft-type fairing)
 
 Traced in the HUB FRAME (gyrokit.py) on the Sport Copter air-to-air side photo (lighting-1.jpg,
@@ -18,7 +18,7 @@ cross-checked on the ground photo of N403SC and the two 2015 brochure views. Sca
 
   blender -b -P blender/build_sportcopter.py -- --variant open|faired [--previews] [--only VIEW,...]
           [--samples N] [--overlay yaw,cx,cz,ppm,w,h[,side]] [--overlay-out path]
-Outputs: public/models/sclightning[_f].glb, blender/sclightning[_f].blend,
+Outputs: public/models/gyro/sclightning[_f].glb, blender/sclightning[_f].blend,
          blender/previews/sclightning[_f]/*.png
 """
 import bpy, bmesh, math, os, sys

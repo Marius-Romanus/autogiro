@@ -1,14 +1,14 @@
 // Ayuda para los bancos de pruebas: permite probar una ficha de aparato
-// modificada sin tocar src/sim/airframes.ts.
+// modificada sin tocar src/families/gyro/sim/airframes.ts.
 //
 //   STAB="-2.30,-0.52,0.88"   centro x,y y superficie del estabilizador
 //   FIN="-2.47,-0.12,0.84"    centro x,y y superficie vertical
 //   TUNE="headAft=7,stabSlip=0.75"   parámetros de Autogyro.tune
 //   AF="torqueRoll=1,swirlYaw=1"      campos numéricos de la ficha
-import type { Autogyro } from '../src/sim/autogyro.ts'
-import { airframeById, AIRFRAMES, type Airframe } from '../src/sim/airframes.ts'
+import type { Autogyro } from '../src/families/gyro/sim/autogyro.ts'
+import { airframeById, AIRFRAMES, type Airframe } from '../src/families/gyro/sim/airframes.ts'
 
-//   af=<id>+flot                     el aparato con su juego de flotadores (src/sim/floatKit.ts)
+//   af=<id>+flot                     el aparato con su juego de flotadores (src/families/gyro/sim/floatKit.ts)
 export function pickAirframe(id: string): Airframe {
   const [baseId, kit] = id.split('+')
   if (!(baseId in AIRFRAMES)) throw new Error(`aparato desconocido: ${id} (${Object.keys(AIRFRAMES).join(', ')})`)

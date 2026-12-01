@@ -18,7 +18,7 @@ eye_front and panel_face belong to it; pilot_rear = the front RIGHT seat occupan
 
   blender -b -P blender/build_carter.py -- [--previews] [--only VIEW,...] [--samples N] [--show-rear]
                                             [--match CAM --match-out PNG]   (photo-matched overlay)
-Outputs: public/models/carterpav.glb, blender/carterpav.blend, blender/previews/carterpav/*.png
+Outputs: public/models/gyro/carterpav.glb, blender/carterpav.blend, blender/previews/carterpav/*.png
 """
 import bpy, bmesh, math, os, sys, json
 from mathutils import Vector, Euler, Matrix
