@@ -20,6 +20,7 @@
 //   hide=stick,…  oculta esos nodos (la palanca tapa el panel en la vista front)
 //   pilot=1 deja ver al piloto (en las vistas de cabina se oculta, como en el simulador)
 
+import '../../src/families/index.ts'
 import { AmbientLight, Color, DirectionalLight, HemisphereLight, Object3D, PerspectiveCamera, Quaternion, Scene, Vector3, WebGLRenderer, SRGBColorSpace, ACESFilmicToneMapping, Euler } from 'three'
 import { AircraftView, type AircraftPose, type ViewControls } from '../../src/core/aircraft/AircraftView.ts'
 import { airframeById } from '../../src/families/gyro/sim/airframes.ts'

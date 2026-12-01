@@ -8,9 +8,11 @@
   "scripts": {
     "dev": "vite",
     "dev:lan": "vite --host",
-    "build": "tsc --noEmit && tsc -p tsconfig.server.json && vite build",
+    "build": "tsc --noEmit && tsc -p tsconfig.server.json && node tools/check-core.mjs && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json && node tools/check-core.mjs",
+    "check-core": "node tools/check-core.mjs",
+    "edition": "node tools/edition.mjs",
     "server": "node --experimental-strip-types server/index.ts",
     "app:build": "tauri build",
     "release": "node tools/release.mjs",

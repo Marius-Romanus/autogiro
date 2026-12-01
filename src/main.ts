@@ -1,5 +1,7 @@
 // (lo primero: envuelve fetch antes de que nada pida datos, y avisa si un bloqueador corta los del mapa)
 import './core/net/netWatch.ts'
+// (lo segundo: las familias de aparatos se apuntan en el catálogo antes de que nadie lo consulte)
+import './families/index.ts'
 import {
   CubeCamera,
   HalfFloatType,
@@ -17,7 +19,7 @@ import {
 } from 'three'
 import { SkyMaterial } from '@takram/three-atmosphere'
 import { LOCATIONS, loadSettings, locationName, locationNote, saveSettings, type Location, type Quality, type Settings } from './core/config.ts'
-import { applyI18n, getLang, locale, onLangChange, setLang, t, type Lang } from './core/i18n.ts'
+import { addStrings, applyI18n, getLang, locale, onLangChange, setLang, t, type Lang } from './core/i18n.ts'
 import { Graphics, LIGHT_LAYER } from './core/render/Graphics.ts'
 import { usesIgnTerrain, World, type GroundSample } from './core/world/World.ts'
 import { hasIgnTerrain } from './core/world/HeightSource.ts'
@@ -30,7 +32,9 @@ import { WeatherSystem } from './core/fx/WeatherSystem.ts'
 import { PilotAssist } from './families/gyro/sim/assist.ts'
 import { AircraftView, SHADOW_ONLY_LAYER } from './core/aircraft/AircraftView.ts'
 import { BEAM } from './core/aircraft/AircraftLights.ts'
-import { AIRCRAFT, aircraftById, aircraftName, aircraftNote, aircraftUrl } from './core/aircraft/catalog.ts'
+import { aircraftById, aircraftName, aircraftNote, aircraftUrl, hangar } from './core/aircraft/catalog.ts'
+import { setEdition } from './core/edition.ts'
+import { DEFAULT_EDITION, EDITIONS } from './editions.ts'
 import { liveryOf } from './core/aircraft/liveries.ts'
 import { airframeById } from './families/gyro/sim/airframes.ts'
 import { Input } from './core/input/Input.ts'
@@ -67,6 +71,16 @@ const DT = 1 / 240
 const KT = 0.514444
 const GROUND_ALBEDO = new Color(0.18, 0.17, 0.14)
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
+
+// Edición del juego (src/editions.ts): la elige la compilación con VITE_EDITION. Fija qué familias de
+// aparatos salen en el hangar, el nombre de la barra de arriba y el título de la página.
+const EDITION = EDITIONS[(import.meta.env.VITE_EDITION as string | undefined) ?? DEFAULT_EDITION] ?? EDITIONS[DEFAULT_EDITION]
+setEdition(EDITION)
+if (EDITION.title) {
+  addStrings('es', { 'doc.title': EDITION.title.es })
+  addStrings('en', { 'doc.title': EDITION.title.en })
+}
+$('brand').textContent = EDITION.name.toUpperCase()
 
 // ---------------------------------------------------------------------------
 // Suelo local para el modelo de vuelo: plano ajustado a 3 muestras por fotograma
@@ -1376,7 +1390,7 @@ class App {
       this.schedulePreview()
     })
     const acSel = $('aircraft') as HTMLSelectElement
-    for (const a of AIRCRAFT) {
+    for (const a of hangar()) {
       const o = document.createElement('option')
       o.value = a.id
       o.textContent = a.name

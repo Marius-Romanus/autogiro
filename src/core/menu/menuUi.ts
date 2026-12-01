@@ -11,7 +11,7 @@
 
 import './menu.css'
 import pkg from '../../../package.json'
-import { AIRCRAFT, aircraftById, aircraftName, aircraftNote } from '../aircraft/catalog.ts'
+import { aircraftById, aircraftName, aircraftNote, aircraftThumb, hangar } from '../aircraft/catalog.ts'
 import { liveriesFor, liveryName } from '../aircraft/liveries.ts'
 import { airframeById } from '../../families/gyro/sim/airframes.ts'
 import { FLOAT_KITS } from '../../families/gyro/sim/floatKit.ts'
@@ -138,14 +138,14 @@ function pick(selectId: string, value: string): void {
 function buildAircraftCards(): void {
   const box = $('acCards')
   box.textContent = ''
-  for (const a of AIRCRAFT) {
+  for (const a of hangar()) {
     const b = document.createElement('button')
     b.type = 'button'
     b.className = 'ac-card'
     b.dataset.value = a.id
     const img = document.createElement('img')
-    // miniatura: public/models/gyro/thumbs/<id>.jpg (un aparato nuevo sin ella lleva el logo)
-    img.src = `${import.meta.env.BASE_URL}models/gyro/thumbs/${a.id}.jpg`
+    // miniatura: public/models/<familia>/thumbs/<id>.jpg (un aparato nuevo sin ella lleva el logo)
+    img.src = `${import.meta.env.BASE_URL}${aircraftThumb(a)}`
     img.addEventListener('error', () => img.classList.add('ac-nothumb'), { once: true })
     img.alt = ''
     img.loading = 'lazy'
