@@ -1,8 +1,0 @@
-{
-  "extends": "./tsconfig.json",
-  "compilerOptions": {
-    "lib": ["ES2023"],
-    "types": ["node"]
-  },
-  "include": ["server", "src/core/net/protocol.ts", "tools/mp-test.ts", "tools/mp-bot.ts"]
-}

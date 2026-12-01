@@ -583,6 +583,9 @@ modificada, tiene que ir con la licencia y el aviso de autoría: *Copyright (c) 
 Texto completo en [LICENSE](LICENSE) ([PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)).
 Para un uso comercial, escríbeme a través de [creativecode.es](https://creativecode.es/).
 
+El código del juego está en [flight-world](https://github.com/Marius-Romanus/flight-world), junto con el de
+los demás juegos de la familia.
+
 ---
 
 <a name="english"></a>
@@ -1171,3 +1174,6 @@ without the author's permission. If you share it or publish a modified version, 
 the copyright notice: *Copyright (c) 2026 Mario (creativecode.es)*.
 Full text in [LICENSE](LICENSE) ([PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)).
 For commercial use, get in touch through [creativecode.es](https://creativecode.es/).
+
+The game's code lives in [flight-world](https://github.com/Marius-Romanus/flight-world), together with the
+other games of the family.
