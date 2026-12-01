@@ -13,10 +13,12 @@
 import type { Family } from '../../core/family.ts'
 import { GYRO_AIRCRAFT } from './catalog.ts'
 import { GYRO_LIVERIES } from './liveries.ts'
+import { airframeById } from './sim/airframes.ts'
 
 export const GYRO: Family = {
   id: 'gyro',
   name: { es: 'Autogiros', en: 'Gyroplanes' },
   aircraft: GYRO_AIRCRAFT,
   liveries: GYRO_LIVERIES,
+  airframe: airframeById,
 }

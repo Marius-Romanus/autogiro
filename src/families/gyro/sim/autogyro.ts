@@ -14,6 +14,11 @@ import { Compound } from './compound.ts'
 import { Hydro, waterCrashInfo, waterFlipInfo } from '../../../core/sim/hydro.ts'
 import { Powerplant } from '../../../core/sim/powerplant.ts'
 import { engineAir, type EngineAir } from '../../../core/sim/airMass.ts'
+import type { CrashInfo, Environment, FlightModel } from '../../../core/sim/flight.ts'
+
+// el suelo, el aire y el parte de accidente son comunes a todas las familias: viven en el núcleo y se
+// reexportan para quien ya los tomaba de aquí
+export type { CrashCause, CrashInfo, Environment, GroundProvider } from '../../../core/sim/flight.ts'
 
 const DEG = Math.PI / 180
 const G = 9.80665
@@ -49,39 +54,6 @@ export interface Controls {
 
 export function defaultControls(): Controls {
   return { pitch: 0, roll: 0, yaw: 0, throttle: 0, trim: 0, prerotator: false, rotorBrake: false, wheelBrake: 0 }
-}
-
-export interface GroundProvider {
-  /** altura del terreno (Y del mundo) bajo (x, z) y su normal */
-  heightAt(x: number, z: number, outNormal: Vector3): number
-  /**
-   * Profundidad del agua bajo (x, z) (m); 0 o falta: tierra. Donde hay agua, `heightAt` es su
-   * superficie y el fondo queda esa profundidad más abajo (sim/hydro.ts).
-   */
-  waterDepth?(x: number, z: number): number
-}
-
-export interface Environment {
-  /** densidad del aire a la altura del aparato (kg/m³): la que sale de la temperatura y el QNH del día */
-  rho: number
-  /**
-   * Temperatura del aire (°C), punto de rocío (°C) y presión estática (Pa) a la altura del aparato
-   * (`AirModel.fill` en sim/airMass.ts, desde main.ts). Las pruebas sin navegador no los ponen:
-   * si faltan, ISA a la altitud que toque.
-   */
-  oatC?: number
-  dewPointC?: number
-  pressure?: number
-  /** fracción de aire seco (p − e)/p que respira el motor; si falta, aire seco */
-  dryAir?: number
-  /**
-   * Agarre de las ruedas respecto al asfalto seco: multiplica el μ de frenada y el lateral
-   * (`SURFACE_GRIP` en sim/weather.ts: mojado ≈ 0,66, nieve ≈ 0,38). Si falta, seco.
-   */
-  grip?: number
-  /** viento en la posición del aparato (mundo) */
-  wind: Vector3
-  ground: GroundProvider
 }
 
 /** `keel`: quilla de un flotador (en tierra patina; un golpe fuerte rompe los montantes) */
@@ -129,18 +101,7 @@ const X = new Vector3(1, 0, 0)
 const Y = new Vector3(0, 1, 0)
 const Z = new Vector3(0, 0, 1)
 
-export type CrashCause = 'gear' | 'nose' | 'tail' | 'structure' | 'rotor' | 'prop' | 'flapping' | 'rpm' | 'obstacle' | 'water'
-
-export interface CrashInfo {
-  title: string
-  detail: string
-  /** qué falló (para empezar la simulación del accidente con esa pieza rota) */
-  cause?: CrashCause
-  /** nombre del punto de contacto que falló */
-  part?: string
-}
-
-export class Autogyro {
+export class Autogyro implements FlightModel {
   // --- estado ---
   readonly pos = new Vector3() // CG en el mundo
   readonly vel = new Vector3() // mundo

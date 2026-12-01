@@ -5,7 +5,8 @@
 // sonido y el estado del aparato (para cámara, sonido de motor/rotor y sombras).
 
 import { Box3, Color, Matrix4, Mesh, Quaternion, Raycaster, Sphere, Vector3, type BufferGeometry, type Camera, type DirectionalLight, type LightProbe, type Object3D, WebGLRenderTarget, type WebGLRenderer, type Scene } from 'three'
-import type { Autogyro, CrashInfo } from '../../families/gyro/sim/autogyro.ts'
+import type { Autogyro } from '../../families/gyro/sim/autogyro.ts'
+import type { CrashInfo } from '../sim/flight.ts'
 import { propCoeffs } from '../../families/gyro/sim/airframes.ts'
 import { CG } from '../../families/gyro/sim/autogyro.ts'
 import { t } from '../i18n.ts'

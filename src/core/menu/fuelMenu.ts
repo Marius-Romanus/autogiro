@@ -7,7 +7,8 @@
 import { applyI18n, t } from '../i18n.ts'
 import type { Settings } from '../config.ts'
 import { aircraftById } from '../aircraft/catalog.ts'
-import { airframeById, PASSENGER_MASS, PILOT_MASS } from '../../families/gyro/sim/airframes.ts'
+import { airframeOf } from '../family.ts'
+import { PASSENGER_MASS, PILOT_MASS } from '../sim/airframe.ts'
 import { cruiseFlowLph, fuelSpec } from '../sim/fuel.ts'
 import '../sim/powerplantText.ts'
 
@@ -15,7 +16,7 @@ const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getEleme
 
 /** Litros con los que se sale: el no utilizable más el % del depósito utilizable. */
 export function departureLitres(s: Settings): number {
-  const fs = fuelSpec(airframeById(aircraftById(s.aircraft).id, s.floats))
+  const fs = fuelSpec(airframeOf(s.aircraft, s.floats))
   const pct = Math.max(0, Math.min(100, s.fuelPct ?? 100)) / 100
   return fs.unusable + pct * (fs.capacity - fs.unusable)
 }
@@ -83,7 +84,7 @@ export function setupFuelMenu(s: Settings, onChange: () => void): void {
 export function refreshFuelMenu(s: Settings): void {
   const fuel = $<HTMLInputElement>('fuelPct')
   if (!fuel) return
-  const af = airframeById(aircraftById(s.aircraft).id, s.floats)
+  const af = airframeOf(s.aircraft, s.floats)
   const fs = fuelSpec(af)
   if (document.activeElement !== fuel) fuel.value = String(s.fuelPct ?? 100)
   const sel = $<HTMLSelectElement>('failures')
@@ -118,7 +119,7 @@ export function refreshFuelMenu(s: Settings): void {
 
 /** Texto del plan de vuelo para la fila del aparato: el combustible. */
 export function fuelPlanText(s: Settings): string {
-  const af = airframeById(aircraftById(s.aircraft).id, s.floats)
+  const af = airframeOf(s.aircraft, s.floats)
   return fuelSpec(af).none ? '' : t('plan.fuel', { l: Math.round(departureLitres(s)) })
 }
 

@@ -12,7 +12,7 @@
 //   pruebas: con ella el CG es el de la ficha y las pruebas dan lo mismo que antes.
 
 import { Vector3 } from 'three'
-import type { Airframe } from '../../families/gyro/sim/airframes.ts'
+import type { AirframeBase } from './airframe.ts'
 import type { EngineSpec } from './engines.ts'
 
 export interface FuelSpec {
@@ -70,7 +70,7 @@ export const FUEL: Record<string, FuelSpec> = {
 }
 
 /** Depósito del aparato (si no está en la tabla: el combustible de referencia de su ficha). */
-export function fuelSpec(af: Airframe): FuelSpec {
+export function fuelSpec(af: AirframeBase): FuelSpec {
   return FUEL[af.id] ?? { capacity: Math.max(1, af.fuelMass / AVGAS), unusable: 1, density: AVGAS, source: 'sin datos: el combustible de la ficha', est: true }
 }
 
@@ -275,7 +275,7 @@ export function cruiseFlowLph(eng: EngineSpec): number {
 }
 
 /** Litros utilizables con los que se enciende el aviso de reserva: unos 20 min de crucero. */
-export function reserveLitres(af: Airframe): number {
+export function reserveLitres(af: AirframeBase): number {
   const fs = fuelSpec(af)
   const usable = fs.capacity - fs.unusable
   return Math.max(1.5, Math.min(usable * 0.3, Math.round(cruiseFlowLph(af.engine) / 3)))

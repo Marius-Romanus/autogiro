@@ -17,4 +17,7 @@ export const GLIDER: Family = {
   id: 'glider',
   name: { es: 'Planeadores', en: 'Gliders' },
   aircraft: [],
+  airframe(aircraftId) {
+    throw new Error(`Todavía no hay fichas de planeadores: ${aircraftId}`)
+  },
 }

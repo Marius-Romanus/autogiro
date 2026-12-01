@@ -24,8 +24,8 @@
 // a 80 km/h), o que el aparato se hunda. Y deja apuntados los chapoteos para los efectos.
 
 import { Quaternion, Vector3 } from 'three'
-import type { Airframe } from '../../families/gyro/sim/airframes.ts'
-import type { CrashInfo } from '../../families/gyro/sim/autogyro.ts'
+import type { AirframeBase } from './airframe.ts'
+import type { CrashInfo } from './flight.ts'
 import { addStrings, partLabel, t } from '../i18n.ts'
 
 export const RHO_WATER = 1000
@@ -151,7 +151,7 @@ const _qInv = new Quaternion()
  * Casco por defecto de un autogiro de ruedas: góndola (esferas a lo largo de la quilla), ruedas,
  * cola y lo que sobresale por debajo; más los flotadores de la ficha si los lleva.
  */
-export function hullFor(af: Airframe): HullElement[] {
+export function hullFor(af: AirframeBase): HullElement[] {
   if (af.hull) return af.hull.map((h) => ({ ...h, p: h.p.clone(), cdA: h.cdA.clone() }))
   const out: HullElement[] = []
   const base = (o: Partial<HullElement> & Pick<HullElement, 'name' | 'kind' | 'p' | 'r'>): HullElement => ({
@@ -179,7 +179,7 @@ export function hullFor(af: Airframe): HullElement[] {
   const bellyY = bellies.length ? Math.min(...bellies.map((p) => p.y)) : wheelBottom + 0.3
   const halfW = sides.length ? Math.max(...sides.map((p) => Math.abs(p.z))) : 0.42
   // por detrás, hasta el motor (la hélice propulsora va justo detrás); en los tractores, hasta el mástil
-  const aftX = af.prop.x < af.cg.x ? af.prop.x + 0.35 : af.hub.x - 0.4
+  const aftX = af.prop.x < af.cg.x ? af.prop.x + 0.35 : (af.hub ?? af.cg).x - 0.4
   const rr = Math.max(0.25, Math.min(0.5, halfW))
   const len = Math.max(0.5, noseX - rr - (aftX + rr))
   const n = Math.max(2, Math.round(len / (1.35 * rr)) + 1)
@@ -363,7 +363,7 @@ export class Hydro {
   /** lo que está mojado en este paso */
   readonly wetPoints: WetPoint[] = []
 
-  setAirframe(af: Airframe): void {
+  setAirframe(af: AirframeBase): void {
     this.states = hullFor(af).map((e) => ({ e, wasWet: false, flooded: 0 }))
     this.reset()
   }

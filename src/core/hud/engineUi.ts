@@ -4,14 +4,14 @@
 
 import { locale, t } from '../i18n.ts'
 import type { Settings } from '../config.ts'
-import type { Autogyro } from '../../families/gyro/sim/autogyro.ts'
+import type { FlightModel } from '../sim/flight.ts'
 import { glideFor } from '../../families/gyro/sim/glideData.ts'
 import { cruiseFlowLph } from '../sim/fuel.ts'
 import type { GuideEmergency } from './Guide.ts'
 import { departureLitres } from '../menu/fuelMenu.ts'
 
 /** Al salir (spawn): planta en marcha con los fallos del menú y el combustible elegido. */
-export function applyPowerplantSettings(ac: Autogyro, s: Settings, refuel: boolean): void {
+export function applyPowerplantSettings(ac: FlightModel, s: Settings, refuel: boolean): void {
   const pp = ac.pp
   pp.enabled = true
   pp.setMode(s.failures ?? 'none', Boolean(s.failRandom))
@@ -23,7 +23,7 @@ export function applyPowerplantSettings(ac: Autogyro, s: Settings, refuel: boole
 }
 
 /** Cada fotograma: avisos que han salido (para el «toast») y el gas sujeto en el simulacro. */
-export function powerplantFrame(ac: Autogyro, input: { throttle: number }): string | null {
+export function powerplantFrame(ac: FlightModel, input: { throttle: number }): string | null {
   // el instructor sujeta el gas a ralentí: la palanca del gas no se mueve
   if (ac.pp.drill) input.throttle = 0
   let msg: string | null = null
@@ -36,7 +36,7 @@ export function powerplantFrame(ac: Autogyro, input: { throttle: number }): stri
 }
 
 /** Llave de contacto (tecla M o la llave del panel): devuelve el aviso que toca. */
-export function toggleEngine(ac: Autogyro): string {
+export function toggleEngine(ac: FlightModel): string {
   if (ac.engineOn) {
     ac.engineOn = false
     return t('toast.engineOff')
@@ -48,12 +48,12 @@ export function toggleEngine(ac: Autogyro): string {
 }
 
 /** Tecla F2: simulacro (o fallo real en el modo «Reales»). El aviso sale con los sucesos. */
-export function requestFailure(ac: Autogyro): void {
+export function requestFailure(ac: FlightModel): void {
   if (ac.pp.enabled) ac.pp.request(ac)
 }
 
 /** Lo que el HUD y el panel necesitan del combustible y de los fallos. */
-export function powerplantHud(ac: Autogyro): {
+export function powerplantHud(ac: FlightModel): {
   warnings: string[]
   cautions: string[]
   fuel?: number
@@ -77,7 +77,7 @@ export function powerplantHud(ac: Autogyro): {
 }
 
 /** Emergencia para la guía de pilotaje, con las cifras del aparato. */
-export function powerplantGuide(ac: Autogyro): GuideEmergency | null {
+export function powerplantGuide(ac: FlightModel): GuideEmergency | null {
   const kind = ac.pp.emergency(ac)
   if (!kind) return null
   const g = glideFor(ac.af)

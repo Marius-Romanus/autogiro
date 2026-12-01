@@ -16,9 +16,10 @@
 // por este registro; lo comprueba `npm run check-core` (tools/check-core.mjs), que lleva la lista de las
 // excepciones que quedan por quitar.
 
-import { registerAircraft, type AircraftSpec } from './aircraft/catalog.ts'
+import { aircraftById, registerAircraft, type AircraftSpec } from './aircraft/catalog.ts'
 import { registerLiveries, type Livery } from './aircraft/liveries.ts'
 import { getLang } from './i18n.ts'
+import type { AirframeBase } from './sim/airframe.ts'
 
 /** Identificador de cada familia: es también el nombre de su carpeta en src/families y en public/models. */
 export type FamilyId = 'gyro' | 'glider' | 'ultralight'
@@ -32,6 +33,8 @@ export interface Family {
   aircraft: AircraftSpec[]
   /** colores de catálogo por aparato (los que no tienen lista no llevan selector) */
   liveries?: Record<string, Livery[]>
+  /** ficha de uno de sus aparatos (pesos, motor, tren…), con su juego de flotadores si se pide */
+  airframe(aircraftId: string, floats: boolean): AirframeBase
 }
 
 const FAMILIES = new Map<FamilyId, Family>()
@@ -51,6 +54,12 @@ export function families(): Family[] {
 
 export function familyById(id: FamilyId): Family | undefined {
   return FAMILIES.get(id)
+}
+
+/** Ficha de un aparato del catálogo (la del genérico si el `id` no existe), de la familia que sea. */
+export function airframeOf(aircraftId: string, floats = false): AirframeBase {
+  const a = aircraftById(aircraftId)
+  return FAMILIES.get(a.family)!.airframe(a.id, floats)
 }
 
 export function familyName(f: Family): string {

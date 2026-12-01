@@ -10,7 +10,7 @@
 import { t } from '../../i18n.ts'
 import type { HudData } from '../../hud/Hud.ts'
 import type { TachSpec } from '../../sim/engines.ts'
-import type { AsiSpec } from '../../../families/gyro/sim/airframes.ts'
+import type { AsiSpec } from '../../sim/airframe.ts'
 
 /** Hueco del panel: tipo, centro (u a la derecha del piloto, v hacia arriba; m) y tamaño (d, o w × h). */
 export interface Slot {

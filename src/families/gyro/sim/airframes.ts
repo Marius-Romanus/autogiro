@@ -17,38 +17,19 @@ import type { WreckZones } from '../../../core/sim/wreck/parts.ts'
 import type { CspPropSpec, SlowedRotorSpec, WingSpec } from './compound.ts'
 import type { FloatSpec, HullElement } from '../../../core/sim/hydro.ts'
 import { withFloats } from './floatKit.ts'
+import type { AirframeBase, CrashPoint } from '../../../core/sim/airframe.ts'
 
-/** masa del piloto y del pasajero, equipados (kg) */
-export const PILOT_MASS = 85
-export const PASSENGER_MASS = 83
+// lo común a cualquier aparato vive en el núcleo; se reexporta para quien ya lo tomaba de aquí
+export { PASSENGER_MASS, PILOT_MASS } from '../../../core/sim/airframe.ts'
+export type { AsiSpec, CrashPoint, RetractGearSpec, SprayerSpec } from '../../../core/sim/airframe.ts'
 
-export interface CrashPoint {
-  /** nombre de la pieza (se muestra en el parte de accidente) */
-  name: string
-  p: Vector3
-}
-
-export interface Airframe {
-  id: string
+/**
+ * Ficha de un autogiro: la base común (src/core/sim/airframe.ts: pesos, motor, hélice, tren, cola,
+ * flotadores…) más lo que es propio del autogiro (rotor, cabeza, reglajes de la cola).
+ */
+export interface Airframe extends AirframeBase {
   hub: Vector3
   headPivot: Vector3
-  prop: Vector3
-  propRadius: number
-  /** centro de gravedad */
-  cg: Vector3
-  /**
-   * Puntos de contacto de las ruedas con el suelo (en los triciclo, y = −1.05). Un
-   * aparato lleva rueda de morro (triciclo) o rueda de cola (el Cierva C.30A).
-   */
-  noseWheel?: Vector3
-  tailWheel?: Vector3
-  mainL: Vector3
-  mainR: Vector3
-  /** punto más bajo de la cola (patín; en los de rueda de cola, lo que toca si se aplasta) */
-  tail: Vector3
-  /** centro aerodinámico (25 % de la cuerda media) y superficie en planta del estabilizador */
-  stab: Vector3
-  stabArea: number
   /**
    * Pendiente de sustentación (1/rad) y coeficiente de fuerza normal con el aire de
    * frente a la placa (90°). Dependen del alargamiento y de las placas o derivas de
@@ -56,9 +37,6 @@ export interface Airframe {
    */
   stabSlope: number
   stabCd90: number
-  /** centro aerodinámico y superficie vertical total (derivas + timón) */
-  fin: Vector3
-  finArea: number
   /**
    * Recorrido de la cabeza del rotor en cabeceo (grados hacia atrás respecto al
    * fuselaje): con la palanca centrada, y cuánto se suma a fondo atrás / se resta
@@ -70,20 +48,10 @@ export interface Airframe {
    */
   head: { base: number; aft: number; fwd: number }
   /**
-   * masa en vacío (kg, con aceite y refrigerante) y combustible de referencia (kg): el que llevan los
-   * bancos de pruebas y con el que vale el CG de la ficha. En el juego se sale con el del menú;
-   * capacidad, consumo y dónde va el depósito: sim/fuel.ts
-   */
-  emptyMass: number
-  fuelMass: number
-  /** masa máxima al despegue (kg) */
-  mtow: number
-  /**
    * Resistencia de la célula (góndola, pilotos, mástil, cabeza y tren): superficie
    * equivalente de placa plana (m²). El rotor y la cola se calculan aparte.
    */
   cdA: number
-  engine: EngineSpec
   /**
    * Rotor: radio, cuerda e inercia de cada aparato; perfil, paso de pala y topes son
    * los de `DEFAULT_ROTOR`. Las vueltas en vuelo salen solas del peso y de la
@@ -97,8 +65,6 @@ export interface Airframe {
    * un motor más potente o un aparato más rápido no se pasen de vueltas.
    */
   propPitch: number
-  /** puntos de la célula que no deben tocar el suelo */
-  crashPoints: CrashPoint[]
 
   // ---- Lo que sigue es opcional: sin ello vale lo de los autogiros actuales (genérico y ELA) ----
   /**
@@ -107,9 +73,6 @@ export interface Airframe {
    * CP0 = P/ρn³D⁵) y avances J = V/nD de empuje nulo y de potencia absorbida nula.
    */
   propCoef?: PropCoef
-  /** palas de la hélice (3) y sentido de giro visto desde atrás (1 horario, −1 antihorario) */
-  propBlades?: number
-  propSpin?: 1 | -1
   /**
    * Prerrotador: régimen mínimo del motor para embragarlo, vueltas de rotor por vuelta
    * del motor, tope de vueltas del rotor y par máximo en el eje del rotor (N·m).
@@ -139,16 +102,12 @@ export interface Airframe {
    * y dónde actúan esas fuerzas respecto al CG (m, ejes cuerpo).
    */
   body?: { vertCdA: number; vertCP: Vector3; sideCdA: number; sideCP: Vector3 }
-  /** rueda de cola: grados de giro con los pedales a fondo (0 = loca) */
-  tailWheelSteer?: number
   /** el apoyo de cola (`tailWheel`) es un patín (Cierva C.19): no rueda, roza en todas direcciones */
   tailSkid?: boolean
   /** rigidez y amortiguación del tren respecto a las de los autogiros actuales (~480 kg) */
   gearScale?: number
   /** lo mismo para la rueda de morro (1 si falta) */
   noseGearScale?: number
-  /** radio de las ruedas principales (para que giren a la velocidad del suelo) */
-  wheelRadius?: number
   /**
    * La palanca cuelga de la cabeza del rotor y se mueve con ella (mando directo del
    * Cierva) en vez de salir del suelo de la cabina.
@@ -168,8 +127,6 @@ export interface Airframe {
    * ala (`wing`), la profundidad (`elevator`) y el timón, que apenas sirven a poca velocidad.
    */
   headFixed?: boolean
-  /** zonas del modelo 3D para el despiece de los accidentes (si no, las del genérico) */
-  wreck?: WreckZones
   /** false: sin timón (el Cierva C.30A): los pedales solo mueven la rueda de cola */
   rudder?: boolean
   /**
@@ -191,14 +148,6 @@ export interface Airframe {
    * actuales, 0,35° para el par motor; el Cierva la ajustaba en vuelo con muelles de compensación.
    */
   rollTrim?: number
-  /** plazas (2 si falta): un monoplaza no admite pasajero */
-  seats?: number
-  /**
-   * Asientos lado a lado: posición lateral del piloto y del acompañante (m, + a la derecha). El
-   * peso de cada uno desplaza el centro de gravedad hacia su lado: volando solo, el aparato
-   * cuelga algo ladeado y pide palanca (o compensador) al lado contrario.
-   */
-  seatZ?: { pilot: number; passenger: number }
   /** incidencia del estabilizador respecto al fuselaje (°, + borde de ataque arriba); −1,5 si falta */
   stabIncidence?: number
   /**
@@ -213,41 +162,6 @@ export interface Airframe {
    * (Sigilo) aguanta bastante más en maniobras bruscas.
    */
   flapToughness?: number
-  /** escala del velocímetro (km/h) si el aparato pasa de la normal (0-200: arco verde 45-150, amarillo hasta 180) */
-  asi?: AsiSpec
-  /**
-   * Equipo de fumigación (Gyro Tractor): tolva y barras. Las boquillas son los nodos `spray_NN` del
-   * modelo; la tecla U abre y cierra el paso (src/families/gyro/fx/SprayFx.ts) y el producto que sale aligera el aparato.
-   */
-  sprayer?: SprayerSpec
-  /**
-   * Flotadores (hidroautogiro): cascos estancos que flotan, planean a velocidad y llevan timón de agua
-   * en la popa (sim/hydro.ts). Sin ellos, en el agua solo flotan un rato la góndola y los neumáticos.
-   */
-  floats?: FloatSpec[]
-  /** casco para el agua hecho a mano (si falta, `hullFor` lo saca de los puntos de la célula) */
-  hull?: HullElement[]
-  /**
-   * Hidroautogiro sin ruedas: los apoyos de la ficha (`mainL`, `mainR`, `noseWheel`) son las quillas de
-   * los flotadores. En tierra no ruedan: patinan (y en el agua ni tocan el fondo).
-   */
-  keelGear?: boolean
-  /** más quillas (proas y popas de los flotadores) que apoyan si el tren no lo hace */
-  keels?: Vector3[]
-  /**
-   * Tren anfibio (flotadores con ruedas, `floatKit.ts`): los apoyos de la ficha son las ruedas bajadas;
-   * al recogerlas suben `retract` metros dentro del flotador. `wheels`: apoyo de cada rueda (para el
-   * agua, si se amariza con ellas fuera) y su radio.
-   */
-  amphib?: { retract: number; wheels: Vector3[]; radius: number; noses?: Vector3[] }
-  /**
-   * Tren retráctil (Sigilo): la tecla del tren (T) lo sube o lo baja en `time` s. Recogido, las ruedas no
-   * tocan (se toma sobre la panza: sus puntos de choque) y la célula pierde `dragSave` m² de resistencia.
-   * `parts`: nodos del modelo que giran al recogerlo (patas con su rueda, compuertas): eje en ejes del
-   * modelo (x adelante, y arriba, z derecha) y grados de abajo/abierto a recogido/cerrado; `late` = la
-   * compuerta se cierra al final, cuando la pata ya está dentro (y se abre la primera al bajarlo).
-   */
-  retractGear?: RetractGearSpec
 
   // ---- Autogiro compuesto de rotor frenado (Carter PAV): `compound.ts` ----
   /** ala con alerones (fuerzas en el centro aerodinámico de cada franja) */
@@ -271,34 +185,6 @@ export interface Airframe {
    * automático y salto. Avisos y accidente de bajas vueltas referidos a la ley de vueltas.
    */
   slowedRotor?: SlowedRotorSpec
-}
-
-export interface RetractGearSpec {
-  time: number
-  lift: number
-  dragSave: number
-  parts: { node: string; axis: [number, number, number]; angle: number; late?: boolean }[]
-}
-
-/** Escala del velocímetro: fondo, marca grande cada `step` y pequeña cada `minor`, arcos de color (km/h). */
-export interface AsiSpec {
-  max: number
-  step: number
-  minor: number
-  green: [number, number]
-  yellow: [number, number]
-  red: number
-}
-
-export interface SprayerSpec {
-  /** capacidad de la tolva (l) y lo que se carga al salir (l: hasta el peso máximo) */
-  hopper: number
-  load: number
-  /** densidad del caldo (kg/l) */
-  density: number
-  /** dosis (l/ha) y anchura de pasada (m): el caudal sigue a la velocidad respecto al suelo */
-  rate: number
-  swath: number
 }
 
 export interface PropCoef {

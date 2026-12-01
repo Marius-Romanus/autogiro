@@ -17,4 +17,7 @@ export const ULTRALIGHT: Family = {
   id: 'ultralight',
   name: { es: 'Ultraligeros', en: 'Ultralights' },
   aircraft: [],
+  airframe(aircraftId) {
+    throw new Error(`Todavía no hay fichas de ultraligeros: ${aircraftId}`)
+  },
 }

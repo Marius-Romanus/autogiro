@@ -21,8 +21,8 @@
 // En los bancos de pruebas va apagado (`enabled = false`): el depósito no baja ni falla nada, y el
 // modelo de vuelo da lo mismo que sin esta planta (factor de potencia 1, gas el del piloto).
 
-import type { Airframe } from '../../families/gyro/sim/airframes.ts'
-import type { Autogyro, Environment } from '../../families/gyro/sim/autogyro.ts'
+import type { AirframeBase } from './airframe.ts'
+import type { Environment, FlightModel } from './flight.ts'
 import { cruiseFlowLph, engineFuel, fuelFlowLph, fuelSpec, reserveLitres, type EngineFuel, type FuelSpec } from './fuel.ts'
 import { icingBand, ICE_RATES, isaTempC } from './icing.ts'
 import './powerplantText.ts'
@@ -52,7 +52,7 @@ export class Powerplant {
   mode: FailureMode = 'none'
   /** llegan solos, en un momento al azar del vuelo */
   random = false
-  af!: Airframe
+  af!: AirframeBase
   spec!: FuelSpec
   ef!: EngineFuel
   /** combustible a bordo (kg, con el no utilizable) */
@@ -95,7 +95,7 @@ export class Powerplant {
   rng: () => number = Math.random
 
   /** Aparato nuevo: depósito con la carga de referencia de la ficha y nada roto. */
-  setAirframe(af: Airframe): void {
+  setAirframe(af: AirframeBase): void {
     this.af = af
     this.spec = fuelSpec(af)
     this.ef = engineFuel(af.engine)
@@ -203,7 +203,7 @@ export class Powerplant {
    * Tecla de fallos (F2): termina el simulacro en curso; si no hay, empieza uno o, en el modo de
    * fallos reales, provoca uno. Devuelve false si no hace nada.
    */
-  request(ac: Autogyro): boolean {
+  request(ac: FlightModel): boolean {
     if (this.drill) {
       this.endDrill()
       return true
@@ -225,7 +225,7 @@ export class Powerplant {
   }
 
   /** Fallo real ya (`kind`, o uno al azar con lo que suele romperse en ese motor). */
-  trigger(ac: Autogyro, kind?: FailureKind): void {
+  trigger(ac: FlightModel, kind?: FailureKind): void {
     const ef = this.ef
     if (!kind) {
       const w: [FailureKind, number][] = ef.twoStroke
@@ -270,12 +270,12 @@ export class Powerplant {
     }
   }
 
-  private kill(ac: Autogyro, cause: DeadCause): void {
+  private kill(ac: FlightModel, cause: DeadCause): void {
     this.dead = cause
     ac.engineOn = false
   }
 
-  step(dt: number, ac: Autogyro, env: Environment): void {
+  step(dt: number, ac: FlightModel, env: Environment): void {
     if (!this.enabled) return
     const ef = this.ef
     const running = ac.engineOn
@@ -411,7 +411,7 @@ export class Powerplant {
   }
 
   /** Lo que se ve en el HUD: avisos rojos y precauciones ámbar (claves de texto). */
-  status(ac: Autogyro): { warnings: string[]; cautions: string[] } {
+  status(ac: FlightModel): { warnings: string[]; cautions: string[] } {
     const warnings: string[] = []
     const cautions: string[] = []
     if (!this.enabled) return { warnings, cautions }
@@ -434,7 +434,7 @@ export class Powerplant {
   }
 
   /** Emergencia para la guía: qué pasa con el motor (null si nada). */
-  emergency(ac: Autogyro): 'drill' | 'out' | 'power' | 'oil' | 'fuel' | null {
+  emergency(ac: FlightModel): 'drill' | 'out' | 'power' | 'oil' | 'fuel' | null {
     if (!this.enabled) return null
     if (this.drill) return 'drill'
     if (this.dead || (!ac.engineOn && this.failure)) return 'out'

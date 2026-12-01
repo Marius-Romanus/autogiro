@@ -2,7 +2,7 @@
 
 import { t } from '../i18n.ts'
 import type { TachSpec } from '../sim/engines.ts'
-import type { AsiSpec } from '../../families/gyro/sim/airframes.ts'
+import type { AsiSpec } from '../sim/airframe.ts'
 
 export interface HudData {
   iasKmh: number
