@@ -9,11 +9,11 @@
 // El albedo se lee del búfer de entrada del pase (`inputBuffer`), que aún es el
 // render sin iluminar; los píxeles con alfa 0 (ya iluminados) y el cielo no se tocan.
 
-import { Uniform, Vector2, Vector3, type PerspectiveCamera } from 'three'
+import { Uniform, Vector2, Vector3, Vector4, type PerspectiveCamera } from 'three'
 import { Effect, EffectAttribute } from 'postprocessing'
 
 const fragment = /* glsl */ `
-uniform vec2 llProj;                  // 1/P[0][0], 1/P[1][1]
+uniform vec4 llProj;                  // 1/P[0][0], 1/P[1][1], P[2][0], P[2][1] (ojos del visor: proyección descentrada)
 uniform vec3 llPos[MAX_BEAMS];        // focos en espacio de vista
 uniform vec3 llDir[MAX_BEAMS];        // ejes de los haces en espacio de vista
 uniform float llIntensity[MAX_BEAMS]; // candelas en unidades de escena
@@ -25,7 +25,7 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
   // (sin "return" antes de las derivadas: se enmascara al final)
   float w = -perspectiveDepthToViewZ(min(depth, 0.99999994), cameraNear, cameraFar);
   vec2 ndc = uv * 2.0 - 1.0;
-  vec3 p = vec3(ndc.x * w * llProj.x, ndc.y * w * llProj.y, -w);
+  vec3 p = vec3((ndc.x + llProj.z) * w * llProj.x, (ndc.y + llProj.w) * w * llProj.y, -w);
   // Normal de la geometría a partir de la posición reconstruida. La luz llega muy
   // rasante (el foco va a medio metro del suelo): con la normal plana "hacia arriba"
   // que se usa sin pase de normales, una pista que sube un poco quedaba a oscuras a 45 m.
@@ -80,7 +80,7 @@ export class LandingLightEffect extends Effect {
       attributes: EffectAttribute.DEPTH,
       defines: new Map([['MAX_BEAMS', String(MAX_BEAMS)]]),
       uniforms: new Map<string, Uniform>([
-        ['llProj', new Uniform(new Vector2())],
+        ['llProj', new Uniform(new Vector4())],
         ['llPos', new Uniform(Array.from({ length: MAX_BEAMS }, () => new Vector3()))],
         ['llDir', new Uniform(Array.from({ length: MAX_BEAMS }, () => new Vector3()))],
         ['llIntensity', new Uniform(new Array<number>(MAX_BEAMS).fill(0))],
@@ -120,6 +120,6 @@ export class LandingLightEffect extends Effect {
     u.get('llCount')!.value = n
     if (!n) return
     const e = cam.projectionMatrix.elements
-    ;(u.get('llProj')!.value as Vector2).set(1 / e[0], 1 / e[5])
+    ;(u.get('llProj')!.value as Vector4).set(1 / e[0], 1 / e[5], e[8], e[9])
   }
 }

@@ -195,11 +195,34 @@ export class AircraftLights {
   }
 
   detach(): void {
+    this.holdSpot(null)
     this.points.removeFromParent()
     this.spot.removeFromParent()
     this.spot.target.removeFromParent()
     this.lamps = []
     this.hasLanding = false
+  }
+
+  /** dónde colgaba el foco antes de holdSpot (el modelo) */
+  private spotHome: Object3D | null = null
+
+  /**
+   * Mientras el modelo está oculto (restos de un accidente): el foco, apagado, cuelga de `holder`
+   * (algo que sigue visible) para seguir contando como luz de la escena; three no cuenta las luces
+   * de un padre oculto, y al desaparecer recompilaba todos los materiales iluminados de golpe
+   * (1,6 s parado al estrellarse). `null` lo devuelve al modelo.
+   */
+  holdSpot(holder: Object3D | null): void {
+    if (holder) {
+      if (this.spotHome || !this.spot.parent) return
+      this.spotHome = this.spot.parent
+      holder.attach(this.spot)
+      holder.attach(this.spot.target)
+    } else if (this.spotHome) {
+      this.spotHome.attach(this.spot)
+      this.spotHome.attach(this.spot.target)
+      this.spotHome = null
+    }
   }
 
   /**
@@ -219,7 +242,7 @@ export class AircraftLights {
     const night = BEAM.groundCandela / ex
     const amb = viewerLight.illuminance
     const k = amb >= 0 ? adaptation(amb * LUX_PER_UNIT, night / p) : 1 - smoothstep(-0.1, 0.05, sunY)
-    this.spot.intensity = on ? geo(p, BEAM.candela / ex, k) : 0
+    this.spot.intensity = on && !this.spotHome ? geo(p, BEAM.candela / ex, k) : 0
     const b = this.beam
     b.intensity = on && shown(this.points.parent) ? geo(p, night, k) : 0
     // compresión siempre con la rodilla de noche: con el foco físico (de día) no llega a

@@ -7,12 +7,12 @@
 // cámara. No afecta al aparato (alfa = 0) ni al cielo, y cada octava se apaga
 // cuando sería más pequeña que un píxel, para que no parpadee.
 
-import { Matrix4, Uniform, Vector2, Vector3, type PerspectiveCamera } from 'three'
+import { Matrix4, Uniform, Vector3, Vector4, type PerspectiveCamera } from 'three'
 import { Effect, EffectAttribute } from 'postprocessing'
 
 const fragment = /* glsl */ `
 uniform mat4 detailInverseView;
-uniform vec2 detailProj;      // 1/P[0][0], 1/P[1][1]
+uniform vec4 detailProj;      // 1/P[0][0], 1/P[1][1], P[2][0], P[2][1] (ojos del visor: proyección descentrada)
 uniform vec3 detailOrigin;    // ancla del patrón (se mueve al re-centrar el mundo)
 uniform float detailStrength;
 
@@ -40,7 +40,7 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
   // cielo, aparato (alfa = 0) o demasiado lejos: sin efecto
   float valid = step(depth, 1.0 - 1e-7) * step(0.002, inputColor.a) * step(w, 260.0);
   vec2 ndc = uv * 2.0 - 1.0;
-  vec3 viewPos = vec3(ndc.x * w * detailProj.x, ndc.y * w * detailProj.y, -w);
+  vec3 viewPos = vec3((ndc.x + detailProj.z) * w * detailProj.x, (ndc.y + detailProj.w) * w * detailProj.y, -w);
   vec3 world = (detailInverseView * vec4(viewPos, 1.0)).xyz - detailOrigin;
   vec2 p = world.xz;
   // tamaño de un píxel sobre el suelo (para apagar octavas demasiado finas)
@@ -70,7 +70,7 @@ export class GroundDetailEffect extends Effect {
       attributes: EffectAttribute.DEPTH,
       uniforms: new Map<string, Uniform>([
         ['detailInverseView', new Uniform(new Matrix4())],
-        ['detailProj', new Uniform(new Vector2())],
+        ['detailProj', new Uniform(new Vector4())],
         ['detailOrigin', new Uniform(new Vector3())],
         ['detailStrength', new Uniform(strength)],
       ]),
@@ -92,7 +92,7 @@ export class GroundDetailEffect extends Effect {
     const u = this.uniforms
     ;(u.get('detailInverseView')!.value as Matrix4).copy(cam.matrixWorld)
     const e = cam.projectionMatrix.elements
-    ;(u.get('detailProj')!.value as Vector2).set(1 / e[0], 1 / e[5])
+    ;(u.get('detailProj')!.value as Vector4).set(1 / e[0], 1 / e[5], e[8], e[9])
     // mantener el ancla cerca (el patrón es periódico cada 1024 m)
     const o = u.get('detailOrigin')!.value as Vector3
     const P = 1024

@@ -233,6 +233,7 @@ dependencies = [
  "tokio",
  "webkit2gtk",
  "windows",
+ "windows-registry",
 ]
 
 [[package]]

@@ -1,10 +1,10 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "game",
-  "description": "La página del juego (servida por la propia app en localhost) solo puede poner y quitar la pantalla completa de su ventana.",
+  "description": "La página del juego (servida por la propia app en localhost) solo puede poner y quitar la pantalla completa de su ventana y elegir el programa del visor de realidad virtual (que reinicia la app).",
   "windows": ["main"],
   "remote": {
     "urls": ["http://localhost:*"]
   },
-  "permissions": ["core:window:allow-is-fullscreen", "core:window:allow-set-fullscreen"]
+  "permissions": ["core:window:allow-is-fullscreen", "core:window:allow-set-fullscreen", "allow-xr-runtime"]
 }

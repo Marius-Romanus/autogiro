@@ -99,6 +99,8 @@ const BASE = new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), -Math.PI / 
 const BLINK = 0.22
 /** margen del campo de la cámara de la cabeza sobre el de los ojos (tangente) */
 const HEAD_MARGIN = 0.07
+/** sin visor, cada cuánto se vuelve a preguntar (ms) */
+const RETRY_MS = 4000
 
 const _v = new Vector3()
 const _v2 = new Vector3()
@@ -119,6 +121,9 @@ export class Vr {
   private readonly host: VrHost
   private clouds: CloudsStereo | null = null
   private entering = false
+  // detección
+  private listening = false
+  private retry = 0
   // bucle
   private token = 0
   private pending: ((t: number) => void) | null = null
@@ -143,9 +148,6 @@ export class Vr {
   constructor(host: VrHost) {
     this.host = host
     this.panel.enabled = this.prefs.panel
-    navigator.xr?.addEventListener?.('devicechange', () => {
-      if (this.prefs.on && !this.device) void this.probe()
-    })
   }
 
   get active(): boolean {
@@ -168,22 +170,43 @@ export class Vr {
   /**
    * Pregunta al navegador si puede abrir una sesión `immersive-vr`. Solo se llama cuando el
    * jugador ha activado la realidad virtual: con SteamVR u otro runtime de OpenXR instalado, la
-   * pregunta puede despertarlo, y eso no debe pasar en cada arranque a quien no usa visor.
+   * pregunta puede despertarlo, y eso no debe pasar en cada arranque a quien no usa visor (por eso
+   * tampoco se escucha `devicechange` hasta entonces: escucharlo ya arranca el runtime).
+   * Sin visor se vuelve a preguntar cada pocos segundos, sin enseñar «Buscando…»: unas Quest por
+   * Air Link aparecen y desaparecen al ponérselas o al dormirse.
    */
-  async probe(): Promise<VrSupport> {
+  async probe(quiet = false): Promise<VrSupport> {
+    clearTimeout(this.retry)
     const xr = navigator.xr
     if (!xr || !window.isSecureContext) this.support = 'none'
     else {
-      this.support = 'checking'
-      this.onChange?.()
-      try {
-        this.support = (await xr.isSessionSupported('immersive-vr')) ? 'yes' : 'no'
-      } catch {
-        this.support = 'no'
+      if (!this.listening) {
+        this.listening = true
+        xr.addEventListener?.('devicechange', () => {
+          if (this.prefs.on && !this.device) void this.probe(true)
+        })
       }
+      if (!quiet) {
+        this.support = 'checking'
+        this.onChange?.()
+      }
+      let ok = false
+      try {
+        ok = await xr.isSessionSupported('immersive-vr')
+      } catch {
+        /* sin runtime */
+      }
+      this.support = ok ? 'yes' : 'no'
     }
+    if (this.support === 'no' && this.prefs.on) this.retry = window.setTimeout(() => this.reprobe(), RETRY_MS)
     this.onChange?.()
     return this.support
+  }
+
+  private reprobe(): void {
+    if (!this.prefs.on || this.device || this.support !== 'no') return
+    if (document.visibilityState === 'visible') void this.probe(true)
+    else this.retry = window.setTimeout(() => this.reprobe(), RETRY_MS)
   }
 
   // ---- sesión ----
@@ -215,7 +238,9 @@ export class Vr {
       return true
     } catch (e) {
       console.warn('VR:', e)
-      this.host.toast(t('vr.failed'), 5)
+      this.host.toast(t('vr.failed'), 6)
+      // (el visor puede haberse ido: Air Link cortado, gafas dormidas)
+      if (kind === 'xr') void this.probe(true)
       return false
     } finally {
       this.entering = false

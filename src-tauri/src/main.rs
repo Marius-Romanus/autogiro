@@ -18,6 +18,7 @@ mod rooms;
 mod tejados;
 mod server;
 mod updates;
+mod xr;
 
 use std::path::PathBuf;
 
@@ -80,6 +81,8 @@ fn main() {
         }))
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
+        // Ajustes › Realidad virtual: otro programa del visor (xr.rs)
+        .invoke_handler(tauri::generate_handler![xr::xr_runtime])
         .setup(|app| {
             // versión nueva en GitHub → lo pregunta (updates.rs); también si el juego no arranca
             updates::check_in_background(app.handle().clone());
@@ -121,6 +124,8 @@ fn game_window(app: &App, port: u16) -> Result<(), Box<dyn std::error::Error>> {
         "port": port,
         "lan": server::lan_ip(),
         "os": std::env::consts::OS,
+        // runtime de OpenXR para el visor (antes de crear WebView2: puede poner XR_RUNTIME_JSON)
+        "xr": xr::setup(app.handle()),
     });
     let init = format!("window.__AUTOGIRO_APP__ = Object.freeze({info});\n{PAGE_JS}");
 
@@ -158,6 +163,7 @@ fn game_window(app: &App, port: u16) -> Result<(), Box<dyn std::error::Error>> {
         // envía mientras mantiene el PTT. Sin esto WebKitGTK lo deniega siempre y WebView2 saca su
         // propio aviso. Lo demás (cámara, ubicación…), lo que haga el motor por defecto.
         // (No se mira `webview.url()` aquí: se llama desde el hilo principal en mitad del evento.)
+        // (La realidad virtual no pasa por aquí: WebView2 abre la sesión WebXR sin pedir permiso.)
         .on_permission_request(|_, kind| match kind {
             PermissionKind::Microphone => PermissionResponse::Allow,
             _ => PermissionResponse::Default,

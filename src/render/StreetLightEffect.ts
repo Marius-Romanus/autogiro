@@ -10,21 +10,21 @@
 // la función de la luminaria están en nightLights.ts: las fachadas de los edificios (que ya salen
 // iluminadas, alfa 0) usan las mismas en su sombreador.
 
-import { DataTexture, Matrix4, Uniform, Vector2, type PerspectiveCamera } from 'three'
+import { DataTexture, Matrix4, Uniform, Vector2, Vector4, type PerspectiveCamera } from 'three'
 import { Effect, EffectAttribute } from 'postprocessing'
 import { LAMP_RADIUS, LAMP_TEX_W, floatTex, lampGridUniforms, streetLampGLSL } from './nightLights.ts'
 
 export { LAMP_RADIUS, LAMP_TEX_W }
 
 const fragment = /* glsl */ `
-uniform vec2 slProj;          // 1/P[0][0], 1/P[1][1]
+uniform vec4 slProj;          // 1/P[0][0], 1/P[1][1], P[2][0], P[2][1] (ojos del visor: proyección descentrada)
 uniform mat4 slViewToWorld;   // matriz de la cámara
 ${streetLampGLSL}
 
 void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth, out vec4 outputColor) {
   float w = -perspectiveDepthToViewZ(min(depth, 0.99999994), cameraNear, cameraFar);
   vec2 ndc = uv * 2.0 - 1.0;
-  vec3 p = vec3(ndc.x * w * slProj.x, ndc.y * w * slProj.y, -w);
+  vec3 p = vec3((ndc.x + slProj.z) * w * slProj.x, (ndc.y + slProj.w) * w * slProj.y, -w);
   vec3 n = cross(dFdx(p), dFdy(p));
   float nl = length(n);
   n = nl > 1e-12 ? n / nl : vec3(0.0, 1.0, 0.0);
@@ -50,7 +50,7 @@ export class StreetLightEffect extends Effect {
     super('StreetLightEffect', fragment, {
       attributes: EffectAttribute.DEPTH,
       uniforms: new Map<string, Uniform>([
-        ['slProj', new Uniform(new Vector2())],
+        ['slProj', new Uniform(new Vector4())],
         ['slViewToWorld', new Uniform(new Matrix4())],
         ...(Object.entries(lampGridUniforms) as [string, Uniform][]),
       ]),
@@ -91,7 +91,7 @@ export class StreetLightEffect extends Effect {
     if (this.on <= 0) return
     const cam = this.camera
     const e = cam.projectionMatrix.elements
-    ;(u.get('slProj')!.value as Vector2).set(1 / e[0], 1 / e[5])
+    ;(u.get('slProj')!.value as Vector4).set(1 / e[0], 1 / e[5], e[8], e[9])
     ;(u.get('slViewToWorld')!.value as Matrix4).copy(cam.matrixWorld)
   }
 }

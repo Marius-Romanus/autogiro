@@ -38,6 +38,8 @@ windows = { version = "0.62", features = [
   "Win32_Devices_HumanInterfaceDevice",
   "Win32_Devices_DeviceAndDriverInstallation",
 ] }
+# runtime de OpenXR activo e instalados (src/xr.rs); la misma versión que ya trae Tauri
+windows-registry = "0.6"
 
 # ajustes de WebKitGTK en Linux (src/main.rs, mod linux); la misma versión que usa wry
 [target.'cfg(target_os = "linux")'.dependencies]

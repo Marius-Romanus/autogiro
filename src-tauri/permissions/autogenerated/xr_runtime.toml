@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-xr-runtime"
+description = "Enables the xr_runtime command without any pre-configured scope."
+commands.allow = ["xr_runtime"]
+
+[[permission]]
+identifier = "deny-xr-runtime"
+description = "Denies the xr_runtime command without any pre-configured scope."
+commands.deny = ["xr_runtime"]

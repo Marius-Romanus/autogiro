@@ -4,7 +4,7 @@
 // escenario como colisionadores, y cada fotograma sincroniza piezas, efectos,
 // sonido y el estado del aparato (para cámara, sonido de motor/rotor y sombras).
 
-import { Box3, Color, Matrix4, Mesh, Quaternion, Raycaster, Sphere, Vector3, type BufferGeometry, type Camera, type DirectionalLight, type LightProbe, type Object3D, type WebGLRenderer, type Scene } from 'three'
+import { Box3, Color, Matrix4, Mesh, Quaternion, Raycaster, Sphere, Vector3, type BufferGeometry, type Camera, type DirectionalLight, type LightProbe, type Object3D, WebGLRenderTarget, type WebGLRenderer, type Scene } from 'three'
 import type { Autogyro, CrashInfo } from '../sim/autogyro.ts'
 import { propCoeffs } from '../sim/airframes.ts'
 import { CG } from '../sim/autogyro.ts'
@@ -149,15 +149,34 @@ export class CrashSystem {
       const t0 = performance.now()
       this.model.prepare(view)
       console.info(`Despiece del modelo para accidentes: ${(performance.now() - t0).toFixed(0)} ms`)
+      // y los programas de las piezas (otra variante que la del aparato entero), sin parar el juego
+      if (renderer && camera) this.warmUp(renderer, camera, this.model.warmUpObjects())
     }
     // compila de antemano los programas de los efectos (en una gráfica integrada
     // compilar en el momento del choque da un tirón)
     if (!this.warmed && renderer && camera) {
       this.warmed = true
-      void renderer.compileAsync(this.fx.root, camera, this.scene as Scene).catch(() => {})
+      this.warmUp(renderer, camera, this.fx.root)
     }
   }
   private warmed = false
+  private warmTarget: WebGLRenderTarget | null = null
+
+  /**
+   * Compila los programas de `obj` en segundo plano. Con un búfer intermedio puesto, como cuando de
+   * verdad se dibujan (la escena va a los búferes del compositor): sin destino three los compila
+   * para la pantalla (salida sRGB), que es otra variante, y al estrellarse se volvían a compilar.
+   */
+  private warmUp(renderer: WebGLRenderer, camera: Camera, obj: Object3D): void {
+    const prev = renderer.getRenderTarget()
+    renderer.setRenderTarget((this.warmTarget ??= new WebGLRenderTarget(1, 1)))
+    try {
+      // (compileAsync elige las variantes al llamarlo; solo espera la compilación después)
+      void renderer.compileAsync(obj, camera, this.scene as Scene).catch(() => {})
+    } finally {
+      renderer.setRenderTarget(prev)
+    }
+  }
 
   // ---------------------------------------------------------------------------
   // Obstáculos al vuelo: palas, morro y cola contra edificios/árboles

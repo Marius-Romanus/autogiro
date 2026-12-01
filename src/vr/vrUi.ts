@@ -1,6 +1,7 @@
 // Interfaz de la realidad virtual: la fila de Ajustes › Gráficos (activarla, estado del visor,
-// resolución, prueba sin visor), el botón «VR» de la barra superior (solo si hay visor) y el
-// aviso que queda en la pantalla mientras se vuela con el visor puesto.
+// programa del visor en la app de escritorio, resolución, prueba sin visor), el botón «VR» de la
+// barra superior (solo si hay visor) y el aviso que queda en la pantalla mientras se vuela con el
+// visor puesto.
 
 import { onLangChange, t } from '../i18n.ts'
 import { VR_DETAIL, type Vr, type VrDetail } from './Vr.ts'
@@ -14,8 +15,25 @@ export interface VrUiHost {
   detailChanged(): void
 }
 
-/** Lo que inyecta la app de escritorio (src-tauri): puerto del servidor local. */
-const desktopApp = (): { port: number } | undefined => (window as unknown as { __AUTOGIRO_APP__?: { port: number } }).__AUTOGIRO_APP__
+/** Runtimes de OpenXR que ha encontrado la app de escritorio (src-tauri/src/xr.rs). */
+interface XrRuntimes {
+  runtimes: { id: string; name: string }[]
+  /** el activo del sistema */
+  active: string | null
+  /** el que usa la app (puede no ser el del sistema: con Quest y SteamVR activo, el de Meta) */
+  using: string | null
+  /** lo guardado: 'auto' o un id */
+  choice: string
+  /** el jugador ha puesto XR_RUNTIME_JSON él mismo: no se ofrece cambiarlo */
+  fixed: boolean
+}
+
+/** Lo que inyecta la app de escritorio (src-tauri): runtimes de OpenXR (solo en Windows). */
+const desktopApp = (): { xr?: XrRuntimes } | undefined => (window as unknown as { __AUTOGIRO_APP__?: { xr?: XrRuntimes } }).__AUTOGIRO_APP__
+
+/** Orden propia de la app (src-tauri: `xr_runtime`, que guarda y reinicia la app). */
+const invoke = (cmd: string, args: Record<string, unknown>): Promise<unknown> | undefined =>
+  (window as unknown as { __TAURI_INTERNALS__?: { invoke(c: string, a: Record<string, unknown>): Promise<unknown> } }).__TAURI_INTERNALS__?.invoke(cmd, args)
 
 export function setupVrUi(vr: Vr, host: VrUiHost): void {
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> = {}, html = ''): HTMLElementTagNameMap[K] => {
@@ -30,9 +48,31 @@ export function setupVrUi(vr: Vr, host: VrUiHost): void {
   const status = el('div', { id: 'vr-status', className: 'm-hint' })
   const actions = el('div', { className: 'vr-actions' })
   const recheck = el('button', { type: 'button', id: 'vr-recheck' })
-  const open = el('button', { type: 'button', id: 'vr-open' })
   const preview = el('button', { type: 'button', id: 'vr-preview' })
-  actions.append(recheck, open, preview)
+  actions.append(recheck, preview)
+  // programa del visor (app de escritorio con más de un runtime de OpenXR instalado)
+  const xr = desktopApp()?.xr
+  const runtime = el('div', { className: 'm-field', id: 'vr-runtime' }, '<label><span></span></label><div class="m-seg"></div><div class="m-hint"></div>')
+  const rtSeg = runtime.querySelector('.m-seg') as HTMLElement
+  let switching = ''
+  for (const r of xr?.runtimes ?? []) {
+    const b = el('button', { type: 'button' })
+    b.dataset.value = r.id
+    b.textContent = r.name
+    b.addEventListener('click', () => {
+      if (switching || r.id === xr?.using) return
+      switching = r.name
+      refresh()
+      // la app guarda la elección y se reinicia (WebView2 solo lo lee al arrancar)
+      void invoke('xr_runtime', { id: r.id })?.catch((e: unknown) => {
+        console.warn('VR: programa del visor', e)
+        switching = ''
+        refresh()
+      })
+    })
+    rtSeg.append(b)
+  }
+  runtime.hidden = !xr || xr.fixed || xr.runtimes.length < 2
   const field = el('div', { className: 'm-field' }, '<label for="vr-scale"><span></span> <output></output></label><input id="vr-scale" type="range" min="0.6" max="1.4" step="0.1" />')
   const detail = el('div', { className: 'm-field' }, '<label><span></span></label><div class="m-seg"></div><div class="m-hint"></div>')
   const seg = detail.querySelector('.m-seg') as HTMLElement
@@ -47,7 +87,7 @@ export function setupVrUi(vr: Vr, host: VrUiHost): void {
     })
     seg.append(b)
   }
-  box.append(status, actions, detail, field)
+  box.append(status, actions, runtime, detail, field)
   const anchor = document.getElementById('telemetry-opt')?.closest('label')
   anchor?.after(row, box)
   const opt = row.querySelector('input') as HTMLInputElement
@@ -72,15 +112,24 @@ export function setupVrUi(vr: Vr, host: VrUiHost): void {
     ;(row.querySelector('b') as HTMLElement).textContent = t('vr.optT')
     ;(row.querySelector('small') as HTMLElement).textContent = t('vr.optD')
     box.hidden = !vr.prefs.on
-    const app = desktopApp()
     const s = vr.support
-    const inApp = Boolean(app) && s !== 'yes' && s !== 'checking' && s !== 'unknown'
-    status.textContent = inApp ? t('vr.st.app') : s === 'unknown' ? '' : t(`vr.st.${s}`)
+    const using = xr?.runtimes.find((r) => r.id === xr.using)?.name
+    status.textContent = switching
+      ? t('vr.st.switching', { name: switching })
+      : s === 'unknown'
+        ? ''
+        : s === 'no' && xr
+          ? using
+            ? t('vr.st.noApp', { name: using })
+            : t('vr.st.noRuntime')
+          : t(`vr.st.${s}`)
     status.dataset.state = s
     recheck.textContent = t('vr.recheck')
-    recheck.hidden = s !== 'no' || inApp
-    open.textContent = t('vr.openBrowser')
-    open.hidden = !inApp
+    recheck.hidden = s !== 'no'
+    ;(runtime.querySelector('span') as HTMLElement).textContent = t('vr.runtime')
+    for (const b of rtSeg.querySelectorAll('button')) b.classList.toggle('on', b.dataset.value === xr?.using)
+    ;(runtime.querySelector('.m-hint') as HTMLElement).textContent =
+      xr?.using === 'meta' && xr.active === 'steamvr' && xr.choice === 'auto' ? t('vr.runtimeD.auto') : t('vr.runtimeD')
     preview.textContent = t('vr.preview')
     preview.title = t('vr.previewTitle')
     ;(field.querySelector('span') as HTMLElement).textContent = t('vr.scale')
@@ -110,11 +159,6 @@ export function setupVrUi(vr: Vr, host: VrUiHost): void {
     refresh()
   })
   recheck.addEventListener('click', () => void vr.probe())
-  open.addEventListener('click', () => {
-    // 127.0.0.1 y no localhost: para la app es una dirección "de fuera" y la abre el navegador del sistema
-    const app = desktopApp()
-    if (app) window.open(`http://127.0.0.1:${app.port}/`, '_blank', 'noopener')
-  })
   preview.addEventListener('click', () => host.enter('screen'))
   scale.addEventListener('input', () => {
     vr.prefs.scale = Number(scale.value)

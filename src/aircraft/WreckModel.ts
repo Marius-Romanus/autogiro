@@ -81,6 +81,25 @@ export class WreckModel {
     return view.loaded && this.sceneOf(view) !== this.preparedFor
   }
 
+  /**
+   * Una malla suelta por pieza (su geometría troceada y el material del aparato), para compilar sus
+   * programas antes del choque: los trozos llevan otros atributos que la malla entera y three los
+   * compila como variantes nuevas. Sin esto, al estrellarse se compilaban 11 programas a la vez
+   * (1,6 s parado; con el visor puesto, un rato en negro).
+   */
+  warmUpObjects(): Group {
+    const g = new Group()
+    for (const pc of this.pieces) {
+      const mesh = new Mesh(pc.geometry, pc.material)
+      mesh.layers.mask = pc.source.layers.mask
+      mesh.castShadow = pc.source.castShadow
+      mesh.receiveShadow = pc.source.receiveShadow
+      mesh.frustumCulled = false
+      g.add(mesh)
+    }
+    return g
+  }
+
   // ---------------------------------------------------------------------------
   // Troceado (una vez por modelo cargado)
   // ---------------------------------------------------------------------------
@@ -422,6 +441,8 @@ export class WreckModel {
     }
     if (!this.root.parent) parent.add(this.root)
     this.root.visible = true
+    // el aparato entero se oculta, pero su foco sigue en la escena (apagado): ver holdSpot
+    view.lights.holdSpot(view.root)
     view.model.visible = false
   }
 
@@ -493,7 +514,10 @@ export class WreckModel {
     this.partGroups.clear()
     this.groupMatrix.clear()
     this.root.visible = false
-    if (this.view) this.view.model.visible = true
+    if (this.view) {
+      this.view.model.visible = true
+      this.view.lights.holdSpot(null)
+    }
     this.view = null
   }
 }
