@@ -60,7 +60,8 @@ if (write) {
 //   flare: altura de recogida (m) que mejor sale con el teclado, motor parado
 // Con flotadores (floatKit.ts), la clave es <id>+flot.
 
-import { AIRFRAMES, type Airframe } from './airframes.ts'
+import type { AirframeBase } from '../../../core/sim/airframe.ts'
+import { AIRFRAMES } from './airframes.ts'
 
 export interface GlideData {
   best: number
@@ -80,12 +81,12 @@ ${body}
 }
 
 /** Clave de la tabla: el id del aparato, con «+flot» si lleva su juego de flotadores (floatKit.ts). */
-export function glideKey(af: Airframe): string {
+export function glideKey(af: AirframeBase): string {
   return af.floats?.length && !AIRFRAMES[af.id]?.floats?.length ? \`\${af.id}+flot\` : af.id
 }
 
 /** Planeo del aparato (si falta en la tabla, cifras de un biplaza tipo MTOsport). */
-export function glideFor(af: Airframe): GlideData {
+export function glideFor(af: AirframeBase): GlideData {
   return GLIDE[glideKey(af)] ?? GLIDE[af.id] ?? { best: 85, ratio: 4.7, sink: -5, minSink: -4.4, minSinkV: 55, bestOff: 85, ratioOff: 4.5, sinkOff: -5.3, stickOff: 0.2, flare: 6 }
 }
 `
