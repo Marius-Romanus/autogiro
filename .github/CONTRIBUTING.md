@@ -46,6 +46,14 @@ VITE_GOOGLE_MAPS_API_KEY=tu-clave
 La aplicación de escritorio se compila con [Tauri](https://tauri.app/) (`npm run app:build`), que
 necesita además Rust. Para probar cambios no hace falta: con el navegador basta.
 
+### Dónde va cada cosa
+
+- `src/core/`: lo común a todos los juegos (el mundo, los gráficos, el tiempo, la red, el tráfico, los menús).
+- `src/families/<familia>/`: lo propio de cada familia de aparatos (`gyro`, `glider`, `ultralight`): modelo de
+  vuelo, fichas, colores, piloto simulado y ejercicios de la escuela. Sus modelos, en `public/models/<familia>/`.
+- El núcleo no importa nada de una familia (lo que necesita lo recibe por `src/core/family.ts`):
+  `npm run typecheck` lo comprueba.
+
 ### Antes de mandar el pull request
 
 - `npm run typecheck` sin errores.
@@ -73,7 +81,9 @@ For code changes, please open an issue first for anything big. To run it you nee
 `npm install`, then `npm run dev` and open <http://localhost:5173>. Before a pull request, run
 `npm run typecheck` (plus `npm run fdm-test:all` for flight physics, `npm run crash-test` for crashes and
 `npm run mp-test` for multiplayer), and add any player-facing text in both Spanish and English
-(`src/core/i18n.ts`). Code comments are in Spanish.
+(`src/core/i18n.ts`). Code comments are in Spanish. Shared code lives in `src/core/` and each aircraft family
+(`gyro`, `glider`, `ultralight`) in `src/families/<family>/`; the core never imports from a family
+(`npm run typecheck` checks it).
 
 By submitting a pull request you agree that your contribution is published under the project's
 [PolyForm Noncommercial 1.0.0](../LICENSE) license.
