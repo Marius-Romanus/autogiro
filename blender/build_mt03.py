@@ -21,6 +21,8 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import gyrokit as K  # noqa: E402
 from gyrokit import B, E, V, MB, MATS, TAU, lerp, catmull, airfoil_ring, pilot, controls, PANEL  # noqa: E402
+import realpanel as RP  # noqa: E402
+import controls_autogyro as AG  # noqa: E402
 
 # ---- --floats variant (amphibious floats instead of the land gear) ----
 FLOATS = '--floats' in K.ARGV
@@ -79,11 +81,31 @@ REAR_HIP = R(0.22, -1.94)
 FRONT_BACK, REAR_BACK = 10.0, 20.0
 
 
+def front_screen(pod):
+    """Front windscreen (screens.py): a clear sheet bent round the front of the cockpit, standing on the
+    deck and running down both sides of the cockpit rim to a foot some 20 cm lower, cut to one round
+    arch from foot to foot (side photos of D-MLGH and D-MAWK: seen from the side it is a fin, from the
+    seat a broad arch). The free edge is BARE: no rubber and no frame round it; only its foot sits in
+    a dark strip."""
+    import screens as SC
+    P = lambda x, z, y: V(x, y, z)                                  # model coordinates
+    xc = R.x(1.672)
+    zc = E.ray_down(pod, xc, 0.0) - 0.004
+    rake = math.radians(39)
+    tip = (xc - 0.66 * math.sin(rake), zc + 0.66 * math.cos(rake))
+    foot = (R.x(1.575), R.z(-1.89))                                 # on the side wall, just ahead of the rim
+    hw = SC.fus_half_width(POD, foot[0], foot[1]) + 0.004
+    ws, rows = SC.sheet_screen('ws_front', P, (xc, zc), tip, foot, hw, p=2.3, nu=28, nv=18, bulge=0.02)
+    fr = MB('ws_front_frame')
+    fr.tube([q + V(0, 0, 0.004) for q in rows[0]], 0.010, 'Paint_Dark', n=8)
+    return ws, fr.finish(sharp_angle=60)
+
+
 def build_pod():
     pod = POD.shell('pod', step=0.03, n_half=36, rear=())
     K.recess_rear(pod, POD.xrear, depth=0.09, inset=0.022)
     # front and rear windscreens need the closed envelope under them
-    ws1, fr1 = E.windscreen('ws_front', pod, R.x(1.672), R.x(1.60), 0.235, 0.66, 39, nu=28, nv=12)
+    ws1, fr1 = front_screen(pod)
     # silver cheeks wrapping the open back of the pod (crescent seen from the side)
     zt, zb, xr = R.z(-1.30), R.z(-2.34), R.x(-0.50)
     cres = [(xr - 0.2, zb)] + [(xr + 0.225 * math.sin(math.pi * k / 14) ** 0.75, lerp(zb, zt, k / 14))
@@ -91,6 +113,86 @@ def build_pod():
     K.paint_poly(pod, cres, 'Paint_Accent')
     rim = K.cut_polys(pod, [R.pts(OPEN_REAR), R.pts(OPEN_FRONT)], rim_r=0.013, rim_mat='Seat')
     return pod, rim, ws1, fr1
+
+
+# ---- instrument panel (real MT-03, second-generation black plate) ---------------------------------
+# Measured on the frontal photo of a German MT-03 (2011) and the RotorSport UK POH, in millimetres from
+# the centre of the airspeed indicator (u to the pilot's right, v up the plate); see
+# .claude/cabinas/mt03/SPEC.md. The plate lies on the front edge of the cockpit opening (26 deg) with its
+# apex at the foot of the windscreen; PANEL_S fits the photo's 630 mm arch to this pod.
+PANEL_S = 0.97
+PANEL_P0 = (1.6038, -1.7967)      # hub frame: centre of the airspeed indicator
+# right half of the outline, from the bottom of the stem up to the apex (the photo's two halves averaged)
+PANEL_HALF = [(0, -540), (65, -540), (66, -200), (70, -178), (82, -164), (100, -162), (312, -162), (307, -138),
+              (294, -100), (276, -60), (258, -30), (240, -5), (220, 22), (198, 50), (175, 73), (150, 94),
+              (121, 112), (92, 128), (67, 139), (44, 146), (22, 152), (0, 154)]
+# The eye is 80 cm from the plate, so every dial is drawn larger than the real one, as much as the space
+# round it allows (the owner's rule: the real layout, but it must read from the seat): the two 3 1/8 in
+# instruments 94 mm instead of 85, the VDO tachometers 72 instead of 52, the engine gauges 64-66.
+PANEL_SLOTS = [
+    dict(k='asi', u=0, v=0, d=94, max=200, step=20, minor=10, to=324),
+    dict(k='alt', u=-102, v=-4, d=94),
+    dict(k='rotor', u=-191, v=-4, d=72, needle='o'),
+    dict(k='engine', u=-232, v=-77, d=72, title='MOTOR', needle='o'),
+    dict(k='vsi', u=103, v=-4, d=70),
+    dict(k='oilp', u=191, v=-4, d=66, needle='o'),
+    dict(k='cht', u=156, v=-74, d=64, needle='o'),
+    dict(k='oilt', u=232, v=-74, d=64, needle='o'),
+    dict(k='fuel', u=0, v=-103, d=64, face='white'),
+    dict(k='com', u=75, v=-103, w=60, h=60, brand='ATR 500'),
+    dict(k='compass', u=-64, v=81, d=62),
+    dict(k='trimg', u=0, v=-236, d=58, face='white', max=10, major=2, minor=1, title='', unit='bar'),
+    dict(k='lcd', u=-3, v=-287, w=52, h=26, rows=[['', 'brg', '°C', 0]], bg='#9aa98c'),
+    dict(k='lcd', u=-3, v=-341, w=52, h=26, rows=[['', 'carb', '°C', 0]], bg='#9aa98c'),
+    dict(k='ann', u=-158, v=-148, w=44, h=12, lamps=[['', 'oilp', 'r'], ['', 'gen', 'a'], ['', 'fuel', 'a']]),
+    dict(k='lamp', u=147, v=-133, d=15, id='gen', color='r'),
+    dict(k='lamp', u=232, v=-131, d=12, id='tcu_warn', color='r'),
+    dict(k='lamp', u=253, v=-131, d=12, id='tcu_caution', color='a'),
+]
+PANEL_ITEMS = [
+    dict(type='rotary', id='flight', u=-163, v=-103, d=36, a0=90, a1=-45),
+    dict(type='label', text='Flight', u=-172, v=-76, size=7),
+    dict(type='label', text='Brake', u=-128, v=-98, size=7),
+    dict(type='btn', u=-210, v=-134, d=18, color='r'),
+    dict(type='btn', u=-263, v=-134, d=26, color='k'),
+    dict(type='label', text='Rotor RPM', u=-178, v=44, size=6.5),
+    dict(type='label', text='Motor RPM', u=-240, v=-33, size=6.5),
+    dict(type='label', text='Gen.', u=147, v=-116, size=6.5),
+    dict(type='label', text='Warn  Caution  Boost', u=246, v=-116, size=6),
+    dict(type='toggle', id='ign1', u=-41, v=-178, label='Mag1', lp='t', size=6),
+    dict(type='toggle', id='ign2', u=-19, v=-178, label='Mag2', lp='t', size=6),
+    dict(type='label', text='Off', u=-41, v=-196, size=5.5),
+    dict(type='label', text='Off', u=-19, v=-196, size=5.5),
+    dict(type='key', u=30, v=-180, labels=['Off', 'On', 'Start'], angles=[-35, 10, 60], size=5.5),
+    dict(type='label', text='Trim', u=-45, v=-222, size=7),
+    dict(type='label', text='Rotor Brg.Temp', u=-3, v=-308, size=6),
+    dict(type='label', text='Carb.Temp', u=-3, v=-362, size=6),
+    dict(type='toggle', id='land', u=-27, v=-398, label='Light', lp='t', size=5.5),
+    dict(type='toggle', id='nav', u=-9, v=-398, label='Nav.', lp='t', size=5.5),
+    dict(type='toggle', id='strobe', u=9, v=-398, label='Strobe', lp='t', size=5.5),
+    dict(type='toggle', id='pump2', u=28, v=-398, label='P 2', lp='t', size=5.5),
+    dict(type='label', text='Off     Off     Off     Off', u=0, v=-416, size=5),
+]
+
+
+def build_panel(ctrl, pod, ws1):
+    k = 0.001 * PANEL_S
+
+    def sc(d):
+        out = dict(d)
+        for key in ('u', 'v', 'd', 'w', 'h', 'size'):
+            if key in out:
+                out[key] = out[key] * k
+        return out
+    half = [(u * k, v * k) for (u, v) in PANEL_HALF]
+    F = RP.Frame(R(*PANEL_P0), PANEL_TILT)
+    outline = RP.clip_to_hull(F, RP.chaikin(RP.mirror(half), 1), [pod, ws1], margin=0.004, origin=(0.0, -0.05))
+    eye = K_EYE[0]
+    RP.build(ctrl, R(*PANEL_P0), PANEL_TILT, outline, slots=[sc(s) for s in PANEL_SLOTS],
+             items=[sc(i) for i in PANEL_ITEMS], style={'finish': 'black'}, eye=eye)
+
+
+K_EYE = [None]
 
 
 def build_divider(pod):
@@ -357,7 +459,7 @@ def build_mt03():
     div, dtop, du, df = build_divider(pod)
     # rear windscreen on the hoop of the front seat back
     ws2, fr2 = E.windscreen('ws_rear', pod, dtop.x + 0.043, dtop.x + 0.062, 0.235, 0.48, 27, nu=24, nv=10,
-                            base_z=dtop.z + 0.02)
+                            base_z=dtop.z + 0.02, edge=False, profile=lambda u: max(0.0, 1 - abs(u) ** 3.0) ** (1 / 3.0))
     mast = build_mast()
     frame = build_frame()
     K.build_head(PIVOT, HUB, arm=-0.24, arm_w=0.24)
@@ -373,19 +475,23 @@ def build_mt03():
         gear, spats, nose = build_gear()
         kit = None
     cockpit = build_cockpit(pod)
+    # the pilot's eye (needed by the panel's readability report)
+    _u = V(-math.sin(math.radians(FRONT_BACK)), 0, math.cos(math.radians(FRONT_BACK)))
+    K_EYE[0] = FRONT_HIP + _u * pilot.SPINE + _u * 0.13 + V(0.035, 0, 0.072) + V(0.077, 0, 0.007)
 
     ctrl = MB('controls_static')
     stick_base = R(1.29, -2.335)
-    stick, grip, axis = controls.gyro_stick(stick_base, R(1.345, -1.74))
-    knob, lever = controls.throttle_lever(ctrl, R(1.09, -2.05, 0.30))
+    # the real controls (RotorSport UK POH, .claude/cabinas/mt03): pistol grip on a chrome tube, and the
+    # throttle / wheel-brake / choke cluster on the left wall
+    stick, grip, axis = AG.pistol_stick(stick_base, R(1.345, -1.74))
+    knob, lever = AG.quadrant(ctrl, R(1.09, -2.05, 0.31))
     pilot.build_pilot('pilot_front', FRONT_HIP, FRONT_BACK,
                       hands={'R': ('stick', grip, axis), 'L': ('knob', knob, lever)},
-                      feet={'L': R(1.70, -2.22, 0.13), 'R': R(1.70, -2.22, -0.13)}, knee_out=0.03, elbow_out=0.06,
+                      feet={'L': R(1.53, -2.225, 0.13), 'R': R(1.53, -2.225, -0.13)}, knee_out=0.03, elbow_out=0.06,
                       rig=True)
     controls.pedals(ctrl, pilot.JOINTS['pilot_front'], R.z(-2.345))
-    p0 = R(1.585, -1.835)
-    PANEL.build_panel(ctrl, p0, PANEL_TILT, [pod, ws1], zone=(0.0, 0.04, 0.38, 0.14), cw=0.058, v_leg=-0.04,
-                      v_sb=-0.34, v_b=-0.40, top_arch=(0.262, 0.03, 0.155), max_u=0.245, leg_exp=0.25)
+    build_panel(ctrl, pod, ws1)
+    RP.leg_section(RP.Frame(R(*PANEL_P0), PANEL_TILT))
     K.print_joints('pilot_front', R)
     ctrl = ctrl.finish(sharp_angle=40)
     pilot.build_pilot('pilot_rear', REAR_HIP, REAR_BACK,

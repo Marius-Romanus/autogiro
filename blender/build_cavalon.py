@@ -30,6 +30,8 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import gyrokit as K  # noqa: E402
 from gyrokit import B, E, V, MB, MATS, TAU, lerp, catmull, airfoil_ring, pilot, controls, PANEL  # noqa: E402
+import realpanel as RP  # noqa: E402
+import controls_autogyro as AG  # noqa: E402
 
 # ---- --floats variant (amphibious floats instead of the land gear) ----
 FLOATS = '--floats' in K.ARGV
@@ -570,6 +572,159 @@ def build_cockpit():
     return mb.finish(sharp_angle=40, wn=True)
 
 
+# ---- dashboard: the 914 "Day VFR" analogue panel of the POH (photo .claude/cabinas/cavalon/fotos/02) ----
+# In millimetres: u along the panel to the RIGHT (toward the pilot, who sits in the right seat at
+# u = +280), v up the plate, origin on the aircraft centre line (the middle of the console column) at
+# the height of the airspeed indicator. The shell ("bat-wing" moulding across the cabin) and the plate
+# outlines (left wing plate, centre plate, switch plate on the right, console-column plate: four metal
+# plates that butt against each other, drawn here as one face) are traced on the brochure's straight-on
+# render (fotos/13, 1.25 px/mm); the 914 Day-VFR instruments and switches on photo 02 (0.913 px/mm, ASI =
+# 84 mm, centre line = middle of the column plate).
+PANEL_TILT = 15.0                  # the plane of the old generic binnacle, fitted to this hull
+PANEL_P0 = (0.997, -1.697)         # hub frame, on the centre line (the old plane, slid 45 mm up it: the
+                                   # pilot's left shin passes under the lower corner of the plate)
+SHELL = [(-656, 88), (-628, 132), (-544, 208), (-484, 192), (-388, 172), (-268, 164), (-148, 168), (0, 176),
+         (132, 180), (292, 192), (452, 212), (572, 226), (640, 108), (612, 4), (564, -108), (500, -148), (292, -172),
+         (196, -188), (124, -220), (76, -292), (68, -488), (-60, -488), (-60, -372), (-68, -292), (-116, -220),
+         (-188, -180), (-276, -172), (-484, -168), (-648, 80)]
+PLATE = [(-486, 12), (-300, 68), (-192, 108), (-112, 114), (0, 116), (88, 114), (200, 100), (288, 80), (488, 30),
+         (446, -126), (294, -150), (116, -228), (114, -232), (72, -326), (-72, -326), (-116, -230), (-120, -228),
+         (-296, -158), (-442, -132)]
+# 914 Day-VFR (photo 02). The pilot's eye is 70-90 cm away and up to 75 cm to the side: every dial is
+# drawn larger than the real one as far as its neighbours and the plate allow: ASI 84 -> 96 mm, altimeter
+# 85 -> 104, VSI 66 -> 86, the 57 mm VDO tachometers 80-82 mm, MAP 57 -> 66, the three 52 mm engine
+# gauges of the left plate -> 70-72 mm, fuel 52 -> 64, trim pressure 48 -> 60.
+CAV_SLOTS = [
+    dict(k='asi', u=37, v=0, d=96, max=200, step=20, minor=10, to=324, arcs=[[30, 130, 'g'], [130, 185, 'y']],
+         red=185),
+    dict(k='map', u=-45, v=1, d=66),
+    dict(k='alt', u=229, v=-2, d=104),
+    dict(k='vsi', u=228, v=-102, d=86),
+    dict(k='engine', u=-41, v=-92, d=80, needle='o'),
+    dict(k='rotor', u=42, v=-92, d=82, needle='o'),
+    # left wing plate: three VDO engine gauges in a zigzag (photo 02), Rotax 914
+    dict(k='oilt', u=-370, v=6, d=70, needle='o'),
+    dict(k='oilp', u=-428, v=-50, d=72, needle='o'),
+    dict(k='cht', u=-367, v=-106, d=70, needle='o'),
+    # iPad in its clamp over the junction of the left and centre plates (moving map)
+    dict(k='nav', u=-206, v=-49, w=248, h=192, lift=0.012, margin=0.06, brand='iPad'),
+    dict(k='device', u=-15, v=62, w=42, h=18, title='Roll Trim'),
+    # third row
+    dict(k='lcd', u=-136, v=-171, w=46, h=26, rows=[['', 'brg', '°C', 1]], bg='#9aa98c'),
+    dict(k='xpdr', u=-74, v=-180, w=57, h=57),
+    dict(k='fuel', u=-9, v=-182, d=64),
+    dict(k='com', u=61, v=-186, w=57, h=57, brand='ATR 833'),
+    dict(k='lcd', u=129, v=-184, w=46, h=27, rows=[['', 'oat', '°C', 1]], bg='#9aa98c'),
+    # console-column plate: trim / brake pressure
+    dict(k='trimg', u=46, v=-263, d=60, face='white', max=10, major=2, minor=1, title='', unit='bar'),
+    # right plate: hour meter
+    dict(k='hobbs', u=322, v=46, w=46, h=24),
+] + [dict(k='lamp', u=u, v=94, d=12, id=i, color=c) for (u, i, c, _t) in (
+    (-121, 'gen', 'a', 'Gen'), (-91, 'tcu_warn', 'a', 'Boost'), (-62, 'lowvolt', 'a', 'Low Volt'),
+    (-32, 'clutch', 'a', 'Clutch'), (-2, 'fuel', 'r', 'Low Fuel'), (30, 'water', 'r', 'Water'),
+    (60, 'tcu_caution', 'a', 'Caution'), (92, 'fire', 'a', 'Fire'))]
+CAV_LAMP_LABELS = [(-121, 'Gen'), (-91, 'Boost'), (-62, 'Low Volt'), (-32, 'Clutch'), (-2, 'Low Fuel'),
+                   (30, 'Water'), (60, 'Caution'), (92, 'Fire')]
+# circuit-breaker / switch matrix of the right plate: (u, v, round, label); labels only where photo 02
+# can be read
+CB_U = [309, 337, 365, 393, 421, 449]
+CB_V = [6, -26, -58]
+CB_ROUND = {(4, 0), (2, 2), (3, 2)}
+CB_LABELS = {(0, 0): 'Pump 1', (1, 0): 'Pump 2', (2, 0): 'Start', (4, 0): 'Prop', (0, 1): 'Cockpit',
+             (1, 1): 'Light', (2, 1): 'ACL', (4, 1): 'Comp', (5, 1): '12V Plug', (0, 2): 'Radio'}
+CAV_ITEMS = [
+    dict(type='btn', u=-184, v=-158, d=13, color='r'),
+    dict(type='label', text='Overdrive', u=-184, v=-172, size=5),
+    dict(type='label', text='Rotor Brg. Temp', u=-136, v=-191, size=5),
+    dict(type='label', text='Outside Temp', u=129, v=-205, size=5),
+    dict(type='btn', u=186, v=-173, d=12, color='k'),
+    dict(type='label', text='AutoGyro', u=170, v=82, size=8),
+    # the two round cut-outs between ASI and altimeter closed by plate-colour covers (photo 02)
+    dict(type='frame', u=132, v=3, w=88, h=88, r=44),
+    dict(type='frame', u=132, v=-92, w=88, h=88, r=44),
+    # right plate: lights / pump toggles under the breaker matrix
+    dict(type='toggle', id='avionics', u=309, v=-104, label='Avionic', lp='b', size=4.5),
+    dict(type='toggle', id='pump2', u=333, v=-104, label='Pump 2', lp='b', size=4.5),
+    dict(type='toggle', id='land', u=357, v=-104, label='Light', lp='b', size=4.5),
+    dict(type='toggle', id='nav', u=381, v=-104, label='Nav', lp='b', size=4.5),
+    dict(type='toggle', id='strobe', u=405, v=-104, label='Strobe', lp='b', size=4.5),
+    dict(type='toggle', id='acl', u=429, v=-104, label='ACL', lp='b', size=4.5),
+    # console column: pneumatic selector, magnetos, 12 V socket, key
+    dict(type='rotary', id='flight', u=-62, v=-256, d=34, a0=40, a1=-40),
+    dict(type='label', text='Flight', u=-80, v=-235, size=5.5),
+    dict(type='label', text='Brake', u=-44, v=-235, size=5.5),
+    dict(type='toggle', id='ign1', u=-24, v=-260, label='Mag 1', lp='t', size=4.5),
+    dict(type='toggle', id='ign2', u=4, v=-260, label='Mag 2', lp='t', size=4.5),
+    dict(type='label', text='Trim', u=46, v=-298, size=5.5),
+    dict(type='btn', u=-34, v=-300, d=30, color='k'),
+    dict(type='label', text='12V / 5A', u=-34, v=-321, size=4.5),
+    dict(type='key', u=12, v=-305, labels=['Off', 'On', 'Start'], angles=[-35, 10, 60], size=4.5),
+] + [dict(type='label', text=t, u=u, v=94 - 13, size=4.2) for (u, t) in CAV_LAMP_LABELS] \
+  + [dict(type='label', text=t, u=CB_U[i], v=CB_V[j] - 13, size=4.0) for (i, j), t in CB_LABELS.items()] \
+  + [dict(type='btn', u=CB_U[i], v=CB_V[j], d=16, color='k') for (i, j) in sorted(CB_ROUND)]
+
+
+def slab(static, F, poly, n0, n1, mat):
+    """Flat moulding between the planes n0 (front) and n1 (back) of frame F, outline `poly` (u, v)."""
+    n = len(poly)
+    front = [F.P(u, v, n0) for (u, v) in poly]
+    back = [F.P(u, v, n1) for (u, v) in poly]
+    static.faces(front, [list(range(n))], mat, smooth=False)
+    static.faces(back, [list(range(n))[::-1]], mat, smooth=False)
+    static.faces(front + back, [[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)], mat, smooth=False)
+    B.closed_tube(static, [F.P(u, v, n0 - 0.004) for (u, v) in poly], 0.005, mat, n=6)
+
+
+def build_dash(ctrl, pod, canopy, eye):
+    k = 0.001
+    p0 = R(*PANEL_P0)
+    F = RP.Frame(p0, PANEL_TILT)
+
+    def sc(d):
+        out = dict(d)
+        for key in ('u', 'v', 'd', 'w', 'h', 'size', 'r'):
+            if key in out:
+                out[key] = out[key] * k
+        return out
+    if 'Dash_Shell' not in MATS:
+        B.make_mat('Dash_Shell', B.srgb('#2E3033'), rough=0.62)
+    # the moulded shell behind the plates (clipped where it meets the canopy and the cabin sides)
+    shell = [(u * k, v * k) for (u, v) in SHELL]
+    shell = RP.clip_to_hull(F, RP.chaikin(shell, 2), [pod, canopy], margin=0.004, origin=(0.0, 0.0))
+    if RP.area(shell) < 0:
+        shell.reverse()
+    sh = MB('dash_shell')
+    slab(sh, F, shell, -0.004, -0.040, 'Dash_Shell')
+    # round air vents at both ends of the shell
+    for u in (-0.500, 0.504):
+        c = F.P(u, -0.078, -0.004)
+        sh.cyl(c - F.N * 0.002, c + F.N * 0.010, 0.030, 'Btn_Black', n=20)
+        sh.cyl(c + F.N * 0.010, c + F.N * 0.0115, 0.018, 'Rubber', n=16)
+    sh = sh.finish(sharp_angle=40)
+    # the instrument plates: one face (they butt against each other)
+    plate = RP.clip_to_hull(F, [(u * k, v * k) for (u, v) in PLATE], [pod, canopy], margin=0.004)
+    items = [sc(i) for i in CAV_ITEMS]
+    RP.build(ctrl, p0, PANEL_TILT, plate, slots=[sc(s) for s in CAV_SLOTS], items=items,
+             style={'finish': 'grey', 'color': '#3a3c3f'}, eye=eye, turbo=True)
+    # square circuit-breaker / switch buttons of the right plate (modelled; the round ones are items)
+    R3 = F.R()
+    for i, u in enumerate(CB_U):
+        for j, v in enumerate(CB_V):
+            if (i, j) in CB_ROUND:
+                continue
+            ctrl.box(F.P(u * k, v * k, 0.002), (0.019, 0.019, 0.004), 'Btn_Black', bevel=0.0012, segs=1, rot=R3)
+            ctrl.box(F.P(u * k, v * k, 0.0055), (0.014, 0.014, 0.004), 'Grip_Black', bevel=0.0015, segs=1, rot=R3)
+    # iPad clamp: black frame round the screen, standing off the plate on two arms
+    ic = F.P(-0.206, -0.049, 0.002)
+    ctrl.box(ic, (0.262, 0.206, 0.016), 'Btn_Black', bevel=0.006, segs=2, rot=R3)
+    # compass on its pedestal on the top of the shell, with a small face of its own
+    cv = 0.204
+    ctrl.cyl(F.P(0.004, 0.166, -0.020), F.P(0.004, cv - 0.02, -0.020), 0.014, 'Btn_Black', n=14)
+    RP.build(ctrl, F.P(0.004, cv, -0.004), PANEL_TILT, RP.rounded_rect(0.066, 0.066, 0.008), name='panel_face_2',
+             slots=[dict(k='compass', u=0.0, v=0.0, d=0.060)], style={'finish': 'black'}, eye=eye, thickness=0.03)
+    return F, sh
+
+
 def build_cavalon():
     if 'Keel_Alu' not in MATS:
         B.make_mat('Keel_Alu', B.srgb('#BFC3C7'), metal=0.9, rough=0.30)
@@ -591,10 +746,19 @@ def build_cavalon():
     # ---- controls and crew: everything that moves belongs to the RIGHT seat
     ctrl = MB('controls_static')
     yp = -SEAT_Y
+    b_ = math.radians(BACK)
+    u_ = V(-math.sin(b_), 0, math.cos(b_))
+    eye = PILOT_HIP + u_ * pilot.SPINE + u_ * 0.13 + V(0.035, 0, 0.072) + V(0.077, 0, 0.007)
+    # the real controls (POH 7.9, brochure photo 10): two sticks with the grey "Comfort" grip (the
+    # pilot's on a chrome tube, the passenger's on a black one), black leather gaiters; throttle / wheel
+    # brake / choke / cabin heat on the aluminium plate on top of the centre console (pilot's left hand)
     stick_base = R(0.93, -2.290, yp)
-    stick, grip, axis = controls.gyro_stick(stick_base, R(0.80, -1.815, yp))
-    stick_l, grip_l, axis_l = controls.gyro_stick(R(0.93, -2.290, SEAT_Y), R(0.80, -1.815, SEAT_Y), name='stick_left')
-    knob, lever = controls.throttle_lever(ctrl, R(0.66, -2.035, -0.040))
+    stick, grip, axis = AG.comfort_stick(stick_base, R(0.80, -1.815, yp), shaft_mat='Chrome', boot_r=0.07,
+                                         boot_h=0.17, bend=0.03)
+    stick_l, grip_l, axis_l = AG.comfort_stick(R(0.93, -2.290, SEAT_Y), R(0.80, -1.815, SEAT_Y), name='stick_left',
+                                               shaft_mat='Grip_Black', boot_r=0.07, boot_h=0.17, bend=0.06,
+                                               prerot_node=False)
+    knob, lever = AG.console_quadrant(ctrl, R(0.72, -2.054, 0.0))
     feet_z = -2.125
     pilot.build_pilot('pilot_front', PILOT_HIP, BACK,
                       hands={'R': ('stick', grip, axis), 'L': ('knob', knob, lever)},
@@ -606,25 +770,9 @@ def build_cavalon():
         c = R(1.335, -2.215, SEAT_Y + dy)
         ctrl.box(c, (0.008, 0.10, 0.15), 'Metal_Frame', bevel=0.003, segs=1, rot=K.rot_y(-18))
         ctrl.cyl(c + V(-0.03, 0, -0.075), R(1.32, -2.285, SEAT_Y + dy), 0.008, 'Metal_Frame', n=8)
-    # wide binnacle across the cabin: live instruments in front of the pilot (zone u = +SEAT_Y), centre
-    # stack with the switches between the seats, leg well each side
-    p0 = R(0.985, -1.740)
-    tilt = 15.0
-    PANEL.build_panel(ctrl, p0, tilt, [pod, canopy], zone=(SEAT_Y + 0.01, 0.0, 0.38, 0.15), cw=0.085, v_leg=-0.10,
-                      v_sb=-0.24, v_b=-0.42, top_arch=(0.60, 0.03, 0.115), max_u=0.555, leg_exp=0.25)
-    t = math.radians(tilt)
-    upv, nrm = V(math.sin(t), 0, math.cos(t)), V(-math.cos(t), 0, math.sin(t))
-    # glare shield, passenger-side display and gauges (decor), console foot down to the floor console
-    ctrl.box(p0 + upv * 0.118 - nrm * 0.075, (0.20, 0.96, 0.022), 'Panel', bevel=0.01, segs=2, rot=K.rot_y(-10))
-    ctrl.box(p0 + upv * 0.118 + nrm * 0.022 - V(0, 0, 0.006), (0.03, 0.98, 0.026), 'Panel', bevel=0.012, segs=3)
-    pc = p0 + V(0, SEAT_Y + 0.01, 0)
-    ctrl.box(pc + nrm * 0.003, (0.006, 0.21, 0.135), 'Btn_Black', bevel=0.003, segs=1, rot=Euler((0, t, 0)))
-    ctrl.box(pc + nrm * 0.0065, (0.002, 0.19, 0.118), 'Visor', rot=Euler((0, t, 0)))
-    for dy, dv in ((0.15, 0.035), (0.15, -0.035), (-0.15, 0.035), (-0.15, -0.035)):
-        g = pc + V(0, dy, 0) + upv * dv
-        ctrl.cyl(g, g + nrm * 0.007, 0.028, 'Metal_Frame', n=20)
-        ctrl.cyl(g + nrm * 0.007, g + nrm * 0.0075, 0.024, 'Gauge_Face', n=20)
-    ctrl.box(R(0.955, -2.08), (0.10, 0.165, 0.30), 'Panel', bevel=0.02, segs=2, rot=K.rot_y(tilt))
+    F, shell = build_dash(ctrl, pod, canopy, eye)
+    RP.leg_section(F)
+    RP.leg_section(F, prefixes=('pilot_rear',))
     K.print_joints('pilot_front', R)
     ctrl = ctrl.finish(sharp_angle=40)
     pilot.build_pilot('pilot_rear', PASS_HIP, BACK,
@@ -661,15 +809,11 @@ def build_cavalon():
     det = det.finish(sharp_angle=50)
     script = K.decal_text(hood, 'cavalon', R.x(-0.62), R.z(-1.325), size=0.062, mat='Paint_Accent')
 
-    b = math.radians(BACK)
-    u = V(-math.sin(b), 0, math.cos(b))
-    head = PILOT_HIP + u * pilot.SPINE + u * 0.13 + V(0.035, 0, 0.072)
-    eye = head + V(0.077, 0, 0.007)
     K.make_eye(eye)
-    K.clearance(['pilot_front'], [bpy.data.objects.get('panel_face'), ctrl, pod, cockpit], ' (pilot)')
-    K.clearance(['pilot_rear'], [bpy.data.objects.get('panel_face'), ctrl, pod, cockpit, stick_l], ' (passenger)')
+    K.clearance(['pilot_front'], [bpy.data.objects.get('panel_face'), shell, ctrl, pod, cockpit], ' (pilot)')
+    K.clearance(['pilot_rear'], [bpy.data.objects.get('panel_face'), shell, ctrl, pod, cockpit, stick_l], ' (passenger)')
     kit = FK.cavalon_kit(R) if FLOATS else None          # --floats: floats, frame, amph wheels, water rudders
-    K.finalize([pod, lines, hood, cframe, cseal, mast, mast_head, keel, tail, gear, cockpit, ctrl, det, stick_l]
+    K.finalize([pod, lines, hood, cframe, cseal, mast, mast_head, keel, tail, gear, cockpit, ctrl, shell, det, stick_l]
                + spats + script + (kit.static if kit else []), [canopy])
     ax = R(AXLE[0], AXLE[1])
     nodes = {

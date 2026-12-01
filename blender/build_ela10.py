@@ -35,6 +35,8 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import gyrokit as K  # noqa: E402
 from gyrokit import B, E, V, MB, MATS, TAU, lerp, catmull, airfoil_ring, pilot, controls, PANEL  # noqa: E402
+import realpanel as RP  # noqa: E402
+import controls_ela as CE  # noqa: E402
 
 # ---- photo n02 (3840 x 2560, right side, nose to the right): pinhole camera -> hub frame -----------
 PH_W, PH_H, PH_CX, PH_CY = 3840, 2560, 1920.0, 1280.0
@@ -404,7 +406,8 @@ def split_canopy(pod):
     bm.to_mesh(pod.data)
     bm.free()
     return K.split_glass(pod, lambda c: PANEL.inside(glass, c.x, c.z),
-                         frame_r=0.0065, frame_mat='Decal_Black', seal=True, thickness=0.012, name='canopy')
+                         # (the real canopy sits flush in the body: no black rubber round it)
+                         frame_r=0.0065, frame_mat='Paint_White', seal=False, thickness=0.012, name='canopy')
 
 
 # ---- sponsons with the nose lights ----------------------------------------------------------------
@@ -1018,7 +1021,8 @@ def build_cockpit():
     mb.loft([ring, [p + V(-0.02, 0, 0) for p in ring]], 'Interior', closed=True, cap0=True, cap1=True)
     # side consoles / arm rests along the sills
     for sy in (1, -1):
-        for X0, X1 in ((1.05, 1.45),):
+        # the left one is the padded handrail that ends short of the throttle (fotos 07, 09)
+        for X0, X1 in ((1.05, 1.22 if sy > 0 else 1.45),):
             Z = -2.07
             pts = [R(X, Z, sy * (hull_y(X, Z) - 0.045)) for X in (X0, (X0 + X1) / 2, X1)]
             mb.tube(pts, 0.0, 'Interior', n=10, square=(0.05, 0.04, 4), cap=True)
@@ -1080,6 +1084,196 @@ def build_details(pod, canopy, spons):
     return mb.finish(sharp_angle=50)
 
 
+# ---- instrument panel: the STANDARD carbon panel of ELA's own Eclipse photos -----------------------------
+# (.claude/cabinas/ela10, SPEC "S", fotos 01 and 04): iPad mini in its holder at the top centre between two
+# MGL Blaze round displays, Kanardia EMSIS on the centre line under it with the four FUEL LEDs on its left
+# and the 12 V socket + ACS key on its right, STARTER / INSTRUMENTS / TCU buttons under it, the Funke XPDR
+# and the COM side by side lower on the column with a panel compass under them; left: TRIM PRESS. gauge,
+# FLIGHT / BRAKE pneumatic selector, two headset jacks and the seat-heating button; right: MASTER, HEATING,
+# LIGHT, STROBE, PUMP L, PUMP R rockers with their LEDs in white boxes; TURBO lamps on the top lip.
+# Millimetres measured on foto 01 (perspective from behind-left, ~1.75 px/mm round the iPad: Blaze bezels
+# tangent to the holder, the iPad mini 6 body 195 mm), roll of the photo (5.3 deg, from the line through
+# the two Blaze centres) taken out. u to the pilot's right, v up the plate, v = 0 on the Blaze centres.
+PANEL_TILT = 22.0                    # the old generic panel's plane (fitted to this hull)
+PANEL_DV = 0.040                     # Blaze line this far above the old p0 R(1.47, -1.89) along the plate
+_T = math.radians(PANEL_TILT)
+PANEL_P0 = (1.47 + PANEL_DV * math.sin(_T), -1.89 + PANEL_DV * math.cos(_T))
+# right half of the outline: central column (between the legs) up to the leg cut-out, the narrow wing
+# outboard of the cut-out, the arch over the top (clipped to the hull / canopy afterwards)
+PANEL_HALF = [(0, -360), (62, -360), (80, -345), (86, -300), (88, -190), (96, -165), (100, -140), (104, -118), (114, -107), (130, -104),
+              (282, -104), (297, -112), (303, -128), (305, -168), (318, -176), (345, -176), (372, -120),
+              (378, -40), (362, 30), (318, 84), (246, 120), (150, 138), (60, 145), (0, 146)]
+# Readable from the seat (the owner's rule; eye ~0.65 m from the plate): Blaze 3 1/8 in (80 mm dial) drawn
+# 94 mm and moved 8 mm outboard each to stay clear of the holder; EMSIS 66 x 96 -> 78 x 112 mm; trim gauge
+# 45 -> 56 mm; XPDR / COM 57 mm units on 61 mm faces as they are; compass 57 -> 60 mm.
+PANEL_SLOTS = [
+    dict(k='nav', u=0, v=28, w=212, h=148, margin=0.075, lift=0.012, bezel='flat', screws=False),
+    dict(k='rlcd', u=-162, v=0, d=100, src='ias', title='IAS', unit='km/h', min=0, max=200,
+         arcs=[[50, 160, 'g'], [160, 180, 'y'], [180, 200, 'r']], src2='alt', title2='ALT ft', brand='MGL Blaze'),
+    dict(k='rlcd', u=162, v=0, d=100, src='rotor', title='ROTOR', unit='rpm', min=0, max=500,
+         arcs=[[200, 380, 'g'], [380, 420, 'y'], [420, 500, 'r']], src2='engine', title2='ENGINE rpm',
+         brand='MGL Blaze'),
+    dict(k='ems', u=0, v=-112, w=84, h=120, margin=0.06, chin=0.12, buttons=3, brand='EMSIS', bezel='flat'),
+    dict(k='trimg', u=-236, v=-40, d=56, title='', unit='bar', max=10, major=2, minor=1),
+    # FUEL LEDs (>75 l, >50 l, >25 l green; <10 l red = low-fuel warning)
+    dict(k='lamp', u=-72, v=-80, d=9, id='fuel75', color='g'),
+    dict(k='lamp', u=-72, v=-100, d=9, id='fuel50', color='g'),
+    dict(k='lamp', u=-72, v=-120, d=9, id='fuel25', color='g'),
+    dict(k='lamp', u=-72, v=-140, d=9, id='fuel', color='r'),
+    # TURBO (Rotax 914 TCU) lamps on the top lip, and a third lamp in its own box (legend unreadable)
+    dict(k='lamp', u=-26, v=113, d=10, id='tcu_caution', color='a'),
+    dict(k='lamp', u=-4, v=113, d=10, id='tcu_warn', color='r'),
+    dict(k='lamp', u=26, v=113, d=10, id='aux_top', color='w'),
+    # switch LEDs over the rockers
+    dict(k='lamp', u=108, v=-60, d=8, id='master', color='g'),
+    dict(k='lamp', u=132, v=-60, d=8, id='heat', color='y'),
+    dict(k='lamp', u=168, v=-60, d=8, id='lights', color='y'),
+    dict(k='lamp', u=192, v=-60, d=8, id='strobe', color='y'),
+    dict(k='lamp', u=232, v=-60, d=8, id='pump', color='g'),
+    dict(k='lamp', u=256, v=-60, d=8, id='pump', color='g'),
+    dict(k='xpdr', u=-36, v=-240, w=61, h=61, brand='funke'),
+    dict(k='com', u=36, v=-240, w=61, h=61),
+    dict(k='compass', u=-36, v=-322, d=56),
+]
+PANEL_ITEMS = [
+    # TURBO box (two lamps) and the single-lamp box beside it
+    dict(type='frame', u=-15, v=115, w=50, h=24, r=4),
+    dict(type='label', text='TURBO', u=-15, v=124, size=3.5),
+    dict(type='frame', u=26, v=115, w=22, h=24, r=4),
+    # left: trim pressure, FLIGHT / BRAKE, a small rocker, headset jacks, seat heating
+    dict(type='frame', u=-268, v=-68, w=22, h=16, r=3),
+    dict(type='label', text='TRIM', u=-268, v=-64, size=3.0),
+    dict(type='label', text='PRESS.', u=-268, v=-72, size=3.0),
+    dict(type='rotary', id='flight', u=-224, v=-88, d=30, a0=30, a1=-63),
+    dict(type='label', text='FLIGHT', u=-250, v=-74, size=3.2),
+    dict(type='label', text='BRAKE', u=-206, v=-67, size=3.2),
+    dict(type='toggle', id='aux_left', u=-272, v=-90, shape='rocker', on=False),
+    dict(type='btn', u=-122, v=-86, d=14, color='k'),
+    # FUEL box
+    dict(type='frame', u=-66, v=-106, w=34, h=100, r=5),
+    dict(type='label', text='FUEL', u=-66, v=-64, size=5),
+    dict(type='label', text='>75 l', u=-55, v=-80, size=3.2),
+    dict(type='label', text='>50 l', u=-55, v=-100, size=3.2),
+    dict(type='label', text='>25 l', u=-55, v=-120, size=3.2),
+    dict(type='label', text='<10 l', u=-55, v=-140, size=3.2),
+    # key (ACS, OFF R L BOTH START) under the 12 V socket
+    dict(type='key', u=67, v=-126, labels=['OFF', 'R', 'L', 'BOTH', 'START'], angles=[-30, 5, 35, 60, 100],
+         size=3.5),
+    dict(type='label', text='ACS', u=50, v=-140, size=3),
+    # STARTER / INSTRUMENTS / TCU chrome push buttons under the EMSIS
+    dict(type='btn', u=-24, v=-180, d=11, color='k'),
+    dict(type='btn', u=0, v=-180, d=11, color='k'),
+    dict(type='btn', u=24, v=-180, d=11, color='k'),
+    dict(type='label', text='STARTER  INSTRUMENTS  TCU', u=0, v=-191, size=3),
+    # right: rockers with their LEDs, each group in a white box
+    dict(type='frame', u=108, v=-75, w=22, h=48, r=4),
+    dict(type='frame', u=132, v=-75, w=22, h=48, r=4),
+    dict(type='frame', u=180, v=-75, w=48, h=48, r=4),
+    dict(type='frame', u=244, v=-75, w=48, h=48, r=4),
+    dict(type='label', text='MASTER', u=108, v=-70, size=2.8),
+    dict(type='label', text='HEATING', u=132, v=-70, size=2.8),
+    dict(type='label', text='LIGHT', u=168, v=-70, size=2.8),
+    dict(type='label', text='STROBE', u=192, v=-70, size=2.8),
+    dict(type='label', text='PUMP L', u=232, v=-70, size=2.8),
+    dict(type='label', text='PUMP R', u=256, v=-70, size=2.8),
+    dict(type='toggle', id='master', u=108, v=-87, shape='rocker'),
+    dict(type='toggle', id='heat', u=132, v=-87, shape='rocker', on=False),
+    dict(type='toggle', id='land', u=168, v=-87, shape='rocker'),
+    dict(type='toggle', id='strobe', u=192, v=-87, shape='rocker'),
+    dict(type='toggle', id='pump1', u=232, v=-87, shape='rocker'),
+    dict(type='toggle', id='pump2', u=256, v=-87, shape='rocker'),
+    # XPDR / COM legends in their small bracket frames, the rockers under the two units
+    dict(type='frame', u=-36, v=-203, w=26, h=10, r=3),
+    dict(type='label', text='XPDR', u=-36, v=-203, size=3.5),
+    dict(type='frame', u=36, v=-203, w=26, h=10, r=3),
+    dict(type='label', text='COM', u=36, v=-203, size=3.5),
+    dict(type='toggle', id='aux_xpdr', u=-52, v=-280, shape='rocker', on=False),
+    dict(type='toggle', id='aux_com', u=36, v=-282, shape='rocker', on=False),
+]
+
+
+def front_eye():
+    b = math.radians(FRONT_BACK)
+    u = V(-math.sin(b), 0, math.cos(b))
+    head = FRONT_HIP + u * pilot.SPINE + u * 0.13 + V(0.035, 0, 0.072)
+    return head + V(0.077, 0, 0.007)
+
+
+def build_panel(ctrl, pod, canopy, eye):
+    """The real standard Eclipse panel (carbon). Returns the Frame."""
+    k = 0.001
+
+    def sc(d):
+        out = dict(d)
+        for key in ('u', 'v', 'd', 'w', 'h', 'size', 'r'):
+            if key in out:
+                out[key] = out[key] * k
+        return out
+    p0 = R(*PANEL_P0)
+    F = RP.Frame(p0, PANEL_TILT)
+    half = [(u * k, v * k) for (u, v) in PANEL_HALF]
+    outline = RP.clip_to_hull(F, RP.chaikin(RP.mirror(half), 1), [pod, canopy], margin=0.006, origin=(0.0, -0.06))
+    RP.build(ctrl, p0, PANEL_TILT, outline, slots=[sc(s) for s in PANEL_SLOTS], items=[sc(i) for i in PANEL_ITEMS],
+             style={'finish': 'carbon'}, eye=eye, turbo=True)
+    print('  ela10 panel: top of the clipped outline v %.0f mm; hull above the centre line at v %.0f mm' % (
+        max(v for (_u, v) in outline) * 1000, 1000 * (PANEL.ray([pod, canopy], F.P(0, 0), F.Vv, 1.5) or 0)))
+    # black trim round the plate
+    B.closed_tube(ctrl, [F.P(u, v, -0.003) for (u, v) in outline], 0.004, 'Rubber', n=8)
+    R3 = F.R()
+    # iPad holder: black backing plate and the clamp jaws (top centre, two each side)
+    ctrl.box(F.P(0, 0.028, 0.005), (0.200, 0.136, 0.010), 'Btn_Black', bevel=0.004, segs=1, rot=R3)
+    for (u, v, w, h) in ((0.0, 0.028 + 0.077, 0.030, 0.010), (-0.110, 0.055, 0.010, 0.026),
+                         (-0.110, 0.000, 0.010, 0.026), (0.110, 0.055, 0.010, 0.026), (0.110, 0.000, 0.010, 0.026)):
+        ctrl.box(F.P(u, v, 0.011), (w, h, 0.016), 'Btn_Black', bevel=0.002, segs=1, rot=R3)
+    # 12 V socket with its flip cap (round black, right of the EMSIS), headset jacks (chrome)
+    c = F.P(0.068, -0.082)
+    ctrl.cyl(c - F.N * 0.001, c + F.N * 0.006, 0.017, 'Btn_Black', n=24)
+    ctrl.cyl(c + F.N * 0.006, c + F.N * 0.010, 0.014, 'Btn_Black', n=20)
+    ctrl.box(c + F.Vv * 0.018 + F.N * 0.006, (0.010, 0.008, 0.006), 'Btn_Black', bevel=0.002, segs=1, rot=R3)
+    for u in (-0.172, -0.152):
+        c = F.P(u, -0.086)
+        ctrl.cyl(c - F.N * 0.001, c + F.N * 0.004, 0.0065, 'Chrome', n=18)
+        ctrl.cyl(c + F.N * 0.004, c + F.N * 0.0045, 0.0032, 'Btn_Black', n=12)
+    # screws round the plate (bright heads, as on the photo)
+    for (u, v) in ((-0.110, 0.095), (0.110, 0.095),
+                   (-0.200, -0.050), (0.205, -0.045), (0.290, -0.150), (-0.290, -0.150), (0.060, -0.340),
+                   (-0.068, -0.300)):
+        if PANEL.inside(outline, u, v):
+            c = F.P(u, v)
+            ctrl.cyl(c - F.N * 0.001, c + F.N * 0.0018, 0.0034, 'Chrome', n=10)
+    return F
+
+
+def leather_boot(ob):
+    """The Eclipse's sticks have a tan leather gaiter (fotos 01, 08) instead of the black rubber bellows."""
+    if 'Leather_Tan' not in MATS:
+        B.make_mat('Leather_Tan', B.srgb('#B06A2C'), rough=0.6)
+    for slot in ob.material_slots:
+        if slot.material is not None and slot.material.name == 'Rubber':
+            slot.material = MATS['Leather_Tan']
+
+
+def fixed_prerot_button(stick_ob, base, top):
+    """The red pre-rotator button of controls_ela.pistol_stick, as a fixed part of the rear stick."""
+    base, top = Vector(base), Vector(top)
+    d = (top - base).normalized()
+    fwd = (V(1, 0, 0) - d * d.x).normalized()
+    lat = d.cross(fwd).normalized()
+    g0 = top - d * 0.172
+    pc = g0 + d * 0.154 + fwd * 0.030 + lat * 0.008
+    pdir = (d * 0.6 + fwd * 0.8).normalized()
+    mb = MB('stick_rear_btn')
+    mb.cyl(pc - pdir * 0.003, pc + pdir * 0.004, 0.0058, 'Btn_Red', n=14)
+    btn = mb.finish(sharp_angle=40)
+    return B.join_objects(stick_ob.name, [stick_ob, btn])
+
+
+# front pilot's boots (hub frame X, Z and half spread) and the throttle cluster on the left wall at the sill
+FEET = (1.74, -2.27)
+FEET_Y = 0.13
+_TX, _TZ = 1.30, -2.02
+
+
 def build_ela10():
     ensure_mats()
     pod = build_hull()
@@ -1103,22 +1297,35 @@ def build_ela10():
 
     # ---- controls and crew: pilot in the FRONT seat, throttle on his left
     ctrl = MB('controls_static')
+    # the ELA family controls (controls_ela.py, the Eclipse photos 01/03/07/09): black ELA joystick grip with
+    # the red pre-rotator button under the thumb (newer ELA: a button on the stick, no lever), tan leather
+    # gaiter; on the left wall at the sill the throttle with the wheel-brake lever mounted on it, champagne
+    # knurled grips, brake master cylinder with its yellow-fluid reservoir (no pre-rotator lever, no roll
+    # trim lever on these photos)
+    if 'Alu_Champagne' not in MATS:
+        B.make_mat('Alu_Champagne', B.srgb('#B9AE8A'), metal=1.0, rough=0.5)
     stick_base = R(1.33, FLOOR_Z + 0.03)
-    stick, grip, axis = controls.gyro_stick(stick_base, R(1.24, -2.00))
-    knob, lever = controls.throttle_lever(ctrl, R(1.38, -2.03, 0.27))
+    stick_top = R(1.27, -2.00)
+    stick, grip, axis = CE.pistol_stick(stick_base, stick_top, prerot_button=True, tube_mat='Grip_Black')
+    leather_boot(stick)
+    tp = R(_TX, _TZ, hull_y(_TX, _TZ) - 0.030)
+    knob, lever = CE.throttle_assembly(ctrl, tp, prerot=False, roll_trim=False, grip_mat='Alu_Champagne',
+                                       arm_mat='Bracket_Black')
     pilot.build_pilot('pilot_front', FRONT_HIP, FRONT_BACK,
                       hands={'R': ('stick', grip, axis), 'L': ('knob', knob, lever)},
-                      feet={'L': R(1.86, -2.27, 0.08), 'R': R(1.86, -2.27, -0.08)}, knee_out=0.13,
+                      feet={'L': R(*FEET, FEET_Y), 'R': R(*FEET, -FEET_Y)}, knee_out=0.07,
                       elbow_out=0.05, rig=True)
-    controls.pedals(ctrl, pilot.JOINTS['pilot_front'], R.z(FLOOR_Z + 0.02))
-    tilt = 22.0
-    p0 = R(1.47, -1.89)
-    PANEL.build_panel(ctrl, p0, tilt, [pod, canopy], zone=(0.0, 0.035, 0.38, 0.14), cw=0.05, v_leg=-0.20,
-                      v_sb=-0.24, v_b=-0.265, top_arch=(0.30, 0.13, 0.175), max_u=0.32, leg_exp=0.25)
+    CE.pedals(ctrl, pilot.JOINTS['pilot_front'], R.z(FLOOR_Z + 0.02))
+    build_panel(ctrl, pod, canopy, front_eye())
+    RP.leg_section(RP.Frame(R(*PANEL_P0), PANEL_TILT))
     K.print_joints('pilot_front', R)
     ctrl = ctrl.finish(sharp_angle=40)
-    # dual controls: passenger stick (static)
-    rstick, _g, _a = controls.gyro_stick(R(0.62, FLOOR_Z + 0.03), R(0.57, -2.00), name='stick_rear')
+    # dual controls: passenger stick (static), same ELA grip with its pre-rotator button fixed
+    rs_base, rs_top = R(0.62, FLOOR_Z + 0.03), R(0.59, -1.99)
+    rstick, _g, _a = CE.pistol_stick(rs_base, rs_top, name='stick_rear', prerot_button=False,
+                                     tube_mat='Grip_Black')
+    leather_boot(rstick)
+    rstick = fixed_prerot_button(rstick, rs_base, rs_top)
     pilot.build_pilot('pilot_rear', REAR_HIP, REAR_BACK,
                       hands={'R': ('rest', REAR_HIP + V(0.19, -0.16, 0.13), None),
                              'L': ('rest', REAR_HIP + V(0.19, 0.16, 0.13), None)},

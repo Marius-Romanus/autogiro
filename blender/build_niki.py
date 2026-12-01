@@ -29,6 +29,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import gyrokit as K  # noqa: E402
 from gyrokit import B, E, V, MB, MATS, TAU, lerp, catmull, airfoil_ring, pilot, controls, PANEL  # noqa: E402
+import realpanel as RP  # noqa: E402
 
 # ---- hub frame ------------------------------------------------------------------------------------
 GROUND = -2.78                     # rotor hub 2.78 m above the ground (2.85 m to the top of the head)
@@ -636,6 +637,190 @@ def build_cockpit():
     return mb.finish(sharp_angle=40, wn=True)
 
 
+# ---- instrument pod (real Niki panel, factory brochure photos) -----------------------------------
+# .claude/cabinas/niki: Robinson R22-style pod in the nose: matt black face, three instruments on top
+# (ASI, variometer, altimeter), a row of four and a row of three teal/blue AVIASPORT gauges, then a
+# neck down between the pilot's knees with LAND / STROB / NAV, the two green bar displays, START and
+# MAG1 / MAG2; grey stitched-leather hood round it, white leather at the lower shoulders, compass on top.
+# Millimetres, u to the pilot's right, v up the plate, v = 0 on the top row. Measured on brochure p. 7
+# (0.877 mm/px, 9 deg roll removed); the pod is symmetric, the photo's left-right shift (camera on the
+# right) is taken out: instruments centred, the neck items keep their place relative to the neck.
+PANEL_P0 = (1.66, -1.83)          # hub frame: plane and position of the old pedestal panel
+PANEL_TILT = 18.0
+FEET_X, FEET_Y = 1.72, 0.19         # the pilot's feet (were X 1.80, y 0.13)
+PANEL_HALF = [(0, -430), (82, -430), (93, -425), (96, -414), (96, -240), (99, -222), (106, -205), (112, -185),
+              (116, -163), (126, -152), (146, -143), (160, -128), (165, -105), (165, -60), (162, -20), (155, 20),
+              (148, 42), (138, 60), (122, 72), (100, 78), (0, 78)]
+# Every dial is drawn larger than the real one, as far as its neighbours allow (owner's rule: the real
+# layout, but it must read from the seat 70-80 cm away): ASI / altimeter 80 / 83 -> 88, variometer
+# 53 -> 58, rotor and engine rpm 55 / 57 -> 75 (row
+# spread from 75 to 78-80 mm pitch to make room), coolant / oil temperature 57 -> 66, the bottom row 54-57 -> 62.
+FACE = dict(faceColor='#17244c', needle='w')
+BRAND = dict(FACE, brand='AVIASPORT')       # printed on the engine gauges, not on the top row
+PANEL_SLOTS = [
+    # ASI: printed 0-180 km/h; the scale starts low on the left (40 at 7 o'clock) and ends at 1 o'clock
+    dict(k='asi', u=-80, v=0, d=88, unit='km/h', max=180, step=20, minor=10, **{'from': 165, 'to': 390}, **FACE),
+    dict(k='vsi', u=0, v=9, d=58, unit='m/s', max=10, **FACE),
+    dict(k='alt', u=80, v=0, d=88, **FACE),
+    dict(k='rotor', u=-118, v=-100, d=76, title='ROTOR', **BRAND),
+    dict(k='engine', u=-40, v=-100, d=75, title='RPM x1000', **BRAND),
+    dict(k='water', u=40, v=-100, d=66, min=50, max=150, major=20, minor=10, title='COOLANT', **BRAND),
+    dict(k='oilt', u=118, v=-100, d=66, min=50, max=150, major=20, minor=10, title='OIL', **BRAND),
+    dict(k='fuelp', u=-75, v=-184, d=62, title='FUEL PR', **BRAND),
+    dict(k='fuel', u=0, v=-184, d=62, **BRAND),
+    dict(k='oilp', u=75, v=-184, d=62, max=8, major=1, minor=0.5, title='OIL', **BRAND),
+    # the two green-lit vertical bar displays in one frame (function not printed: drawn as the electric
+    # pitch and roll trim positions, the trims the brochure lists)
+    dict(k='ledbar', u=34, v=-304, w=14, h=56, src='trim', n=9, color='g', bezel='flat', lift=0.003),
+    dict(k='ledbar', u=58, v=-304, w=14, h=56, src='rtrim', n=9, color='g', bezel='flat', lift=0.003),
+]
+PANEL_ITEMS = [
+    # four small chrome-rimmed lamps / dimmers (function not printed)
+    dict(type='btn', u=-58, v=-45, d=8, color='w'), dict(type='btn', u=-34, v=-45, d=8, color='w'),
+    dict(type='btn', u=60, v=-55, d=8, color='w'), dict(type='btn', u=84, v=-55, d=8, color='w'),
+    dict(type='label', text='L', u=-29, v=-38, size=7), dict(type='label', text='R', u=29, v=-38, size=7),
+    dict(type='toggle', id='land', u=12, v=-245, label='LAND', lp='t', size=6),
+    dict(type='toggle', id='strobe', u=37, v=-245, label='STROB', lp='t', size=6),
+    dict(type='toggle', id='nav', u=64, v=-245, label='NAV', lp='t', size=6),
+    dict(type='label', text='OFF', u=12, v=-264, size=5.5), dict(type='label', text='OFF', u=37, v=-264, size=5.5),
+    dict(type='label', text='OFF', u=64, v=-264, size=5.5),
+    dict(type='toggle', id='master', u=-48, v=-376, label='MASTER', lp='t', size=5.5),
+    dict(type='btn', u=-2, v=-374, d=22, color='w'),
+    dict(type='label', text='START', u=-2, v=-352, size=6),
+    dict(type='toggle', id='ign1', u=40, v=-378, label='MAG1', lp='t', size=6),
+    dict(type='toggle', id='ign2', u=65, v=-378, label='MAG2', lp='t', size=6),
+]
+
+
+def _mm(d, k=0.001):
+    out = dict(d)
+    for key in ('u', 'v', 'd', 'w', 'h', 'size'):
+        if key in out:
+            out[key] = out[key] * k
+    return out
+
+
+def clamp_inside(p, margin=0.012):
+    """Keep a Blender point inside the hull (lateral clamp at its height)."""
+    X, Z = p.x - R.dx, p.z - R.dz
+    w = max(0.0, hull_y(X, Z) - margin)
+    return V(p.x, max(-w, min(w, p.y)), p.z)
+
+
+def _offset(poly, d):
+    """Closed CCW polygon offset outward by d (vertex normals)."""
+    n = len(poly)
+    out = []
+    for i in range(n):
+        (x0, y0), (x1, y1), (x2, y2) = poly[i - 1], poly[i], poly[(i + 1) % n]
+        nx, ny = 0.0, 0.0
+        for (ax, ay, bx, by) in ((x0, y0, x1, y1), (x1, y1, x2, y2)):
+            L = math.hypot(bx - ax, by - ay) or 1.0
+            nx += (by - ay) / L
+            ny += -(bx - ax) / L
+        L = math.hypot(nx, ny) or 1.0
+        out.append((x1 + nx / L * d, y1 + ny / L * d))
+    return out
+
+
+def build_niki_panel(ctrl, pod, canopy, eye):
+    RP.ensure_materials()
+    for nm, hexc, rough in (('Niki_Leather', '#56585D', 0.72), ('Niki_LeatherW', '#D9D8D2', 0.6)):
+        if nm not in MATS:
+            B.make_mat(nm, B.srgb(hexc), rough=rough)
+    p0 = R(*PANEL_P0)
+    F = RP.Frame(p0, PANEL_TILT)
+    half = [(u * 0.001, v * 0.001) for (u, v) in PANEL_HALF]
+    outline = RP.clip_to_hull(F, RP.chaikin(RP.mirror(half), 1), [pod, canopy], margin=0.030, origin=(0.0, -0.10))
+    RP.build(ctrl, p0, PANEL_TILT, outline, slots=[_mm(s) for s in PANEL_SLOTS], items=[_mm(i) for i in PANEL_ITEMS],
+             style={'finish': 'black'}, eye=eye, turbo=True)
+    R3 = F.R()
+    # L / R slider under the variometer: black plate, white rocker with a dark centre
+    ctrl.box(F.P(0, -0.047, 0.001), (0.050, 0.020, 0.003), 'Btn_Black', bevel=0.001, segs=1, rot=R3)
+    ctrl.box(F.P(0, -0.047, 0.004), (0.036, 0.012, 0.005), 'Btn_White', bevel=0.004, segs=2, rot=R3)
+    ctrl.box(F.P(0, -0.047, 0.0068), (0.008, 0.0125, 0.003), 'Btn_Black', bevel=0.001, segs=1, rot=R3)
+    # frame of the two bar displays, red fuse holders under MAG1 / MAG2
+    ctrl.box(F.P(0.046, -0.304, 0.001), (0.050, 0.072, 0.002), 'Btn_Black', bevel=0.002, segs=1, rot=R3)
+    for u in (0.030, 0.050):
+        ctrl.box(F.P(u, -0.405, 0.006), (0.016, 0.022, 0.012), 'Btn_Red', bevel=0.002, segs=1, rot=R3)
+    # leather hood: a rolled lip 16 mm round the face, standing 12 mm proud of it, then the body runs
+    # forward into the nose; white leather on the lower shoulders (photos 01 / 03)
+    lip = _offset(outline, 0.016)
+    rings = [[F.P(u, v, -0.003) for (u, v) in outline],
+             [clamp_inside(F.P(u, v, 0.012)) for (u, v) in _offset(outline, 0.010)],
+             [clamp_inside(F.P(u, v, 0.004)) for (u, v) in lip],
+             [clamp_inside(F.P(u, v, -0.12)) for (u, v) in lip],
+             [clamp_inside(F.P(u * 0.9, v * 0.9 - 0.02, -0.26)) for (u, v) in outline]]
+    n = len(outline)
+
+    def white(u, v):
+        return -0.26 < v < -0.12 and abs(u) > 0.09
+    for k in range(len(rings) - 1):
+        a, b = rings[k], rings[k + 1]
+        for i in range(n):
+            j = (i + 1) % n
+            u, v = outline[i]
+            mat = 'Niki_LeatherW' if k < 3 and white(u, v) else 'Niki_Leather'
+            ctrl.faces([a[i], a[j], b[j], b[i]], [[0, 1, 2, 3]], mat, smooth=True)
+    ctrl.faces(rings[-1], [list(range(n))[::-1]], 'Niki_Leather', smooth=False)
+    # the pod goes on down to the floor between the pilot's legs (carbon below the face)
+    vb = -0.43
+    zf = R.z(-2.362)
+    top = F.P(0, vb + 0.01, -0.12)
+    h = (top.z - zf) / math.cos(math.radians(PANEL_TILT))
+    ctrl.box(top - F.Vv * (h * 0.5), (0.27, 0.22, h), 'Carbon', bevel=0.02, segs=2, rot=K.rot_y(PANEL_TILT))
+    # compass on top of the hood: a small black box leaning back, its card behind a window
+    cv = 0.078 + 0.040
+    RP.build(ctrl, p0, PANEL_TILT - 8, RP.rounded_rect(0.062, 0.056, 0.008, 0.0, cv),
+             slots=[dict(k='compass', u=0.0, v=cv, d=0.052, bezel='flat')], style={'finish': 'black'},
+             name='panel_face_2', eye=eye)
+    F2 = RP.Frame(p0, PANEL_TILT - 8)
+    box = [F2.P(su * 0.032, cv + sv * 0.029, 0.0) for (su, sv) in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    for k in range(4):
+        a, b = box[k], box[(k + 1) % 4]
+        ctrl.faces([a, b, b - F2.N * 0.06, a - F2.N * 0.06], [[0, 1, 2, 3]], 'Btn_Black', smooth=False)
+    ctrl.faces([p - F2.N * 0.06 for p in box], [[3, 2, 1, 0]], 'Btn_Black', smooth=False)
+    ctrl.box(F2.P(0, cv - 0.032, -0.03), (0.05, 0.03, 0.012), 'Btn_Black', bevel=0.003, segs=1, rot=F2.R())
+    return F
+
+
+def niki_stick(base, top, name='stick'):
+    """Niki stick (brochure photos): polished chrome tube (28 mm) straight up from the floor boot, black
+    ribbed foam grip ~130 mm long, a little fuller at the top, rounded end; no buttons visible from the
+    front. The generic grip it replaces had a pre-rotator thumb button: kept, small, on the pilot's side
+    of the grip head (not seen in the photos). Returns (object, hand point, grip axis)."""
+    controls.ensure_materials()
+    if 'Chrome' not in MATS:
+        B.make_mat('Chrome', B.srgb('#E6E8EA'), metal=1.0, rough=0.08)
+    mb = MB(name)
+    base, top = Vector(base), Vector(top)
+    d = (top - base).normalized()
+    fwd = (V(1, 0, 0) - d * d.x).normalized()
+    lat = d.cross(fwd).normalized()
+    H = 0.135
+    g0 = top - d * H
+    boot = [(0.0, 0.0), (0.050, 0.0), (0.050, 0.010), (0.043, 0.020), (0.046, 0.030), (0.037, 0.042),
+            (0.040, 0.052), (0.030, 0.064), (0.032, 0.074), (0.022, 0.086), (0.016, 0.096), (0.0, 0.098)]
+    mb.lathe(boot, base, d, 'Rubber', n=20)
+    mb.cyl(base, g0 + d * 0.015, 0.014, 'Chrome', n=16)
+    # foam grip: six soft ribs, fuller toward the top, dome on the end
+    prof = [(0.0, 0.0), (0.0175, 0.0), (0.0185, 0.004)]
+    for k in range(6):
+        h0 = 0.008 + k * 0.019
+        r = 0.0185 + 0.0025 * k / 5
+        prof += [(r - 0.0018, h0), (r, h0 + 0.0045), (r, h0 + 0.0145), (r - 0.0018, h0 + 0.019)]
+    prof += [(0.0205, 0.122), (0.0185, 0.128), (0.013, 0.1335), (0.0, H)]
+    mb.lathe(prof, g0, d, 'Grip_Rubber', n=22)
+    ob = mb.finish(origin=base, sharp_angle=40)
+    pb = MB('prerot_btn')
+    pc = g0 + d * 0.120 - fwd * 0.014 + lat * 0.012
+    nb = (d * 0.4 - fwd * 0.6 + lat * 0.7).normalized()
+    pb.cyl(pc, pc + nb * 0.006, 0.0055, 'Btn_Black', n=12)
+    pbo = pb.finish(origin=pc, sharp_angle=40)
+    controls.anim(pbo, dict(src='pre', move=tuple(-nb * 0.003), parent=name))
+    return ob, g0 + d * 0.060, d
+
+
 def build_niki():
     for nm, hexc in (('Decal_Yellow', '#F2C21B'),):
         if nm not in MATS:
@@ -655,27 +840,23 @@ def build_niki():
     cockpit = build_cockpit()
 
     # ---- controls and crew
+    b = math.radians(FRONT_BACK)
+    u = V(-math.sin(b), 0, math.cos(b))
+    eye = FRONT_HIP + u * pilot.SPINE + u * 0.13 + V(0.035, 0, 0.072) + V(0.077, 0, 0.007)
     ctrl = MB('controls_static')
     stick_base = R(1.40, -2.335)
-    stick, grip, axis = controls.gyro_stick(stick_base, R(1.40, -1.86))
+    # the stick as the brochure shows it (chrome tube, black ribbed grip); throttle, brakes and pedals
+    # are not documented (.claude/cabinas/niki/SPEC.md): the generic ones stay
+    stick, grip, axis = niki_stick(stick_base, R(1.40, -1.86))
     knob, lever = controls.throttle_lever(ctrl, R(1.26, -1.96, 0.30))
+    # feet either side of the pod's neck, which runs down to the floor between the legs (R22 style)
     pilot.build_pilot('pilot_front', FRONT_HIP, FRONT_BACK,
                       hands={'R': ('stick', grip, axis), 'L': ('knob', knob, lever)},
-                      feet={'L': R(1.80, -2.22, 0.13), 'R': R(1.80, -2.22, -0.13)}, knee_out=0.08, elbow_out=0.10,
-                      rig=True)
+                      feet={'L': R(FEET_X, -2.22, FEET_Y), 'R': R(FEET_X, -2.22, -FEET_Y)}, knee_out=0.05,
+                      elbow_out=0.10, rig=True)
     controls.pedals(ctrl, pilot.JOINTS['pilot_front'], R.z(-2.355))
-    # narrow pedestal panel ahead of the stick (photo: three rows of round gauges, compass on top)
-    tilt = 18.0
-    p0 = R(1.66, -1.83)
-    PANEL.build_panel(ctrl, p0, tilt, [pod, canopy], zone=(0.0, 0.025, 0.37, 0.14), cw=0.055, v_leg=-0.10,
-                      v_sb=-0.22, v_b=-0.42, top_arch=(0.215, 0.088, 0.135), max_u=0.215, leg_exp=0.3)
-    t = math.radians(tilt)
-    upv, nrm = V(math.sin(t), 0, math.cos(t)), V(-math.cos(t), 0, math.sin(t))
-    # compass on the panel top, pedestal foot down to the floor
-    cp = p0 + upv * 0.15 - nrm * 0.02
-    ctrl.box(cp, (0.06, 0.07, 0.05), 'Panel', bevel=0.012, segs=2)
-    ctrl.box(cp + V(-0.031, 0, 0.0), (0.004, 0.04, 0.03), 'Gauge_Face', bevel=0.002, segs=1)
-    ctrl.box(R(1.76, -2.24), (0.09, 0.09, 0.24), 'Panel', bevel=0.02, segs=2, rot=K.rot_y(tilt))
+    PF = build_niki_panel(ctrl, pod, canopy, eye)
+    RP.leg_section(PF)
     K.print_joints('pilot_front', R)
     ctrl = ctrl.finish(sharp_angle=40)
     pilot.build_pilot('pilot_rear', REAR_HIP, REAR_BACK,
@@ -723,7 +904,7 @@ def build_niki():
         'rotor': HUB, 'rotor_head': PIVOT, 'prop': PROP, 'rudder': rud_origin, 'stick': stick_base,
         'eye_front': eye, 'nose_wheel': R(NOSE[0], NOSE[1]), 'wheel_L': V(ax.x, MAIN_Y, ax.z),
         'wheel_R': V(ax.x, -MAIN_Y, ax.z), 'pilot_rear': None,
-    })
+    }, drop=('key',))      # START button and MAG1 / MAG2 toggles, no key switch (brochure photos)
 
     def g(p):
         return '(%.3f, %.3f, %.3f)' % (p.x, p.z, -p.y)

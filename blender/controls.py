@@ -198,3 +198,33 @@ def rig_nodes(name='pilot_front'):
         for part in ('arm%s_up', 'arm%s_lo', 'hand%s', 'leg%s_up', 'leg%s_lo', 'foot%s'):
             out[name + '_' + part % s] = None
     return out
+
+
+# ---------------------------------------------------------------------------
+# Controls of one aircraft: any node can declare how the sim moves it
+# ---------------------------------------------------------------------------
+def anim(ob, *specs):
+    """Declare how the sim animates node `ob` (src/aircraft/AircraftView.ts reads extras['anim']).
+    Each spec: dict(src=, axis=(x, y, z), angle=deg, move=(dx, dy, dz), parent='node').
+      src     thr (throttle 0..1) · brake (wheel brake 0..1; stays at 1 with the parking brake) ·
+              pre (pre-rotator 0..1 while engaged) · rbrake (rotor brake 0..1) · trim, pitch, roll,
+              yaw (-1..1; pitch +1 = stick back, roll +1 = right, yaw +1 = right pedal)
+      axis    rotation axis in Blender axes (+X forward, +Y left, +Z up); the node turns `angle`
+              degrees about it (right-hand rule) when the source is 1. About +Y a positive angle
+              tips the top of a lever FORWARD.
+      move    translation (m) when the source is 1 (push buttons, plungers)
+      parent  node that carries this one (a lever mounted on the stick or on the throttle)
+    The node is drawn at its rest pose (source = 0), origin on the pivot. A node named `stick`,
+    `throttle`, `throttle_brake`, `brake_lever`, `starter_lever`, `pedal_L/R` that declares an anim
+    replaces the sim's built-in motion for that name. The pilot's right hand follows `stick` and the
+    left one `throttle`, whatever moves them."""
+    import json
+    out = []
+    for s in specs:
+        d = dict(s)
+        for k in ('axis', 'move'):
+            if k in d:
+                d[k] = [round(float(x), 5) for x in d[k]]
+        out.append(d)
+    ob['anim'] = json.dumps(out, separators=(',', ':'))
+    return ob

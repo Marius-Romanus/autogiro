@@ -28,6 +28,8 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import gyrokit as K  # noqa: E402
 from gyrokit import B, E, V, MB, MATS, TAU, lerp, catmull, airfoil_ring, pilot, controls, PANEL  # noqa: E402
+import realpanel as RP  # noqa: E402
+import controls_autogyro as AG  # noqa: E402
 
 # ---- photo 28 (1920 x 1079, nose to the right) -> hub frame --------------------------------------
 PH_HX, PH_HY, PH_PPM = 943.0, 222.0, 271.0
@@ -303,7 +305,8 @@ def split_canopy(pod):
     bm.to_mesh(pod.data)
     bm.free()
     return K.split_glass(pod, lambda c: PANEL.inside(glass, c.x, c.z),
-                         frame_r=0.0065, frame_mat='Decal_Black', seal=True, thickness=0.012, name='canopy')
+                         # (the real canopy sits flush in a frame of the body colour: no black rubber round it)
+                         frame_r=0.0065, frame_mat='Paint_White', seal=False, thickness=0.012, name='canopy')
 
 
 # ---- pylon fairing: (LE x, LE z, TE x, TE z, half thickness) in the hub frame; LE = photo front edge
@@ -575,6 +578,136 @@ def build_cockpit():
     return mb.finish(sharp_angle=40, wn=True)
 
 
+# ---- instrument panel: the "Standard" analogue panel of the POH (rev 4.1, p. 7-18) ----------------------
+# Traced on the POH drawing (.claude/cabinas/calidus/fotos/01: 3 1/8 in ASI = 84 mm -> 0.533 px/mm) in
+# millimetres from the centre of the airspeed indicator (u to the pilot's right, v up the plate); look and
+# colours from the brochure render (11) and the brochure cockpit photo (10). Anthracite powder-coated plate:
+# wide arch with a wing tip each side, a stem down between the pilot's legs forking into two legs at the
+# floor (the stick gaiter between them), the warning-lamp row along the top of the arch, the compass on a
+# pedestal on the apex.
+PANEL_S = 1.0
+PANEL_TILT = 22.0                  # the plane of the old generic panel, fitted to this hull
+PANEL_P0 = (1.46, -1.95)           # hub frame: centre of the airspeed indicator
+# right half of the outline from the top of the gap between the legs, down the right leg, up the lower
+# edge of the arch to the right wing tip and over the arch to the apex (both halves of the drawing averaged)
+PANEL_HALF = [(0, -288), (26, -290), (37, -298), (39, -310), (39, -455), (84, -455), (84, -122), (87, -108),
+              (93, -95), (103, -80), (118, -66), (142, -56), (175, -50), (215, -49), (250, -53), (272, -63),
+              (286, -79), (300, -95), (320, -104), (346, -108), (349, -98), (344, -78), (337, -60), (330, -44),
+              (321, -22), (312, 0), (301, 24), (290, 46), (277, 69), (261, 91), (246, 114), (227, 136), (205, 159),
+              (180, 181), (147, 204), (110, 224), (68, 237), (30, 242), (0, 243)]
+# The eye is ~70 cm from the plate: every dial is drawn larger than the real one as far as its neighbours
+# allow (owner's rule): the 3 1/8 in ASI / altimeter / VSI 84-90 -> 100 mm, the 52 mm engine and rotor
+# tachometers (63-66 mm with bezel) -> 86 mm (both moved ~10 mm outward to make room), the other 52 mm
+# engine gauges (59-63 mm) -> 76 mm, MAP 66 -> 78, trim/brake pressure 63 -> 66, compass 56 -> 66.
+PANEL_SLOTS = [
+    dict(k='asi', u=0, v=0, d=100, max=200, step=20, minor=10, to=324, arcs=[[30, 130, 'g'], [130, 185, 'y']],
+         red=185),
+    dict(k='vsi', u=-107, v=0, d=100),
+    dict(k='alt', u=109, v=-3, d=100),
+    dict(k='engine', u=-188, v=84, d=86, needle='o'),
+    dict(k='rotor', u=-122, v=143, d=86, needle='o'),
+    dict(k='oilp', u=-39, v=170, d=76, needle='o'),
+    dict(k='oilt', u=40, v=170, d=76, needle='o'),
+    dict(k='cht', u=117, v=146, d=76, needle='o'),
+    dict(k='fuel', u=180, v=94, d=76),
+    dict(k='map', u=-42, v=88, d=78),
+    dict(k='blank', u=41, v=88, d=78, title='CAS'),
+    dict(k='trimg', u=202, v=21, d=66, face='white', max=10, major=2, minor=1, title='', unit='bar'),
+    dict(k='device', u=203, v=-28, w=54, h=16, title='Roll Trim'),
+    dict(k='com', u=-41, v=-89, w=66, h=66, brand='ATR 833'),
+    dict(k='xpdr', u=42, v=-89, w=66, h=66),
+    dict(k='device', u=-59, v=-264, w=40, h=40, title='ELT'),
+    dict(k='hobbs', u=-6, v=-264, w=48, h=22),
+    dict(k='lcd', u=46, v=-264, w=48, h=28, rows=[['', 'brg', '°C', 1]], bg='#0d1410', ink='#7dff9a'),
+] + [dict(k='lamp', u=u, v=v, d=12, id=i, color=c) for (u, v, i, c, _t) in (
+    (-119, 195, 'gen', 'a', 'Gen'), (-94, 204, 'lowvolt', 'a', 'Low Volt'), (-69, 211, 'oilp', 'r', 'Oil P'),
+    (-47, 215, 'water', 'r', 'Water'), (-21, 218, 'fire', 'r', 'Fire'), (21, 218, 'canopy', 'r', 'Canopy'),
+    (47, 215, 'clutch', 'a', 'Clutch'), (69, 211, 'tcu_warn', 'r', 'Boost'), (92, 203, 'tcu_caution', 'a', 'Caution'),
+    (116, 196, 'fuel', 'r', 'Low Fuel'))]
+LAMP_LABELS = [(-119, 195, 'Gen'), (-94, 204, 'Low Volt'), (-69, 211, 'Oil P'), (-47, 215, 'Water'),
+               (-21, 218, 'Fire'), (21, 218, 'Canopy'), (47, 215, 'Clutch'), (69, 211, 'Boost'),
+               (92, 203, 'Caution'), (116, 196, 'Low Fuel')]
+PANEL_ITEMS = [
+    # left wing: pneumatic mode selector, overdrive button, headset / audio sockets
+    dict(type='rotary', id='flight', u=-205, v=16, d=41, a0=40, a1=-40),
+    dict(type='label', text='Flight', u=-224, v=42, size=6.5),
+    dict(type='label', text='Brake', u=-176, v=36, size=6.5),
+    dict(type='btn', u=-264, v=22, d=25, color='k'),
+    dict(type='label', text='Overdrive', u=-270, v=44, size=6),
+    dict(type='btn', u=-294, v=-5, d=12, color='k'),
+    dict(type='btn', u=-301, v=-28, d=12, color='k'),
+    dict(type='btn', u=-312, v=-69, d=24, color='k'),
+    dict(type='btn', u=-280, v=-62, d=10, color='k'),
+    # right wing: cooling fan, 12 V socket, cabin heat, logo and registration plate
+    dict(type='btn', u=268, v=33, d=18, color='r'),
+    dict(type='label', text='Fan', u=268, v=50, size=6),
+    dict(type='btn', u=269, v=-19, d=30, color='k'),
+    dict(type='label', text='12V', u=269, v=2, size=5.5),
+    dict(type='knob', u=298, v=-56, d=16),
+    dict(type='knob', u=318, v=-80, d=16),
+    dict(type='label', text='Cabin Heat', u=296, v=-36, size=5),
+    dict(type='label', text='AutoGyro', u=109, v=84, size=8),
+    dict(type='label', text=REG, u=247, v=70, size=8),
+    dict(type='frame', u=247, v=70, w=42, h=14, r=1.5),
+    # stem: magnetos, key, avionics master, rocker row, hour meter / rotor bearing temperature labels
+    dict(type='toggle', id='ign1', u=-40, v=-155, label='Mag 1', lp='t', size=6),
+    dict(type='toggle', id='ign2', u=-16, v=-155, label='Mag 2', lp='t', size=6),
+    dict(type='key', u=38, v=-156, labels=['Off', 'On', 'Start'], angles=[-35, 10, 60], size=5.5),
+    dict(type='toggle', id='avionics', u=-56, v=-203, label='Avionics', lp='t', size=5),
+    dict(type='toggle', id='land', u=-28, v=-203, label='Lights', lp='b', size=5, shape='rocker', color='w'),
+    dict(type='toggle', id='nav', u=-6, v=-203, label='Nav', lp='b', size=5, shape='rocker', color='w'),
+    dict(type='toggle', id='strobe', u=16, v=-203, label='Strobes', lp='b', size=5, shape='rocker', color='w'),
+    dict(type='toggle', id='pump2', u=38, v=-203, label='P2', lp='b', size=5, shape='rocker', color='w'),
+    dict(type='label', text='Total Hours', u=-5, v=-244, size=5),
+    dict(type='label', text='Rotor Brg. Temp', u=46, v=-244, size=5),
+] + [dict(type='label', text=t, u=u, v=v + 10, size=4.2) for (u, v, t) in LAMP_LABELS]
+# fuse column on the left leg (automotive blade fuses: tan 5 A, red 10 A, blue 15 A) and the circuit names
+# printed on the right leg (POH 7.11 fuse table)
+FUSES = [('P2', 't'), ('TCU', 't'), ('Gen 1', 't'), ('Gen 2', 't'), ('Cockpit', 't'), ('Avionics', 'r'),
+         ('Lights', 'b'), ('Start', 't'), ('Fan', 't'), ('Fan', 'r'), ('Vent', 't'), ('Trim', 't')]
+FUSE_V0, FUSE_DV = -322, -9.0
+
+
+def build_panel(ctrl, pod, canopy, eye):
+    k = 0.001 * PANEL_S
+
+    def sc(d):
+        out = dict(d)
+        for key in ('u', 'v', 'd', 'w', 'h', 'size', 'r'):
+            if key in out:
+                out[key] = out[key] * k
+        return out
+    half = [(u * k, v * k) for (u, v) in PANEL_HALF]
+    p0 = R(*PANEL_P0)
+    F = RP.Frame(p0, PANEL_TILT)
+    outline = RP.clip_to_hull(F, RP.chaikin(RP.mirror(half), 1), [pod, canopy], margin=0.006, origin=(0.0, -0.05))
+    items = [sc(i) for i in PANEL_ITEMS]
+    items += [sc(dict(type='label', text=t, u=62, v=FUSE_V0 + j * FUSE_DV, size=5.5)) for j, (t, _c) in
+              enumerate(FUSES)]
+    RP.build(ctrl, p0, PANEL_TILT, outline, slots=[sc(s) for s in PANEL_SLOTS], items=items,
+             style={'finish': 'grey', 'color': '#3b3d40'}, eye=eye, turbo=True)
+    # blade fuses (modelled: no fuse item in realpanel)
+    if 'Fuse_Tan' not in MATS:
+        B.make_mat('Fuse_Tan', B.srgb('#C9A66B'), rough=0.4)
+    fm = {'t': 'Fuse_Tan', 'r': 'Btn_Red', 'b': 'Btn_Blue'}
+    R3 = F.R()
+    ctrl.box(F.P(-0.062, (FUSE_V0 + FUSE_DV * (len(FUSES) - 1) / 2) * k, 0.002),
+             (0.020, abs(FUSE_DV) * len(FUSES) * k + 0.006, 0.004), 'Btn_Black', bevel=0.001, segs=1, rot=R3)
+    for j, (_t, c) in enumerate(FUSES):
+        ctrl.box(F.P(-0.062, (FUSE_V0 + j * FUSE_DV) * k, 0.0055), (0.012, 0.0062, 0.004), fm[c], bevel=0.0008,
+                 segs=1, rot=R3)
+    # compass on its pedestal on the apex: black stalk + a small plate of its own for the live compass
+    top = F.P(-0.004, 0.236)
+    cv = 0.266
+    ctrl.cyl(top - F.N * 0.012, F.P(-0.004, cv - 0.02, -0.012), 0.016, 'Btn_Black', n=16)
+    RP.build(ctrl, F.P(-0.004, cv, 0.004), PANEL_TILT, RP.rounded_rect(0.072, 0.072, 0.022), name='panel_face_2',
+             slots=[dict(k='compass', u=0.0, v=0.0, d=0.066)], style={'finish': 'black'}, eye=eye, thickness=0.02)
+    for du in (-0.036, 0.0, 0.036):
+        o = F.P(-0.004 + du, cv + 0.036)
+        print('  calidus: compass top %+.3f -> glass %.3f m above' % (du, PANEL.ray([pod, canopy], o, V(0, 0, 1), 1.0) or -1))
+    return F
+
+
 def build_calidus():
     pod = build_hull()
     lines = build_hull_lines(pod)
@@ -593,21 +726,27 @@ def build_calidus():
     # ---- controls and crew: pilot in the FRONT seat, throttle quadrant on his left
     ctrl = MB('controls_static')
     stick_base = R(1.255, -2.335)
-    stick, grip, axis = controls.gyro_stick(stick_base, R(1.20, -1.83))
-    knob, lever = controls.throttle_lever(ctrl, R(1.06, -2.02, 0.285))
+    b = math.radians(FRONT_BACK)
+    u = V(-math.sin(b), 0, math.cos(b))
+    eye = FRONT_HIP + u * pilot.SPINE + u * 0.13 + V(0.035, 0, 0.072) + V(0.077, 0, 0.007)
+    # the real controls (POH 7.9, brochure photo 10): light-grey "Comfort" grip on a light-grey shaft in a
+    # black leather gaiter; throttle / wheel brake with pawl / choke quadrant on the left wall, on a
+    # light-grey side panel
+    stick, grip, axis = AG.comfort_stick(stick_base, R(1.20, -1.83), boot_r=0.055, boot_h=0.17)
+    qp = R(1.04, -2.03, 0.0)
+    qp.y = hull_y(1.04, -2.03) - 0.06
+    if 'Side_Panel' not in MATS:
+        B.make_mat('Side_Panel', B.srgb('#BFC2C4'), rough=0.55)
+    ctrl.box(V(qp.x - 0.02, qp.y + 0.010, qp.z - 0.06), (0.42, 0.008, 0.20), 'Side_Panel', bevel=0.006, segs=1)
+    knob, lever = AG.quadrant(ctrl, qp)
     feet_z = -2.20
     pilot.build_pilot('pilot_front', FRONT_HIP, FRONT_BACK,
                       hands={'R': ('stick', grip, axis), 'L': ('knob', knob, lever)},
-                      feet={'L': R(1.56, feet_z, 0.12), 'R': R(1.56, feet_z, -0.12)}, knee_out=0.04,
+                      feet={'L': R(1.48, feet_z, 0.15), 'R': R(1.48, feet_z, -0.15)}, knee_out=0.04,
                       elbow_out=0.06, rig=True)
     controls.pedals(ctrl, pilot.JOINTS['pilot_front'], R.z(FLOOR_Z + 0.03))
-    tilt = 22.0
-    p0 = R(1.46, -1.95)
-    PANEL.build_panel(ctrl, p0, tilt, [pod, canopy], zone=(0.0, 0.035, 0.38, 0.14), cw=0.062, v_leg=-0.06,
-                      v_sb=-0.26, v_b=-0.33, top_arch=(0.26, 0.05, 0.13), max_u=0.30, leg_exp=0.25)
-    t = math.radians(tilt)
-    upv, nrm = V(math.sin(t), 0, math.cos(t)), V(-math.cos(t), 0, math.sin(t))
-    ctrl.box(p0 + upv * 0.135 - nrm * 0.07, (0.17, 0.52, 0.02), 'Panel', bevel=0.01, segs=2, rot=K.rot_y(-8))
+    F = build_panel(ctrl, pod, canopy, eye)
+    RP.leg_section(F)
     K.print_joints('pilot_front', R)
     ctrl = ctrl.finish(sharp_angle=40)
     pilot.build_pilot('pilot_rear', REAR_HIP, REAR_BACK,
@@ -630,10 +769,6 @@ def build_calidus():
     det = det.finish(sharp_angle=50)
     script = K.decal_text(pod, 'calidus', R.x(1.05), R.z(-2.135), size=0.075, mat='Paint_White')
 
-    b = math.radians(FRONT_BACK)
-    u = V(-math.sin(b), 0, math.cos(b))
-    head = FRONT_HIP + u * pilot.SPINE + u * 0.13 + V(0.035, 0, 0.072)
-    eye = head + V(0.077, 0, 0.007)
     K.make_eye(eye)
     K.clearance(['pilot_front'], [bpy.data.objects.get('panel_face'), ctrl, pod, cockpit], ' (pilot)')
     K.clearance(['pilot_rear'], [pod, cockpit, ctrl], ' (passenger)')

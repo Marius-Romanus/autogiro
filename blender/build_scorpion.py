@@ -24,6 +24,8 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import gyrokit as K  # noqa: E402
 from gyrokit import B, E, V, MB, MATS, TAU, lerp, catmull, airfoil_ring, pilot, controls, PANEL  # noqa: E402
+import realpanel as RP  # noqa: E402
+import controls_ela as CE  # noqa: E402
 
 # ---- photo -> hub frame ------------------------------------------------------------------------
 PPM = 279.0                         # px per metre on side_left_pure_1.jpg
@@ -135,7 +137,12 @@ HOOD_LIP = [(-0.432, -1.470), (-0.560, -1.455), (-0.660, -1.440), (-0.735, -1.40
             (-0.795, -1.250), (-0.80, -1.20)]
 OPEN_BAY = HOOD_LIP + [(-1.0, -1.20), (-1.0, -2.6), (-0.432, -2.6)]
 
-FRONT_HIP = R(1.13, -2.02)
+# Front H-point: 8 cm higher than first drawn (2026-12-01, owner: on the real ELA 07 the front screen
+# "does cover the head, but only just"). At -2.02 the pilot sat 29 cm under the sill with the screen top
+# 19 cm above his eye and the helmet barely clearing the seat-back hump; now the screen top is ~10 cm
+# above the eye (the same as on the Cougar) and the helmet stands clear of the hump. Do not go higher:
+# the head would stick out over the screen and the eye moves away from the panel (79 cm now).
+FRONT_HIP = R(1.13, -1.94)
 REAR_HIP = R(0.36, -1.960)
 FRONT_BACK, REAR_BACK = 24.0, 26.0
 
@@ -298,36 +305,21 @@ def panel_lines(pod):
 # ---------------------------------------------------------------------------
 # Windscreens
 # ---------------------------------------------------------------------------
-def dome_screen(name, base_c, base_s, tip, hw, side_path, nu=28, nv=16, smoke=0.0, bulge=0.03):
-    """Wrap-round screen: centreline from base_c to tip (hub frame (X, Z)); side edges (y = +-hw at the
-    base) follow side_path(v) -> (X, Z, w); every row is an arc from side to side through the centreline.
-    smoke: rows whose height above the base is below it are smoked glass (rim)."""
-    rows = []
-    for j in range(nv + 1):
-        v = j / nv
-        cx, cz = lerp(base_c[0], tip[0], v), lerp(base_c[1], tip[1], v)
-        sx, sz, w = side_path(v)
-        row = []
-        for i in range(nu + 1):
-            u = -1 + 2 * i / nu
-            a = 1 - math.cos(0.5 * math.pi * u)
-            x, z = lerp(cx, sx, a), lerp(cz, sz, a)
-            x += bulge * math.sin(math.pi * v) * math.cos(0.5 * math.pi * u)
-            row.append(R(x, z, w * math.sin(0.5 * math.pi * u)))
-        rows.append(row)
+def dome_screen(name, base_c, base_s, tip, hw, p=2.3, nu=28, nv=18, band=0.055, bulge=0.03):
+    """Wrap-round screen (screens.py): a bent sheet from base_c (centreline foot) and the two base_s
+    feet (y = +-hw) up to `tip`, all hub frame (X, Z), cut to a ROUND arch (never a pointed top: the
+    real edge is a smooth arc, bare, with no rubber round it; only the base has a black band)."""
+    import screens as SC
+    rows = SC.arch_rows(R, base_c, tip, base_s, hw, p=p, nu=nu, nv=nv, bulge=bulge)
     mb = MB(name)
-    coords = [p for r in rows for p in r]
+    coords = [q for r in rows for q in r]
     W = nu + 1
-    clear, dark = [], []
+    clear = []
     for j in range(nv):
         for i in range(nu):
             a = j * W + i
-            f = [a, a + 1, a + W + 1, a + W]
-            hz = (rows[j][i].z + rows[j + 1][i + 1].z) * 0.5 - (rows[0][i].z + rows[0][i + 1].z) * 0.5
-            (dark if hz < smoke else clear).append(f)
+            clear.append([a, a + 1, a + W + 1, a + W])
     mb.faces(coords, clear, 'Glass')
-    if dark:
-        mb.faces(coords, dark, 'Glass_Smoke')
     bm = mb.bm
     bm.normal_update()
     if sum(f.normal.x * f.calc_area() for f in bm.faces) < 0:
@@ -338,33 +330,22 @@ def dome_screen(name, base_c, base_s, tip, hw, side_path, nu=28, nv=16, smoke=0.
     sol.offset = -1
     B.apply_mods(ob)
     fr = MB(name + '_frame')
-    fr.tube(rows[0], 0.009, 'Paint_Dark', n=8)
+    # black band screwed along the whole foot of the screen (sill, deck, sill), as on the real aircraft
+    SC.base_band(fr, R, base_c, tip, base_s, hw, band, p=p, nu=nu, bulge=bulge)
     return ob, fr.finish(sharp_angle=60), rows
 
 
 def front_screen():
     tip = H(1311, 662)
-    def side(v):
-        # side edge: steep from the sill up to the deck shoulder, then raked to the tip
-        if v < 0.34:
-            t = v / 0.34
-            x, z = lerp(1.530, 1.480, t ** 0.8), lerp(-1.870, -1.640, t)
-        else:
-            t = (v - 0.34) / 0.66
-            x, z = lerp(1.480, tip[0] + 0.02, t ** 0.9), lerp(-1.640, tip[1] - 0.01, t)
-        w = 0.312 * (1 - max(0.0, v - 0.15) ** 2.4 / 0.85 ** 2.4) ** 0.55 if v < 1 else 0.0
-        return x, z, max(w, 0.0)
-    return dome_screen('ws_front', WS_BASE_C, WS_BASE_S, tip, 0.312, side, smoke=0.10, bulge=0.03)
+    # free edge: from the sill feet up the cockpit sides and over the top in one round arch
+    return dome_screen('ws_front', WS_BASE_C, WS_BASE_S, tip, 0.312, p=2.3, band=0.060, bulge=0.03)
 
 
 def rear_screen():
     base = (0.556, -1.282)
     tip = H(1083, 612)
-    def side(v):
-        x, z = lerp(0.548, tip[0] + 0.015, v), lerp(-1.33, tip[1] - 0.005, v)
-        w = 0.215 * (1 - v ** 2.6) ** 0.5 if v < 1 else 0.0
-        return x, z, w
-    ob, fr, rows = dome_screen('ws_rear', base, None, tip, 0.215, side, nu=22, nv=12, bulge=0.015)
+    ob, fr, rows = dome_screen('ws_rear', base, (0.548, -1.33), tip, 0.215, p=2.8, nu=22, nv=14, band=0.030,
+                               bulge=0.015)
     # folding hinge bracket on the hump top
     for sy in (1, -1):
         fr_mb = MB('rws_hinge')
@@ -720,6 +701,8 @@ def build_gear():
 def build_cockpit():
     mb = MB('cockpit')
     E.bucket_seat(mb, FRONT_HIP, FRONT_BACK, width=0.34, headrest=False, base=True)
+    # the front seat stands on its tank: block from the seat base down to the floor (no gap under it)
+    mb.box(FRONT_HIP + V(0.42 * 0.5 - 0.10, 0, -0.295), (0.38, 0.28, 0.10), 'Interior', bevel=0.02, segs=1)
     E.bucket_seat(mb, REAR_HIP, REAR_BACK, width=0.40, headrest=False, base=True)
     # side pockets beside the front seat
     for sy in (1, -1):
@@ -790,6 +773,161 @@ def decal(pod, text, cx, cz, size, ang_deg, mat):
     return obs
 
 
+# ---- instrument panel ------------------------------------------------------------------------------
+# The Scorpion's own front panel is only documented by a perspective factory photo (carbon, iPad + MGL +
+# EMSIS, .claude/cabinas/scorpion): not measurable. As agreed, the ELA 07/07S POH analogue panel "A"
+# (V07-04 p.22-23, the same handbook covers both) is built, in the Scorpion's carbon finish, with the
+# Rotax 914 items the POH documents: TURBO CAUTION / WARN lamps, the TCU push button, PUMP L + PUMP R.
+# (Layout notes as on the Cougar, build_ela07.py:)
+# Measured on the POH's frontal photo (.claude/cabinas/ela07/fotos/09, 0.586 mm/px from the 3 1/8 in
+# gauges), in millimetres from the centre line at the height of the big-gauge row (u to the pilot's
+# right, v up the plate). Matte black arch with a flat lower edge, two leg cut-outs and the central plate
+# going down between the legs; padded black trim all round; white printed boxes round the engine gauges
+# and the switch groups. The Cougar's Rotax 912 ULS: no TURBO lamps, no TCU button, one fuel pump (the
+# POH photo is the 914 panel, see SPEC 1A).
+PANEL_S = 1.0
+PANEL_TILT = 18.0
+# Big-gauge row on the centre line. The old generic panel's plane (p0 R(1.765, -1.845), 18 deg) is kept in
+# tilt but moved 60 mm toward the pilot and the panel slid 95 mm up it: at the old plane the nose deck
+# closes in 105 mm above the gauge row (the real arch rises 122 mm, apex at the windscreen foot), and the
+# real leg cut-outs (235 mm under the row) must clear the pilot's knees.
+# Big-gauge row on the centre line: the old generic panel's plane (p0 R(1.665, -1.80), 18 deg) moved 40 mm
+# toward the pilot and the panel slid 60 mm up it, so the arch fits under the deck and the leg cut-outs sit
+# above the knees.
+_T, _DV, _DN = math.radians(18.0), 0.06, 0.04
+PANEL_P0 = (1.665 + _DV * math.sin(_T) - _DN * math.cos(_T), -1.80 + _DV * math.cos(_T) + _DN * math.sin(_T))
+# right half of the outline, from the bottom of the central plate up to the apex
+PANEL_HALF = [(0, -400), (86, -400), (86, -275), (90, -256), (101, -244), (119, -237), (142, -235), (330, -235),
+              (345, -226), (350, -205), (340, -166), (312, -135), (278, -107), (240, -49), (196, 10), (140, 68),
+              (96, 98), (50, 115), (0, 122)]
+# The eye is ~75 cm from the plate: every dial is drawn larger than the real one as far as its neighbours
+# allow (the owner's rule): 3 1/8 in 85 -> 98 mm (VSI 88 -> 98), the 2 1/4 in tachometers 65/70 -> 74,
+# engine gauges 62-67 -> 66-70, trim pressure 50 -> 56.
+PANEL_SLOTS = [
+    dict(k='asi', u=0, v=10, d=98, unit='mph', max=140, step=20, minor=5),
+    dict(k='alt', u=-115, v=-6, d=96),
+    dict(k='vsi', u=117, v=-4, d=98),
+    dict(k='rotor', u=-115, v=-94, d=80, brand='AVIASPORT'),
+    dict(k='engine', u=128, v=-94, d=82, brand='AVIASPORT'),
+    dict(k='oilp', u=213, v=-98, d=70, faceColor='#4a1616'),
+    dict(k='oilt', u=166, v=-166, d=66, faceColor='#4a1616'),
+    dict(k='cht', u=243, v=-166, d=64, faceColor='#4a1616'),
+    dict(k='fuelp', u=84, v=-160, d=68, face='white'),
+    dict(k='blank', u=-2, v=-160, d=62),
+    dict(k='egt', u=-86, v=-164, d=66),
+    dict(k='blank', u=0, v=-306, d=62),
+    dict(k='com', u=-186, v=-148, w=60, h=60, brand='ATR 500'),
+    dict(k='trimg', u=-246, v=-160, d=56, face='white', max=10, major=2, minor=1, title='', unit='bar'),
+    dict(k='lamp', u=-84, v=-212, d=13, id='gen', color='a'),
+    dict(k='lamp', u=-53, v=-208, d=12, id='lights', color='w'),
+    dict(k='lamp', u=33, v=-212, d=12, id='on', color='g'),
+    dict(k='lamp', u=71, v=-212, d=12, id='pump', color='b'),
+]
+PANEL_SLOTS_914 = [
+    dict(k='lamp', u=-156, v=-210, d=13, id='tcu_caution', color='a'),
+    dict(k='lamp', u=-132, v=-210, d=13, id='tcu_warn', color='r'),
+    dict(k='lamp', u=97, v=-212, d=12, id='pump', color='b'),
+]
+PANEL_ITEMS = [
+    # printed boxes
+    dict(type='frame', u=78, v=-160, w=413, h=92, r=12),
+    dict(type='frame', u=169, v=-83, w=198, h=62, r=10),
+    dict(type='frame', u=-258, v=-176, w=76, h=104, r=10),
+    dict(type='frame', u=-53, v=-224, w=28, h=52, r=4),
+    dict(type='frame', u=33, v=-227, w=30, h=54, r=4),
+    dict(type='frame', u=84, v=-227, w=58, h=54, r=4),
+    dict(type='frame', u=0, v=-85, w=82, h=29, r=14),
+    dict(type='label', text='ELA', u=0, v=-85, size=13),
+    dict(type='label', text='VNE 110 MPH', u=0, v=-46, size=5),
+    dict(type='label', text='MANIFOLD', u=42, v=-136, size=4),
+    dict(type='label', text='EGT', u=-40, v=-140, size=4.5),
+    dict(type='label', text='COM', u=-186, v=-186, size=5),
+    # pneumatic FLIGHT / BRAKE valve (rotor brake) under the trim pressure gauge
+    dict(type='rotary', id='flight', u=-244, v=-206, d=36, a0=135, a1=45),
+    dict(type='label', text='FLIGHT', u=-218, v=-189, size=4),
+    dict(type='label', text='BRAKE', u=-218, v=-224, size=4),
+    dict(type='toggle', id='aux_pod', u=-280, v=-208, shape='rocker', on=False),
+    # rocker and round power socket over the radio, small rocker left of the radio
+    dict(type='toggle', id='aux_top', u=-229, v=-72, shape='rocker', on=False),
+    dict(type='toggle', id='aux_com', u=-240, v=-112, shape='rocker', on=False),
+    # lower row: charge lamp, LIGHT, STARTER / INSTRUMENT buttons, MASTER, PUMP, key
+    dict(type='label', text='CHARGE', u=-84, v=-226, size=3.5),
+    dict(type='label', text='LIGHT', u=-53, v=-220, size=3.5),
+    dict(type='toggle', id='land', u=-53, v=-238, shape='rocker'),
+    dict(type='btn', u=-34, v=-242, d=10, color='k'),
+    dict(type='btn', u=-20, v=-242, d=10, color='k'),
+    dict(type='label', text='STARTER  INSTRUMENT', u=-24, v=-254, size=3),
+    dict(type='label', text='MASTER', u=33, v=-223, size=3.5),
+    dict(type='toggle', id='master', u=33, v=-241, shape='rocker'),
+    dict(type='label', text='PUMP', u=71, v=-223, size=3.5),
+    dict(type='toggle', id='pump1', u=71, v=-241, shape='rocker'),
+    dict(type='key', u=268, v=-215, labels=['OFF', 'R', 'L', 'BOTH', 'START'], angles=[-60, -30, 0, 30, 65],
+         size=4),
+]
+PANEL_ITEMS_914 = [
+    dict(type='frame', u=-144, v=-212, w=50, h=40, r=4),
+    dict(type='label', text='TURBO', u=-144, v=-198, size=3.5),
+    dict(type='label', text='CAUTION   WARN', u=-144, v=-225, size=3),
+    dict(type='btn', u=-6, v=-242, d=10, color='k'),
+    dict(type='label', text='TCU', u=-6, v=-231, size=3),
+    dict(type='label', text='PUMP R', u=97, v=-223, size=3.5),
+    dict(type='toggle', id='pump2', u=97, v=-241, shape='rocker'),
+]
+
+
+# front pilot's boots (hub frame X, Z and half spread): further forward than before (1.895, -2.13, 0.10) so
+# the legs run nearly straight under the cut-outs; the beak's narrow nose keeps them close together
+FEET = [(2.02, -2.10)]
+FEET_Y = 0.08
+_TX, _TZ = 1.30, -1.80
+THROTTLE_PIVOT = R(_TX, _TZ, pod_y(_TX, _TZ) - 0.022)     # on the left wall, under the sill
+
+
+def front_eye():
+    u = V(-math.sin(math.radians(FRONT_BACK)), 0, math.cos(math.radians(FRONT_BACK)))
+    head = FRONT_HIP + u * pilot.SPINE + u * 0.13 + V(0.035, 0, 0.072)
+    return head + V(0.077, 0, 0.007)
+
+
+def build_panel(ctrl, pod, ws1, eye, turbo=False):
+    """The real panel (main plate + the compass on its bracket above it). Returns the Frame."""
+    k = 0.001 * PANEL_S
+
+    def sc(d):
+        out = dict(d)
+        for key in ('u', 'v', 'd', 'w', 'h', 'size', 'r'):
+            if key in out:
+                out[key] = out[key] * k
+        return out
+    items = PANEL_ITEMS + (PANEL_ITEMS_914 if turbo else [])
+    if turbo:   # the 914 labels its two pumps L / R
+        items = [dict(i, text='PUMP L') if i.get('text') == 'PUMP' else i for i in items]
+    slots = PANEL_SLOTS + (PANEL_SLOTS_914 if turbo else [])
+    half = [(u * k, v * k) for (u, v) in PANEL_HALF]
+    p0 = R(*PANEL_P0)
+    F = RP.Frame(p0, PANEL_TILT)
+    outline = RP.clip_to_hull(F, RP.chaikin(RP.mirror(half), 1), [pod, ws1], margin=0.006, origin=(0.0, -0.10))
+    RP.build(ctrl, p0, PANEL_TILT, outline, slots=[sc(s) for s in slots], items=[sc(i) for i in items],
+             style={'finish': 'carbon'}, eye=eye, turbo=turbo)
+    print('  ela panel: top of the clipped outline v %.0f mm; hull above the centre line at v %.0f mm' % (
+        max(v for (_u, v) in outline) * 1000, 1000 * (PANEL.ray([pod, ws1], F.P(0, 0), F.Vv, 1.5) or 0)))
+    # padded black trim round the whole plate (arch, leg cut-outs and the central plate)
+    B.closed_tube(ctrl, [F.P(u, v, -0.003) for (u, v) in outline], 0.0062, 'Rubber', n=8)
+    # headset jack (chrome socket) and the round black power socket
+    for (u, v, r, mat) in ((-106, -212, 6.0, 'Chrome'), (-197, -72, 11.0, 'Btn_Black')):
+        c = F.P(u * k, v * k)
+        ctrl.cyl(c - F.N * 0.001, c + F.N * 0.004, r * k, mat, n=18)
+        ctrl.cyl(c + F.N * 0.004, c + F.N * 0.0045, r * k * 0.55, 'Btn_Black', n=14)
+    # compass housing on the centre line over the ASI. On the real panel it stands on a bracket above the
+    # apex with a white deviation-card holder under it; here the deck closes in just above the apex, so the
+    # housing hangs in front of the top of the plate instead (own panel face: the sim draws the card).
+    cp = F.P(-5 * k, 92 * k, 0.012)
+    co = RP.rounded_rect(0.076, 0.058, r=0.009)
+    RP.build(ctrl, cp, PANEL_TILT, co, slots=[dict(k='compass', u=0.0, v=0.0, d=0.052, bezel='flat')],
+             style={'finish': 'carbon'}, name='panel_face_2', thickness=0.022, eye=eye)
+    return F
+
+
 def clearance(a_names, b_objs, label=''):
     """K.clearance, also printing where the crossings are (hub frame) to place the crew."""
     from mathutils.bvhtree import BVHTree
@@ -838,17 +976,17 @@ def build_scorpion():
 
     ctrl = MB('controls_static')
     stick_base = R(1.33, -2.255)
-    stick, grip, axis = controls.gyro_stick(stick_base, R(1.345, -1.66))
-    knob, lever = controls.throttle_lever(ctrl, R(1.16, -1.83, 0.27))
+    # same controls as the Cougar (ELA 07/07S POH): ELA joystick grip, throttle with the wheel-brake lever on
+    # it and the pre-rotator lever beside it on the left wall, T-bar pedals
+    stick, grip, axis = CE.pistol_stick(stick_base, R(1.345, -1.66), prerot_button=False)
+    knob, lever = CE.throttle_assembly(ctrl, THROTTLE_PIVOT, prerot=True)
     pilot.build_pilot('pilot_front', FRONT_HIP, FRONT_BACK,
                       hands={'R': ('stick', grip, axis), 'L': ('knob', knob, lever)},
-                      feet={'L': R(1.895, -2.13, 0.10), 'R': R(1.895, -2.13, -0.10)}, knee_out=0.03, elbow_out=0.04,
+                      feet={'L': R(*FEET[0], FEET_Y), 'R': R(*FEET[0], -FEET_Y)}, knee_out=0.03, elbow_out=0.04,
                       rig=True)
-    controls.pedals(ctrl, pilot.JOINTS['pilot_front'], R.z(-2.256))
-    p0 = R(1.665, -1.80)
-    _pf, _F, _poly = PANEL.build_panel(ctrl, p0, 18.0, [pod, ws1], zone=(0.0, 0.045, 0.34, 0.14), cw=0.04, v_leg=-0.03,
-                      v_sb=-0.30, v_b=-0.34, top_arch=(0.27, 0.08, 0.20), max_u=0.25, leg_exp=0.25)
-    print('  panel outline top:', [(round(u, 3), round(v, 3)) for u, v in _poly if v > 0.0 and abs(u) < 0.3][::4])
+    CE.pedals(ctrl, pilot.JOINTS['pilot_front'], R.z(-2.256))
+    build_panel(ctrl, pod, ws1, front_eye(), turbo=True)
+    RP.leg_section(RP.Frame(R(*PANEL_P0), PANEL_TILT))
     K.print_joints('pilot_front', R)
     ctrl = ctrl.finish(sharp_angle=40)
     pilot.build_pilot('pilot_rear', REAR_HIP, REAR_BACK,

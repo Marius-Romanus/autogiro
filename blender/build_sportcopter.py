@@ -630,7 +630,7 @@ def build_fairing():
     bolt = [(0.66, -1.835), (1.06, -1.875), (1.01, -1.915), (1.52, -1.985), (1.07, -1.955), (1.115, -1.912),
             (0.66, -1.870)]
     K.paint_poly(pod, R.pts(bolt), 'Paint_Accent')
-    rim = K.cut_openings(pod, [R.pts(FP_SILL)], rim_r=0.012, rim_mat='Rubber', thickness=0.008)
+    rim = K.cut_openings(pod, [R.pts(FP_SILL)], rim_r=0.007, rim_mat='Paint_White', thickness=0.008)
     # windscreen: from the pod rim (across the deck at X 1.32 and back along both sills) to the roof
     nf = 14
     front = []
@@ -687,11 +687,9 @@ def build_fairing():
     sol.thickness = 0.004
     sol.offset = -1
     K.apply_mods(glass)
-    # frame: black edge on the sides and top of the screen, screws along the base
+    # the edges of the screen are bare (no black frame, no rubber: photos of the faired Lightning and of
+    # the Vortex with the same fairing); only the screws along its foot show
     fr = MB('ws_frame')
-    for k0 in (0, nb - 1):
-        fr.tube([coords[j * nb + k0] for j in range(nv + 1)], 0.008, 'Paint_Dark', n=8)
-    fr.tube([coords[nv * nb + k] for k in range(nb)], 0.008, 'Paint_Dark', n=8)
     for k in range(0, nb, 2):
         p = coords[k]
         fr.sphere(p + V(0, 0, 0.004), 0.0045, 'Metal_Frame', seg=8, rings=4)

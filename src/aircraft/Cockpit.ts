@@ -31,6 +31,7 @@ import { LIGHT_LAYER } from '../render/Graphics.ts'
 import { t } from '../i18n.ts'
 import { PanelFace, type PanelAction } from './PanelFace.ts'
 import { VintagePanel } from './VintagePanel.ts'
+import { InstrumentBoard } from './panel/InstrumentBoard.ts'
 import { CG } from '../sim/autogyro.ts'
 import type { Hud, HudData } from '../hud/Hud.ts'
 
@@ -94,7 +95,9 @@ export class Cockpit {
   private model: Object3D | null = null
   private yaw: YawString | null = null
   private panel: LivePanel | null = null
-  private face: PanelFace | null = null
+  /** caras de panel del modelo (principal y consolas) y los instrumentos de las que son paneles reales */
+  private faces: PanelFace[] = []
+  private boards: InstrumentBoard[] = []
   /** tablero de época (C.30A, Wilford): relojes vivos de los años 30 */
   private vintage: VintagePanel | null = null
   /** luces exteriores encendidas (lo pone AircraftView): interruptores LUCES/ESTROBO */
@@ -113,11 +116,22 @@ export class Cockpit {
     this.model = model
     model.add(this.root)
     model.updateMatrixWorld(true)
-    this.face = PanelFace.create(model)
-    if (this.face) {
-      this.panel = new LivePanel(this.face.zoneSpec())
-      this.root.add(this.panel.group)
-    } else {
+    this.faces = PanelFace.createAll(model)
+    for (const f of this.faces) {
+      if (f.layout.slots) {
+        // panel real: cada instrumento en su hueco (blender/realpanel.py)
+        const b = new InstrumentBoard({ p0: f.p0, U: f.U, V: f.V, N: f.N }, f.layout.slots, { turbo: f.layout.turbo })
+        this.boards.push(b)
+        this.root.add(b.group)
+        continue
+      }
+      const zone = f.zoneSpec()
+      if (zone && !this.panel) {
+        this.panel = new LivePanel(zone)
+        this.root.add(this.panel.group)
+      }
+    }
+    if (!this.faces.length) {
       this.vintage = VintagePanel.create(model)
       if (this.vintage) this.root.add(this.vintage.group)
     }
@@ -134,12 +148,14 @@ export class Cockpit {
   detach(): void {
     this.root.removeFromParent()
     this.panel?.dispose()
-    this.face?.dispose()
+    for (const f of this.faces) f.dispose()
+    for (const b of this.boards) b.dispose()
     this.vintage?.dispose()
     this.vintage = null
     this.yaw?.dispose()
     this.panel = null
-    this.face = null
+    this.faces = []
+    this.boards = []
     this.yaw = null
     this.model = null
   }
@@ -155,7 +171,16 @@ export class Cockpit {
     this.yaw?.update(dt, ac, wind, this.model.worldToLocal(_cam.copy(camera)))
     if (this.panel && hud && near) this.panel.update(dt, ac, hudPainter, hud)
     if (this.vintage && hud && near) this.vintage.update(dt, hud)
-    if (this.face) {
+    if (this.boards.length && hud && near) {
+      // actitud para los horizontes de las pantallas
+      const fwd = _v.set(1, 0, 0).applyQuaternion(ac.quat)
+      const rgt = _v2.set(0, 0, 1).applyQuaternion(ac.quat)
+      const upv = _v3.set(0, 1, 0).applyQuaternion(ac.quat)
+      const pitch = Math.asin(Math.max(-1, Math.min(1, fwd.y)))
+      const roll = Math.atan2(-rgt.y, upv.y)
+      for (const b of this.boards) b.update(dt, hud, pitch, roll, this.lightsOn, this.radio)
+    }
+    if (this.faces.length) {
       const st = this.panelState
       if (hud) {
         st.engineOn = hud.engineOn
@@ -166,7 +191,7 @@ export class Cockpit {
       }
       st.lightsOn = this.lightsOn
       st.radio = this.radio
-      this.face.update(dt, st)
+      for (const f of this.faces) f.update(dt, st)
     }
   }
 
@@ -178,11 +203,15 @@ export class Cockpit {
   bindPointer(dom: HTMLElement, camera: Camera, active: () => boolean, onAction: (a: PanelAction) => void): void {
     let down: { x: number; y: number; t: number } | null = null
     const pick = (e: PointerEvent): PanelAction | null => {
-      if (!this.face || !active() || document.pointerLockElement) return null
+      if (!this.faces.length || !active() || document.pointerLockElement) return null
       const r = dom.getBoundingClientRect()
       const x = ((e.clientX - r.left) / r.width) * 2 - 1
       const y = -((e.clientY - r.top) / r.height) * 2 + 1
-      return this.face.pick(x, y, camera, r.width, r.height)
+      for (const f of this.faces) {
+        const a = f.pick(x, y, camera, r.width, r.height)
+        if (a) return a
+      }
+      return null
     }
     dom.addEventListener('pointerdown', (e) => {
       if (e.button === 0) down = { x: e.clientX, y: e.clientY, t: performance.now() }
@@ -217,7 +246,8 @@ function findStringAnchor(model: Object3D, glass: Mesh[], eye: Vector3): { point
   const inv = new Matrix4().copy(model.matrixWorld).invert()
   const nMat = new Matrix4()
   const eyeW = eye.clone().applyMatrix4(model.matrixWorld)
-  for (const elev of [7, 5, 9, 3, 11, 1, 14, -2, -5]) {
+  let first: { point: Vector3; normal: Vector3 } | null = null
+  for (const elev of [7, 5, 9, 3, 11, 1, 14, -2, -5, -8]) {
     const dir = new Vector3(Math.cos(elev * DEG), Math.sin(elev * DEG), 0).transformDirection(model.matrixWorld)
     rc.set(eyeW, dir)
     rc.far = 2.5
@@ -231,11 +261,22 @@ function findStringAnchor(model: Object3D, glass: Mesh[], eye: Vector3): { point
     const n = h.face!.normal.clone().transformDirection(nMat)
     // hacia fuera = alejándose del ojo
     if (n.dot(_v.copy(p).sub(eye)) < 0) n.negate()
-    return { point: p.addScaledVector(n, 0.0025), normal: n }
+    const cand = { point: p.clone().addScaledVector(n, 0.0025), normal: n }
+    first ??= cand
+    // El hilo se tiende hacia atrás por el vidrio: tiene que haber vidrio en toda su longitud. En un
+    // parabrisas cuyo borde queda poco por encima de la mirada (MT-03, ELA 07 Scorpion) el anclaje a 7°
+    // dejaba la punta ondeando en el aire por encima del canto: se prueba con otro más abajo.
+    const end = p.clone().addScaledVector(new Vector3(-1, 0, 0).projectOnPlane(n).normalize(), LEN).applyMatrix4(model.matrixWorld)
+    const toEnd = end.sub(eyeW)
+    const dEnd = toEnd.length()
+    rc.set(eyeW, toEnd.normalize())
+    rc.far = dEnd + 0.05
+    if (rc.intersectObjects(glass, false).some((k) => Math.abs(k.distance - dEnd) < 0.04)) return cand
   }
   // Sin parabrisas delante del ojo: no hay hilo. (Antes se colgaba de un punto 75 cm por delante del
-  // piloto, y en un aparato de bastidor abierto quedaba flotando en el aire.)
-  return null
+  // piloto, y en un aparato de bastidor abierto quedaba flotando en el aire.) Si lo hay pero en ningún
+  // sitio cabe el hilo entero, el primer punto encontrado, como siempre.
+  return first
 }
 
 /** Varilla vertical sobre el morro: busca la piel del morro con un rayo hacia abajo. */

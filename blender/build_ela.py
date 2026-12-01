@@ -1208,7 +1208,11 @@ def rim_z(x):
     return 9.0
 
 
-def windscreen(name, pod, xc, xside, hw, h, rake_deg, nu=26, nv=10, base_z=None):
+def windscreen(name, pod, xc, xside, hw, h, rake_deg, nu=26, nv=10, base_z=None, edge=True, profile=None):
+    """Bent-sheet screen standing on the pod. edge=False leaves the free edge bare (the real screens of
+    the MT-03 or the Wallis have no rubber or frame round them: only the foot is held by a strip);
+    profile(u) -> height fraction across the screen (u = -1..1) replaces the default flat top with
+    rounded corners (e.g. screens.half_disc for a D-shaped screen)."""
     rake = math.radians(rake_deg)
     up = V(-math.sin(rake), 0, math.cos(rake))
 
@@ -1224,8 +1228,8 @@ def windscreen(name, pod, xc, xside, hw, h, rake_deg, nu=26, nv=10, base_z=None)
         v = j / nv
         for i in range(nu + 1):
             u = -1 + 2 * i / nu
-            hh = h * (1 - 0.55 * abs(u) ** 5)
-            coords.append(bases[i] + up * (hh * v) + V(0.035 * math.sin(math.pi * v), u * hw * 0.06 * v, 0))
+            hh = h * (profile(u) if profile else (1 - 0.55 * abs(u) ** 5))
+            coords.append(bases[i] + up * (hh * v) + V(0.035 * math.sin(math.pi * v) * (hh / h if profile else 1.0), u * hw * 0.06 * v, 0))
     for j in range(nv):
         for i in range(nu):
             a = j * (nu + 1) + i
@@ -1243,7 +1247,8 @@ def windscreen(name, pod, xc, xside, hw, h, rake_deg, nu=26, nv=10, base_z=None)
     apply_mods(ob)
     fr = MB(name + '_frame')
     fr.tube([b + V(0, 0, 0.006) for b in bases], 0.010, 'Paint_Dark', n=8)
-    fr.tube([coords[nv * (nu + 1) + i] for i in range(nu + 1)], 0.006, 'Paint_Dark', n=8)
+    if edge:
+        fr.tube([coords[nv * (nu + 1) + i] for i in range(nu + 1)], 0.006, 'Paint_Dark', n=8)
     return ob, fr.finish(sharp_angle=60)
 
 

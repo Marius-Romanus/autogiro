@@ -30,6 +30,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import gyrokit as K  # noqa: E402
 from gyrokit import B, E, V, MB, MATS, TAU, lerp, catmull, airfoil_ring, sgnpow, pilot, controls, PANEL  # noqa: E402
+import realpanel as RP  # noqa: E402
 
 NAME = 'wa116'
 
@@ -182,8 +183,12 @@ def build_pod():
 
 
 def build_windscreen(pod):
-    """Small smoked screen on the rear edge of the instrument cowl (photos T, F1; G-ARZB front view)."""
-    ws, fr = E.windscreen('ws', pod, R.x(0.905), R.x(0.835), 0.178, 0.150, 46, nu=24, nv=8)
+    """Small clear screen on the rear edge of the instrument cowl (photos T, F1; G-ARZB front view): a
+    D-shaped sheet of perspex, round on top from one foot to the other, held only at its foot; the free
+    edge is bare (no frame, no rubber)."""
+    import screens as SC
+    ws, fr = E.windscreen('ws', pod, R.x(0.905), R.x(0.835), 0.178, 0.150, 46, nu=24, nv=8, edge=False,
+                          profile=lambda u: SC.half_disc(u, 2.2))
     ws.data.materials.clear()
     ws.data.materials.append(MATS['Glass'])
     return ws, fr
@@ -598,8 +603,10 @@ def build_nose_wheel():
 # ---------------------------------------------------------------------------
 HIP = (0.330, -1.280)
 PILOT_BACK = 14.0
-PANEL_C = (0.880, -1.005)
-PANEL_TILT = 10.0
+# ankles: legs stretched into the nose (they were X 1.050 Z -1.345, knees up through the panel) so the knees
+# pass under the real plate; narrow because the nose tapers (wider feet poke out of its bottom). The
+# Agile's pedals sat at the forward end of the frame (Hastings, Pilot magazine).
+FEET = (1.230, -1.340, 0.070)
 
 
 def build_seat():
@@ -630,35 +637,119 @@ def build_controls_and_crew(pod, ws):
     # throttle on the left cockpit wall
     tp = P(0.640, -0.975, 0.195)
     knob, lever = controls.throttle_lever(ctrl, tp, length=0.11)
-    feet = {'L': P(1.050, -1.345, 0.078), 'R': P(1.050, -1.345, -0.078)}
+    feet = {'L': P(FEET[0], FEET[1], FEET[2]), 'R': P(FEET[0], FEET[1], -FEET[2])}
     pilot.build_pilot('pilot_front', P(*HIP), PILOT_BACK,
                       hands={'R': ('stick', grip, axis), 'L': ('knob', knob, lever)},
-                      feet=feet, knee_out=0.0, elbow_out=0.12, rig=True)
+                      feet=feet, knee_out=0.09, elbow_out=0.12, rig=True)
     controls.pedals(ctrl, pilot.JOINTS['pilot_front'], R.z(-1.464))
     K.print_joints('pilot_front', R)
     # floor board in the nacelle
     ctrl.box(P(0.72, -1.468), (0.64, 0.24, 0.008), 'Interior', bevel=0.0)
-    face, F, poly = PANEL.build_panel(ctrl, P(*PANEL_C), PANEL_TILT, [pod, ws], zone=(0.0, 0.000, 0.22, 0.085),
-                                      cw=0.045, v_leg=-0.075, v_sb=-0.050, v_b=-0.112, margin=0.014,
-                                      max_u=0.20, leg_exp=0.5)
-    # ignition key on the face under the instruments (the panel is too small for the switch rows)
-    kc = F.P(0.0, -0.082)
-    Rk = F.R()
-    ctrl.cyl(kc - F.N * 0.001, kc + F.N * 0.006, 0.0125, 'Metal_Frame', n=20)
-    k = MB('key')
-    piv = kc + F.N * 0.0065
-    k.box(piv + F.N * 0.006, (0.003, 0.0085, 0.012), 'Metal_Frame', bevel=0.0008, segs=1, rot=Rk)
-    k.box(piv + F.N * 0.019, (0.0045, 0.024, 0.015), 'Btn_Black', bevel=0.002, segs=1, rot=Rk)
-    k.finish(origin=piv, sharp_angle=40)
-    ctrl = ctrl.finish(sharp_angle=40)
     hip = P(*HIP)
     b = math.radians(PILOT_BACK)
     u = V(-math.sin(b), 0, math.cos(b))
     S = hip + u * pilot.SPINE
     head = S + u * 0.13 + V(0.035, 0, 0.072)
     eye = head + V(0.077, 0, 0.007)
+    face, F, poly = build_panel(ctrl, pod, ws, eye)
+    ctrl = ctrl.finish(sharp_angle=40)
+    RP.leg_section(F)
+    check_panel(F, poly, stick_base, P(0.655, -1.060), [pod], eye)
     K.make_eye(eye)
     return ctrl, stick_base, eye, face
+
+
+# ---- instrument panel (real WA-116 plate) -------------------------------------------------------------
+# The engine-turned aluminium "bat" plate between the knees, traced on the straight-on photo of the sister
+# ship G-ARZB "Little Nellie" (Shuttleworth, 2015; .claude/cabinas/wa116/): 2.73 px/mm from the 3 1/8 in
+# airspeed indicator. Millimetres, u to the pilot's right from the axis of the stem (the plate is
+# symmetric about the stick, the dials are not: the ASI/altimeter pair sits 15 mm left of it), v up from
+# the height of the ASI/altimeter row. The plate's top edge runs under the coaming in the photo and is not
+# seen: 140 mm is the least it can be.
+# G-ARZB's weapon buttons, toggles, "A-A MISSILES"/"ROCKET PACKS"/"AERIAL MINES"/"FLAME THROWERS"/"FUZE"
+# tapes are props of the 1967 Bond film: left out (G-ARRT never had them).
+PANEL_S = 1.0
+# Placement: the old generic panel (X 0.880, Z -1.005, 10 deg) sat deep under the cowl, where the eye could not
+# see it. The real plate hangs just under the coaming's lip, so it moves aft and down to the cowl's rear edge:
+# as high as the eye still sees the top of the rotor tachometer over the cowl (checked by ray casts in
+# check_panel), as low as the knees allow, and far enough forward for the stick at full forward travel.
+# The top leans 4 deg aft (the photo shows near-round dials from the seat: the plate is close to square
+# to the line of sight; a forward lean would hide the top dials under the cowl).
+PANEL_P0 = (0.795, -1.085)       # hub frame: the stem axis at the height of the ASI/altimeter row
+PANEL_TILT = -4.0
+# right half, from the bottom of the stem up the concave flank to the tip, then over the arched top
+PANEL_HALF = [(0, -160), (24, -159), (31, -150), (31, -130), (37, -110), (60, -84), (97, -52), (141, -15),
+              (170, 8), (181, 22), (172, 48), (150, 82), (118, 110), (78, 128), (40, 137), (0, 140)]
+# Real sizes: ASI and altimeter 3 1/8 in (85 mm), fuel pressure 72 mm, the moving-coil meter ~60 mm, the
+# empty hole 64 mm. Drawn larger where the plate allows (the owner's rule: it must read from the seat):
+# ASI and altimeter 100 mm (their centres 3-4 mm further apart than in the photo), rotor tachometer 74 mm.
+# DEPARTURE FROM THE PHOTO: the 64 mm hole that is EMPTY on G-ARZB (where an optional instrument went)
+# carries the rotor tachometer: the sim needs a rotor rpm reading (the real pilots went by ear).
+PANEL_SLOTS = [
+    dict(k='asi', u=-70, v=0, d=100, unit='mph', max=120, step=20, minor=5, arcs=[]),        # printed M.P.H (the sim prints MPH)
+    dict(k='alt', u=36, v=0, d=100),
+    dict(k='rotor', u=-58, v=87, d=74),
+    # "FUEL  LB/IN²" 0-5 with a red index at 2.5 (the sim's fuel pressure is in bar: same needle, psi marks)
+    dict(k='fuelp', u=16, v=94, d=72, min=0.0, max=5 * 0.0689476, major=0.0689476, minor=0.0689476 / 4,
+         div=0.0689476, dec=0, arcs=[], lines=[[2.5 * 0.0689476, 'r']], unit='LB/IN²', title='FUEL',
+         **{'from': -150, 'to': 135}),
+    # small "MOVING COIL" meter 100-400, white dial: cylinder-head temperature (real arc ~100 deg, drawn over 200
+    # so that its four numbers do not run into each other)
+    # (the sim's generic head temperature, 74-118 degC, mapped to an air-cooled two-stroke: ~150-250 degC)
+    dict(k='cht', u=-7, v=-80, d=62, face='white', min=100, max=400, major=100, minor=20, arcs=[], lines=[],
+         unit='', title='MOVING COIL', mul=2.2, off=-10, **{'from': -100, 'to': 100}),
+]
+PANEL_ITEMS = [
+    dict(type='knob', u=62, v=-55, d=12),                    # altimeter pressure-setting knob
+]
+
+
+def build_panel(ctrl, pod, ws, eye):
+    k = 0.001 * PANEL_S
+
+    def sc(d):
+        out = dict(d)
+        for key in ('u', 'v', 'd', 'w', 'h', 'size'):
+            if key in out:
+                out[key] = out[key] * k
+        return out
+    half = [(u * k, v * k) for (u, v) in PANEL_HALF]
+    F = RP.Frame(P(*PANEL_P0), PANEL_TILT)
+    outline = RP.clip_to_hull(F, RP.chaikin(RP.mirror(half), 1), [pod, ws], margin=0.004, origin=(0.0, -0.03))
+    face, F, poly = RP.build(ctrl, P(*PANEL_P0), PANEL_TILT, outline, slots=[sc(s) for s in PANEL_SLOTS],
+                             items=[sc(i) for i in PANEL_ITEMS], style={'finish': 'alu'}, eye=eye)
+    return face, F, poly
+
+
+def check_panel(F, poly, base, top, hull, eye):
+    """VERIFY: the stick's travel (+-13 deg pitch, +-11 deg roll about its floor pivot) against the plate,
+    and whether the eye sees every dial over the cowl."""
+    worst = None
+    for pa in (-13, 0, 13):
+        for ro in (-11, 0, 11):
+            Rm = Matrix.Rotation(math.radians(ro), 3, 'X') @ Matrix.Rotation(math.radians(pa), 3, 'Y')
+            for i in range(21):
+                p = base + Rm @ ((top - base) * (i / 20))
+                u, v, n = F.uv(p)
+                if PANEL.inside(poly, u, v):
+                    gap = n - 0.035                                     # grip radius + margin
+                    if worst is None or gap < worst[0]:
+                        worst = (gap, pa, ro, u, v)
+    if worst is None:
+        print('  VERIFY stick: never in front of the plate')
+    else:
+        print('  VERIFY stick: closest to the plate %.0f mm (pitch %+d roll %+d at u %.0f v %.0f mm)%s' % (
+            worst[0] * 1000, worst[1], worst[2], worst[3] * 1000, worst[4] * 1000, '  !! HITS' if worst[0] < 0 else ''))
+    for s in PANEL_SLOTS:
+        r = 0.5 * s['d'] * 0.001 * PANEL_S
+        for dv in (r, 0.0, -r):
+            q = F.P(s['u'] * 0.001 * PANEL_S, s['v'] * 0.001 * PANEL_S + dv, 0.003)
+            d = q - eye
+            hit = PANEL.ray(hull, eye, d.normalized(), d.length)
+            if hit is not None and hit < d.length - 0.01:
+                hp = eye + d.normalized() * hit
+                print('  VERIFY view: %s (%+.0f mm) hidden from the eye by the hull at X %.3f Z %.3f y %.3f' % (
+                    s['k'], dv * 1000, hp.x - R.dx, hp.z - R.dz, hp.y))
 
 
 # ---------------------------------------------------------------------------
@@ -817,7 +908,7 @@ def build_all():
         'rotor': HUB, 'rotor_head': PIVOT, 'prop': PROP, 'rudder': rudder_origin(), 'stick': stick_base,
         'eye_front': eye, 'nose_wheel': P(*NOSE), 'wheel_L': P(AXLE[0], AXLE[1], MAIN_Y),
         'wheel_R': P(AXLE[0], AXLE[1], -MAIN_Y),
-    })
+    }, drop=('key',))      # no ignition key on the plate (the photo shows none)
 
     def m(v):
         return '(%.3f, %.3f, %.3f)' % (v.x, v.z, -v.y)

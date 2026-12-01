@@ -437,6 +437,7 @@ def build_gear():
 PILOT_HIP = R(0.80, -2.115, SEAT_Y)
 BACK = 20.0
 FLOOR_Z = -2.268
+FEET_DY = (0.10, -0.10)                 # pilot's feet from the seat centre line (were +-0.10)
 STR_Y = -0.230                          # stretcher centre line (right half)
 STR_X0, STR_X1 = 0.08, 1.60
 STR_Z = -2.115                          # canvas top (low on its rails: the patient lies flat under the canopy)
@@ -894,6 +895,256 @@ def ensure_mats():
     mk('Med_Red', '#B0201E', rough=0.7)
 
 
+# ---- cockpit: Xenon "doghouse" pod and console levers (.claude/cabinas/c44) ----------------------------
+# The documented panel is the C-44 / Xenon pod of ARGO's C-44 photos (01, 08; no tablet): a matt black face
+# under a grey felt hood whose sides stand out toward the crew. There is no straight-on photo: positions are
+# read on oblique frames (+-15 mm); the instruments that cannot be read get the Xenon standard set (Celier
+# list: ASI, altimeter, variometer, rotor and engine tachometers, EGT / CHT, fuel...). Millimetres, u to the
+# pilot's right, v up the plate, v = 0 on the top row.
+# In the real Xenon the pod stands on a centre console between the two seats. In this MEDEVAC the right half
+# of the cabin is the stretcher: between the pilot's right leg and the patient there are 6 cm, so the pod
+# stands in front of the pilot, moved 9 cm toward the centre line and kept above his knees (its lower
+# edge clears the shins), 300 mm tall as the SPEC measured the Xenon IV pod (the C-44 advert pod is
+# taller: its bottom row is folded into the third row here).
+POD_P0 = (1.44, -1.68, 0.14)     # hub frame X, Z, y of the top-row centre (old panel: 1.40, -1.80, 0.23)
+POD_TILT = 25.0                   # face leaning back (SPEC: 25-30 deg)
+POD_HALF = [(0, -215), (105, -215), (125, -206), (135, -186), (148, -100), (156, -20), (160, 40), (154, 78),
+            (136, 98), (95, 108), (0, 112)]
+# Dials drawn larger than the real 57 / 80 mm ones (owner's rule; the pod is ~80 cm away): ASI /
+# altimeter 80 -> 86, rotor tachometer 57 -> 70, the others 57 -> 60-62.
+POD_SLOTS = [
+    # top row: rotor tachometer (left, half under the hood on the photos), white-faced dial (altimeter),
+    # black AIRSPEED km/h dial (photo 02: 0 at the top, every 20 km/h to 200)
+    dict(k='rotor', u=-116, v=-6, d=76),
+    dict(k='alt', u=-33, v=0, d=86, face='white'),
+    dict(k='asi', u=62, v=0, d=86, unit='km/h', max=200, step=20, minor=5, title='AIRSPEED'),
+    # red / green / green square lamps above the airspeed indicator (photo 02); their function is not
+    # printed: left dark (ids without a source in the sim)
+    dict(k='lamp', u=40, v=63, w=14, h=10, id='c44_red', color='r'),
+    dict(k='lamp', u=60, v=63, w=14, h=10, id='c44_green1', color='g'),
+    dict(k='lamp', u=80, v=63, w=14, h=10, id='c44_green2', color='g'),
+    # middle: round gauge lower left (variometer), square-bodied digital engine monitor (rpm + CHT), small
+    # round gauge to its right (fuel)
+    dict(k='vsi', u=-113, v=-96, d=60, unit='m/s', max=5),
+    dict(k='rlcd', u=-30, v=-98, d=80, src='engine', title='RPM', dec=0, src2='cht', title2='CHT', bg='#9aa392',
+         ink='#101410', lift=0.005),
+    dict(k='fuel', u=72, v=-86, d=62),
+    # third row: small LCD radio, red lamp by the two toggles
+    dict(k='com', u=-95, v=-176, w=56, h=40),
+    dict(k='lamp', u=-8, v=-200, d=8, id='c44_red2', color='r'),
+]
+POD_ITEMS = [
+    dict(type='label', text='PASSENGER\nWARNING', u=-78, v=62, size=5.5),
+    dict(type='frame', u=-78, v=62, w=58, h=24, r=0.002),
+    dict(type='btn', u=-40, v=-174, d=14, color='w'),
+    dict(type='label', text='START', u=-40, v=-157, size=5.5, color='#E8E8E8'),
+    dict(type='frame', u=-40, v=-157, w=28, h=10, r=0.002),
+    dict(type='key', u=18, v=-172, size=4.0),
+    dict(type='toggle', id='ign1', u=-50, v=-200),
+    dict(type='toggle', id='ign2', u=-28, v=-200),
+    dict(type='btn', u=55, v=-158, d=10, color='w'), dict(type='btn', u=78, v=-158, d=10, color='w'),
+    dict(type='btn', u=52, v=-192, d=10, color='k'), dict(type='btn', u=76, v=-192, d=10, color='k'),
+    dict(type='label', text='MIC   PHONES', u=64, v=-206, size=4.5),
+    dict(type='frame', u=64, v=-198, w=46, h=26, r=0.003),
+]
+
+
+def _mm(d, k=0.001):
+    out = dict(d)
+    for key in ('u', 'v', 'd', 'w', 'h', 'size'):
+        if key in out:
+            out[key] = out[key] * k
+    return out
+
+
+def clamp_inside(p, margin=0.012):
+    X, Z = p.x - R.dx, p.z - R.dz
+    w = max(0.0, hull_y(X, Z) - margin)
+    return V(p.x, max(-w, min(w, p.y)), p.z)
+
+
+def _offset(poly, d):
+    n = len(poly)
+    out = []
+    for i in range(n):
+        (x0, y0), (x1, y1), (x2, y2) = poly[i - 1], poly[i], poly[(i + 1) % n]
+        nx, ny = 0.0, 0.0
+        for (ax, ay, bx, by) in ((x0, y0, x1, y1), (x1, y1, x2, y2)):
+            L = math.hypot(bx - ax, by - ay) or 1.0
+            nx += (by - ay) / L
+            ny += -(bx - ax) / L
+        L = math.hypot(nx, ny) or 1.0
+        out.append((x1 + nx / L * d, y1 + ny / L * d))
+    return out
+
+
+def c44_mats():
+    controls.ensure_materials()
+    for nm, hexc, kw in (('C44_Felt', '#55585B', dict(rough=0.95)), ('C44_Red', '#C4161C', dict(metal=0.5, rough=0.28)),
+                         ('C44_Blue', '#1C3FC4', dict(metal=0.5, rough=0.28)),
+                         ('C44_BlackAnod', '#101113', dict(metal=0.5, rough=0.32)),
+                         ('C44_Bracket', '#C3C6CA', dict(metal=1.0, rough=0.3)),
+                         ('C44_Ivory', '#E6DCC4', dict(rough=0.35)), ('C44_Grip', '#6B6E72', dict(rough=0.82)),
+                         ('C44_Print', '#D8D8D8', dict(rough=0.6)), ('C44_PrintRed', '#9A1C22', dict(rough=0.6))):
+        if nm not in MATS:
+            B.make_mat(nm, B.srgb(hexc), **kw)
+
+
+def build_pod(ctrl, pod, canopy, eye):
+    import realpanel as RP
+    RP.ensure_materials()
+    c44_mats()
+    p0 = R(POD_P0[0], POD_P0[1], POD_P0[2])
+    F = RP.Frame(p0, POD_TILT)
+    half = [(u * 0.001, v * 0.001) for (u, v) in POD_HALF]
+    outline = RP.clip_to_hull(F, RP.chaikin(RP.mirror(half), 1), [pod, canopy], margin=0.03, origin=(0.0, -0.1))
+    RP.build(ctrl, p0, POD_TILT, outline, slots=[_mm(s) for s in POD_SLOTS], items=[_mm(i) for i in POD_ITEMS],
+             style={'finish': 'black'}, eye=eye, turbo=True)
+    R3 = F.R()
+    # PASSENGER WARNING sticker, square body of the engine monitor, panel screws
+    ctrl.box(F.P(-0.030, -0.098, 0.002), (0.084, 0.084, 0.004), 'Btn_Black', bevel=0.006, segs=2, rot=R3)
+    for (u, v) in ((-0.15, 0.03), (0.15, 0.03), (-0.12, -0.20), (0.115, -0.20), (0.0, 0.098), (0.11, -0.12)):
+        ctrl.cyl(F.P(u, v, 0.0), F.P(u, v, 0.0022), 0.0035, 'Metal_Frame', n=10)
+    # cabin-air pull control right of the key: black housing, shaft out to the right, lobed black knob
+    hc = F.P(0.104, -0.172, 0.0)
+    ctrl.cyl(hc, hc + F.N * 0.014, 0.016, 'Btn_Black', n=18)
+    a = hc + F.N * 0.010
+    b = a + F.U * 0.050
+    ctrl.cyl(a, b, 0.004, 'Btn_Black', n=10)
+    ctrl.cyl(b, b + F.U * 0.010, 0.020, 'Btn_Black', n=8)
+    # felt hood: blinkers standing out toward the crew at the top, fading out half-way down; then the
+    # body runs forward into the nose
+    def vis(v):
+        return 0.075 * max(0.0, min(1.0, (v + 0.15) / 0.24)) ** 0.8
+    o1 = _offset(outline, 0.004)
+    o2 = _offset(outline, 0.016)
+    rings = [[F.P(u, v, -0.003) for (u, v) in o1],
+             [clamp_inside(F.P(u, v, max(vis(v), 0.0))) for (u, v) in o1],
+             [clamp_inside(F.P(u, v, max(vis(v), 0.0))) for (u, v) in o2],
+             [clamp_inside(F.P(u, v, -0.004)) for (u, v) in o2],
+             [clamp_inside(F.P(u * 0.92, v * 0.92 - 0.01, -0.16)) for (u, v) in o2]]
+    for k in range(len(rings) - 1):
+        ctrl.loft([rings[k], rings[k + 1]], 'C44_Felt', closed=True, smooth=False)
+    ctrl.faces(rings[-1], [list(range(len(outline)))[::-1]], 'C44_Felt', smooth=False)
+    edge = [F.P(u, v, -0.002) for (u, v) in outline]
+    ctrl.faces(edge + rings[0], [[i, (i + 1) % len(edge), len(edge) + (i + 1) % len(edge), len(edge) + i]
+                                 for i in range(len(edge))], 'C44_Felt', smooth=False)
+    return F
+
+
+# The Xenon console plate (photos 01 / 07) with its three slide levers. In the real aircraft it lies between
+# the seats, to the pilot's right; here there is no room for it (stretcher), and the sim's pilot holds the
+# stick with the right hand and the throttle with the left: the plate is laid along the LEFT wall at arm-rest
+# height, where the old throttle quadrant was, the knobs pointing inboard at the pilot (see the report).
+CONSOLE_Z = -1.890                # hub frame: top of the plate
+CONSOLE_YI = 0.440                # inboard edge of the plate (y; the pilot's left thigh ends at ~0.41)
+CONSOLE_X = (0.88, 1.28)
+THR_TRAVEL = 0.075                # m the red throttle slides forward, idle -> full
+PRE_TRAVEL = 0.045                # m the black pre-rotator lever slides forward to engage (direction guessed)
+
+
+def slide_lever(name, x, y, knob_mat, knob_len=0.040, r=0.0135):
+    """Silver bracket standing in a slot of the console plate, anodised cylindrical knob across its top,
+    pointing inboard at the pilot (-y) (photos 01 / 07). Returns (object, knob centre)."""
+    mb = MB(name)
+    base = R(x, CONSOLE_Z, y)
+    lean = V(0.25, 0, 1).normalized()
+    top = base + lean * 0.062
+    mb.box((base + top) * 0.5 + V(0, 0, 0.004), (0.030, 0.004, 0.074), 'C44_Bracket', bevel=0.002, segs=1,
+           rot=controls.basis(V(lean.z, 0, -lean.x), V(0, 1, 0), lean))
+    mb.cyl(top + V(0, 0.003, 0), top - V(0, knob_len, 0), r, knob_mat, n=20)
+    for s in (0.25, 0.42):           # the two light grooves of the anodised knobs
+        p = top - V(0, knob_len * s, 0)
+        mb.cyl(p - V(0, 0.0012, 0), p + V(0, 0.0012, 0), r * 1.02, 'C44_Print', n=20)
+    ob = mb.finish(origin=base, sharp_angle=40)
+    return ob, top - V(0, knob_len * 0.5, 0)
+
+
+def build_console(ctrl):
+    """Xenon console plate (photos 01, 07): flat black plate with silver screws and red-outlined printed
+    slots; blue CHOKE knob (front), red THROTTLE (middle), black PRE-ROTATOR (rear), rocker block with a
+    silver guard bar at the front, TRIM box with the ivory ball knob at the rear. Order across the plate as
+    in the photos (choke nearest the pilot, pre-rotator farthest)."""
+    c44_mats()
+    x0, x1 = CONSOLE_X
+    zc = CONSOLE_Z
+    yi = CONSOLE_YI
+    yo = min(yi + 0.11, hull_y(0.5 * (x0 + x1), zc) - 0.012)
+    ym = 0.5 * (yi + yo)
+    # felt arm-rest box against the wall, plate on top
+    ctrl.box(R(0.5 * (x0 + x1), zc - 0.014, ym + 0.01), (x1 - x0 + 0.01, yo - yi + 0.02, 0.026), 'C44_Felt', bevel=0.012,
+             segs=2)
+    ctrl.box(R(0.5 * (x0 + x1), zc - 0.002, ym), (x1 - x0 - 0.01, yo - yi - 0.006, 0.004), 'Btn_Black', bevel=0.001,
+             segs=1)
+    # printed slots (dark groove, red outline) and screws
+    w = yo - yi
+    slots = [(yi + 0.22 * w, 1.165, 1.215), (yi + 0.50 * w, 0.985, 1.145), (yi + 0.78 * w, 0.935, 1.030)]
+    for (y, a, b) in slots:
+        ctrl.box(R(0.5 * (a + b), zc + 0.0006, y), (b - a + 0.012, 0.012, 0.0012), 'C44_PrintRed', bevel=0.0, segs=1)
+        ctrl.box(R(0.5 * (a + b), zc + 0.0010, y), (b - a, 0.005, 0.0012), 'Rubber', bevel=0.0, segs=1)
+    for x in (x0 + 0.02, 0.5 * (x0 + x1), x1 - 0.02):
+        for y in (yi + 0.007, yo - 0.007):
+            ctrl.cyl(R(x, zc, y), R(x, zc + 0.0015, y), 0.0028, 'Metal_Frame', n=8)
+    # rocker block with its U-shaped guard bar, at the front
+    rb = R(1.248, zc + 0.008, ym)
+    ctrl.box(rb, (0.045, w - 0.02, 0.016), 'Btn_Black', bevel=0.004, segs=1)
+    for k in range(5):
+        ctrl.box(rb + V(0.0, (k - 2) * 0.016, 0.010), (0.022, 0.010, 0.006), 'Btn_Black', bevel=0.0015, segs=1,
+                 rot=K.rot_y(8))
+    hw = 0.5 * w - 0.008
+    gp = [rb + V(0.016, hw, -0.006), rb + V(0.016, hw, 0.030), rb + V(0.016, -hw, 0.030), rb + V(0.016, -hw, -0.006)]
+    ctrl.tube(gp, 0.0028, 'Metal_Frame', n=8)
+    # trim: printed TRIM box (white double arrow) and the ivory ball knob, at the rear end
+    ctrl.box(R(x0 + 0.040, zc + 0.0006, yi + 0.3 * w), (0.050, 0.022, 0.0012), 'C44_PrintRed', bevel=0.0, segs=1)
+    ctrl.box(R(x0 + 0.040, zc + 0.0010, yi + 0.3 * w), (0.040, 0.004, 0.0012), 'C44_Print', bevel=0.0, segs=1)
+    bp = R(x0 + 0.030, zc, yi + 0.75 * w)
+    ctrl.cyl(bp, bp + V(0, 0, 0.018), 0.004, 'Metal_Frame', n=8)
+    ctrl.sphere(bp + V(0, 0, 0.030), 0.0165, 'C44_Ivory', seg=16, rings=10)
+    # choke (blue, static: no choke in the sim), throttle (red, drawn at idle), pre-rotator (black)
+    ch, _ = slide_lever('choke_lever', 1.180, slots[0][0], 'C44_Blue', knob_len=0.034)
+    th, knob = slide_lever('throttle', slots[1][1] + 0.012, slots[1][0], 'C44_Red')
+    controls.anim(th, dict(src='thr', move=(THR_TRAVEL, 0, 0)))
+    pr, _ = slide_lever('prerot_lever', slots[2][1] + 0.010, slots[2][0], 'C44_BlackAnod', knob_len=0.036)
+    controls.anim(pr, dict(src='pre', move=(PRE_TRAVEL, 0, 0)))
+    return ch, knob
+
+
+def c44_stick(base, top, name='stick'):
+    """Xenon stick (photo 01): long black tube, grey rubber helicopter-style grip ~110 mm with a palm swell,
+    finger grooves in front and a rounded cap; no buttons visible. Returns (object, hand point, axis)."""
+    c44_mats()
+    mb = MB(name)
+    base, top = Vector(base), Vector(top)
+    d = (top - base).normalized()
+    fwd = (V(1, 0, 0) - d * d.x).normalized()
+    lat = d.cross(fwd).normalized()
+    H = 0.115
+    g0 = top - d * H
+    boot = [(0.0, 0.0), (0.050, 0.0), (0.050, 0.010), (0.043, 0.020), (0.046, 0.030), (0.037, 0.042),
+            (0.040, 0.052), (0.030, 0.064), (0.032, 0.074), (0.022, 0.086), (0.016, 0.096), (0.0, 0.098)]
+    mb.lathe(boot, base, d, 'Rubber', n=20)
+    mb.cyl(base, g0 + d * 0.012, 0.0135, 'Btn_Black', n=14)
+    prof = [   # (height, front half, rear half, lateral half)
+        (0.000, 0.017, 0.017, 0.017), (0.008, 0.019, 0.019, 0.018), (0.030, 0.018, 0.021, 0.019),
+        (0.055, 0.019, 0.025, 0.021), (0.078, 0.019, 0.024, 0.021), (0.096, 0.019, 0.020, 0.019),
+        (0.106, 0.016, 0.017, 0.016), (0.112, 0.010, 0.011, 0.010), (H, 0.002, 0.002, 0.002)]
+    rings = []
+    for (h, af, ar, b) in prof:
+        c = g0 + d * h
+        ring = []
+        for k in range(24):
+            t = math.tau * k / 24
+            a = af if math.cos(t) > 0 else ar
+            ring.append(c + fwd * (a * math.cos(t)) + lat * (b * math.sin(t)))
+        rings.append(ring)
+    mb.loft(rings, 'C44_Grip', closed=True, cap0=True, cap1=True)
+    for k in range(3):               # finger grooves (ridges between them)
+        c = g0 + d * (0.030 + k * 0.021) + fwd * 0.0185
+        mb.sphere(c, 0.006, 'C44_Grip', seg=10, rings=6, scale=(0.6, 2.4, 0.8))
+    ob = mb.finish(origin=base, sharp_angle=40)
+    return ob, g0 + d * 0.055, d
+
+
 def build_c44():
     ensure_mats()
     pod = build_hull()
@@ -913,24 +1164,24 @@ def build_c44():
     # ---- controls and crew: pilot in the LEFT seat
     ctrl = MB('controls_static')
     yp = SEAT_Y
+    bk = math.radians(BACK)
+    u = V(-math.sin(bk), 0, math.cos(bk))
+    eye = PILOT_HIP + u * pilot.SPINE + u * 0.13 + V(0.035, 0, 0.072) + V(0.077, 0, 0.007)
     stick_base = R(1.16, FLOOR_Z, yp)
-    stick, grip, axis = controls.gyro_stick(stick_base, R(1.03, -1.80, yp))
-    knob, lever = controls.throttle_lever(ctrl, R(0.97, -1.875, yp + 0.255))
+    # the Xenon controls (photos 01 / 07, .claude/cabinas/c44): grey helicopter grip on a black tube (kept
+    # where the stick was), throttle / choke / pre-rotator slide levers on the console plate, here along the
+    # left wall (no room between the pilot and the stretcher; the left hand holds `throttle`)
+    stick, grip, axis = c44_stick(stick_base, R(1.03, -1.80, yp))
+    _choke, knob = build_console(ctrl)
     feet_z = FLOOR_Z + 0.135
     pilot.build_pilot('pilot_front', PILOT_HIP, BACK,
-                      hands={'R': ('stick', grip, axis), 'L': ('knob', knob, lever)},
-                      feet={'L': R(1.45, feet_z, yp + 0.10), 'R': R(1.45, feet_z, yp - 0.10)}, knee_out=0.03,
-                      elbow_out=0.04, rig=True)
+                      hands={'R': ('stick', grip, axis), 'L': ('knob', knob, V(0, -1, 0))},
+                      feet={'L': R(1.45, feet_z, yp + FEET_DY[0]), 'R': R(1.45, feet_z, yp + FEET_DY[1])},
+                      knee_out=0.03, elbow_out=-0.12, rig=True)
     controls.pedals(ctrl, pilot.JOINTS['pilot_front'], R.z(FLOOR_Z))
-    # instrument pod in front of the pilot (live zone) and a centre stack; open over the stretcher
-    # (BellComm CAD: a gauge pod in front of the left seat and a narrow console with the display next to it;
-    #  nothing over the stretcher)
-    p0 = R(1.40, -1.80, yp)
-    tilt = 20.0
-    PANEL.build_panel(ctrl, p0, tilt, [pod, canopy], zone=(0.0, 0.0, 0.30, 0.13), cw=0.05, v_leg=-0.08,
-                      v_sb=-0.14, v_b=-0.25, top_arch=(0.30, 0.02, 0.10), max_u=0.24, leg_exp=0.3)
-    ctrl.box(R(1.42, -1.95, -0.004), (0.16, 0.034, 0.36), 'Panel', bevel=0.01, segs=2, rot=K.rot_y(-12))
-    ctrl.box(R(1.43, -1.83, -0.022), (0.11, 0.004, 0.08), 'Visor', rot=K.rot_y(-12))
+    import realpanel as RP
+    PF = build_pod(ctrl, pod, canopy, eye)
+    RP.leg_section(PF)
     K.print_joints('pilot_front', R)
     ctrl = ctrl.finish(sharp_angle=40)
 
@@ -977,7 +1228,8 @@ def build_c44():
         'rudder_R': rud['rudder_R'][1], 'stick': stick_base, 'eye_front': eye, 'nose_wheel': R(NOSE[0], NOSE[1]),
         'wheel_L': V(ax.x, MAIN_Y, ax.z), 'wheel_R': V(ax.x, -MAIN_Y, ax.z), 'pilot_rear': None,
     }
-    K.required(nodes)
+    # no key-less start here (key on the pod); wheel brake not documented: no `throttle_brake` lever
+    K.required(nodes, drop=('throttle_brake',))
 
     def g(p):
         return '(%.3f, %.3f, %.3f)' % (p.x, p.z, -p.y)

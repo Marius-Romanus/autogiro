@@ -28,6 +28,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import gyrokit as K  # noqa: E402
 from gyrokit import B, E, V, MB, MATS, TAU, lerp, catmull, airfoil_ring, pilot, controls, PANEL  # noqa: E402
+import realpanel as RP  # noqa: E402
 
 # ---- three-view side image (hub at px 1240, 552) -> hub frame ------------------------------------
 S_TV = 125.0
@@ -574,6 +575,384 @@ def build_cockpit():
     return mb.finish(sharp_angle=40, wn=True)
 
 
+# ---- real cockpit (DTA POH rev. 06 and its pictures: .claude/cabinas/jro) -----------------------------
+def jro_materials():
+    for name, col, kw in (('Jro_Gelcoat', '#E4E4E0', dict(rough=0.42)),      # white moulded binnacle / deck
+                          ('Jro_Lever', '#141518', dict(metal=0.7, rough=0.42)),  # black anodised lever plates
+                          ('Jro_Knob', '#D3D6DA', dict(metal=0.55, rough=0.3)),   # machined aluminium knobs
+                          ('Jro_Amber', '#C8761C', dict(metal=0.3, rough=0.3)),
+                          ('Jro_Tube', '#9C9D9B', dict(metal=0.85, rough=0.34)),  # grey anodised stick tube
+                          ('Jro_Facade', '#3E4145', dict(rough=0.6))):
+        if name not in MATS:
+            B.make_mat(name, B.srgb(col), **kw)
+    controls.ensure_materials()
+
+
+# Standard analogue panel (POH 7.11.1, maker's CAD render 1229 x 568 px, 0.4474 mm/px from the 3 1/8 in
+# ASI and altimeter): a 550 x 250 mm lens-shaped light-grey plate. Panel frame: origin = centre of the
+# ASI / altimeter row, 71 mm below the top edge at the centre line; u to the pilot's right, v up (mm).
+_CAD = 0.4474
+
+
+def _cad(x, y):
+    return ((x - 614.5) * _CAD, (165.0 - y) * _CAD)
+
+
+PANEL_PX = ([(0, 398), (10, 406), (50, 431), (100, 460), (150, 487), (250, 527), (400, 557), (614, 566), (800, 560),
+             (1000, 519), (1100, 475), (1200, 418), (1226, 398)]                          # bottom edge, L -> R
+            + [(1229, 394), (1200, 336), (1150, 244), (1100, 152), (1030, 60)]            # right side, up
+            + [(1000, 53), (800, 18), (614, 7), (400, 21), (250, 48), (200, 59), (190, 68)]  # top edge, R -> L
+            + [(150, 125), (100, 203), (50, 292), (10, 375), (0, 394)])                    # left side, down
+PANEL_P0 = (1.52, -1.64)          # hub frame: centre of the ASI / altimeter row (plane of the old panel)
+PANEL_TILT = 24.0
+# Instruments where the CAD has them (mm). The eye is ~80 cm away, so every dial is drawn larger than the
+# real one as far as its neighbours and the outline allow (owner's rule: real layout, but it must read):
+# ASI / altimeter 85 -> 92, both tachometers 57 -> 78, the engine gauges 57/58 -> 60-66, LEDs 8 -> 9.
+PANEL_SLOTS = [
+    # ASI: the real dial runs to 300 km/h with a compressed top; drawn 0-200 (Vne 180, POH 2.x markings:
+    # green 30-130, yellow 130-180, red line 180) so the flying range fills the dial
+    dict(k='asi', u=-46, v=0, d=92, unit='km/h', max=200, step=20, minor=10, to=320, red=180,
+         arcs=[[30, 130, 'g'], [130, 180, 'y']]),
+    dict(k='alt', u=46, v=0, d=92),
+    dict(k='engine', u=-130, v=18, d=79),
+    dict(k='cht', u=-128, v=-56, d=66, min=50, max=150, major=25, arcs=[[50, 135, 'g'], [135, 150, 'w']],
+         needle='r'),
+    dict(k='rotor', u=-124, v=-130, d=78),
+    dict(k='oilp', u=-195, v=-24, d=62, min=0, max=10, major=2, minor=0.5, unit='bar',
+         arcs=[[0, 2, 'y'], [2, 5, 'g'], [5, 7, 'y'], [7, 10, 'w']], needle='r'),
+    dict(k='oilt', u=-222, v=-90, d=62, min=50, max=150, major=25, minor=5, unit='°C',
+         arcs=[[50, 90, 'y'], [90, 110, 'g'], [110, 130, 'y'], [130, 150, 'w']], needle='r'),
+    dict(k='com', u=125, v=15, w=60, h=60, brand='ATR 500'),
+    dict(k='xpdr', u=125, v=-56, w=60, h=60),
+    # (17) drawn in the CAD as a VDO 'FUEL PRESS PSI' 0-30 dial (POH text: MAP, option). The sim's fuel
+    # pressure is in bar: scale in bar, numerals in psi (div); green = Rotax 914 limits 0.15-0.40 bar
+    dict(k='fuelp', u=125, v=-128, d=64, min=0, max=2.07, major=0.345, minor=0.069, div=0.069, dec=0,
+         unit='PSI', title='FUEL PRESS', arcs=[[0.15, 0.40, 'g']], lines=[[0.15, 'r'], [0.40, 'r']],
+         faceColor='#2b1c1a', needle='w'),
+    dict(k='fuel', u=191, v=-14, d=60),
+    dict(k='hobbs', u=191, v=-70, w=55, h=30),
+]
+PANEL_ITEMS = [
+    dict(type='btn', u=-178, v=-108, d=24, color='k'),                # (3) 12 V cigar-lighter socket
+    dict(type='btn', u=-178, v=-74, d=10, color='w'),                 # (5) its 3 A breaker
+    dict(type='btn', u=232, v=-69, d=10, color='w'),                  # (14) radio breaker 3 A
+    dict(type='btn', u=232, v=-98, d=10, color='w'),                  # (15) transponder breaker 3 A
+    # (16) key switch; the ring of the real one (POH p. 83 photo) reads OFF R L BOTH START
+    dict(type='key', u=191, v=-122, labels=['OFF', 'R', 'L', 'BOTH', 'START'], angles=[-62, -32, -4, 26, 58],
+         size=5.0),
+]
+
+
+def _mm(d, k=0.001):
+    out = dict(d)
+    for key in ('u', 'v', 'd', 'w', 'h', 'size'):
+        if key in out:
+            out[key] = out[key] * k
+    return out
+
+
+def clamp_inside(p, margin=0.012):
+    """Keep a Blender point inside the hull (lateral clamp at its height)."""
+    X, Z = p.x - R.dx, p.z - R.dz
+    w = max(0.0, hull_y(X, Z) - margin)
+    return V(p.x, max(-w, min(w, p.y)), p.z)
+
+
+def build_panel(ctrl, pod, canopy, eye):
+    """Main panel + compass on top + white binnacle round it."""
+    F = RP.Frame(R(*PANEL_P0), PANEL_TILT)
+    outline = RP.chaikin([(u * 0.001, v * 0.001) for (u, v) in (_cad(x, y) for (x, y) in PANEL_PX)], 1)
+    outline = RP.clip_to_hull(F, outline, [pod, canopy], margin=0.006, origin=(0.0, -0.05))
+    RP.build(ctrl, R(*PANEL_P0), PANEL_TILT, outline, slots=[_mm(s) for s in PANEL_SLOTS],
+             items=[_mm(i) for i in PANEL_ITEMS], style={'finish': 'white', 'color': '#C4C6C8'}, eye=eye, turbo=True)
+    # eight Phillips screws holding the plate (photo 01)
+    for (x, y) in ((500, 38), (722, 38), (215, 86), (1015, 86), (35, 384), (1190, 384), (430, 527), (797, 527)):
+        u, v = _cad(x, y)
+        c = F.P(u * 0.001, v * 0.001)
+        ctrl.cyl(c, c + F.N * 0.0022, 0.0042, 'Metal_Frame', n=12)
+    # (9) card compass on top of the plate, between ASI and altimeter (POH numbering)
+    cu, cv = 0.0, 0.103
+    RP.build(ctrl, R(*PANEL_P0), PANEL_TILT, RP.rounded_rect(0.064, 0.062, 0.010, cu, cv),
+             slots=[dict(k='compass', u=cu, v=cv, d=0.058, bezel='flat')], style={'finish': 'black'},
+             name='panel_face_3', eye=eye)
+    hood = [F.P(cu + su * 0.032, cv + sv * 0.031, n) for (su, sv) in ((-1, -1), (1, -1), (1, 1), (-1, 1))
+            for n in (-0.002,)]
+    for k in range(4):
+        a, b = hood[k], hood[(k + 1) % 4]
+        ctrl.faces([a, b, b - F.N * 0.055, a - F.N * 0.055], [[0, 1, 2, 3]], 'Btn_Black', smooth=False)
+    ctrl.faces([p - F.N * 0.055 for p in hood], [[3, 2, 1, 0]], 'Btn_Black', smooth=False)
+    # white moulded binnacle: a lip 22 mm round the plate, then the shell runs forward into the nose
+    lip = []
+    for (u, v) in outline:
+        L = math.hypot(u, v + 0.05) or 1.0
+        lip.append((u + u / L * 0.022, v + (v + 0.05) / L * 0.022))
+    rings = []
+    for depth, s in ((0.004, 1.0), (0.09, 0.97), (0.22, 0.86), (0.30, 0.70)):
+        rings.append([clamp_inside(F.P(u * s, -0.05 + (v + 0.05) * s, -depth)) for (u, v) in lip])
+    ctrl.loft(rings, 'Jro_Gelcoat', closed=True, cap1=True, smooth=False)
+    n = len(outline)
+    inner = [F.P(u, v, -0.004) for (u, v) in outline]
+    ctrl.faces(inner + rings[0], [[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)], 'Jro_Gelcoat',
+               smooth=False)
+    # dark glare-shield edge along the top of the binnacle (Blois 2011 photo)
+    top = [(u, v) for (u, v) in lip if v > 0.03 and abs(u) < 0.25]
+    top.sort()
+    ctrl.tube([clamp_inside(F.P(u, v, -0.004)) for (u, v) in top], 0.006, 'Btn_Black', n=8)
+    return F, outline
+
+
+# Electrical "facade auxiliaire" (POH 7.11.7 drawing 632 x 752 px, factory photo): dark-grey plate with the
+# lower-left corner cut off, switches MAIN / PUMP 1 / PUMP 2 / LAND / STROBE / Doors, push breakers, red LEDs
+# Charge TCU Sensors Doors Left / Right Rotor and the green Trim LED. The POH does not say where it is: it is
+# put on the left side under the panel's left tip, ahead of the levers (see the report).
+FAC_S = 0.21                       # mm per drawing pixel (toggle nuts ~14 mm): 133 x 158 mm
+FAC_P0 = (1.40, -1.925, 0.335)     # hub frame X, Z, y of the plate centre
+FAC_TILT, FAC_YAW = 22.0, 48.0
+
+
+def _fac(x, y):
+    return ((x - 316.0) * FAC_S, (376.0 - y) * FAC_S)
+
+
+FAC_TOGGLES = [('master', 110, 150, 'MAIN'), ('pump1', 457, 150, 'PUMP 1'), ('pump2', 547, 150, 'PUMP 2'),
+               ('land', 460, 465, 'LAND'), ('strobe', 547, 465, 'STROBE')]
+FAC_BREAKERS = [(195, 150, 'VHF', 98), (110, 315, 'MAIN', 252), (195, 315, 'FAN', 252), (280, 315, 'EFIS', 252),
+                (365, 315, 'LAND', 252), (455, 315, 'PUMP 1', 252), (542, 315, 'PUMP 2', 252),
+                (370, 465, 'Trim\nPre-R', 413)]
+# LEDs: Charge = alternator (lit until the engine charges), Rotor = rotor brake; Trim (green, trim fully
+# released), TCU, Sensors and the door latches have no source in the sim yet (PEDIDO AL NÚCLEO): dark
+FAC_LEDS = [(285, 122, 'gen', 'r', 'Charge', 77), (285, 197, 'tcu', 'r', 'TCU', 160),
+            (370, 122, 'trim0', 'g', 'Trim', 77), (370, 197, 'sensors', 'r', 'Sensors', 160),
+            (287, 603, 'doorL', 'r', None, None), (487, 603, 'doorR', 'r', None, None),
+            (547, 603, 'rbrake', 'r', 'Rotor', 557)]
+
+
+def build_facade(ctrl, eye):
+    pts_px = [(0, 335), (0, 40), (12, 12), (40, 0), (592, 0), (620, 12), (632, 40), (632, 712), (620, 740),
+              (592, 752), (262, 752), (240, 740)]
+    outline = [tuple(c * 0.001 for c in _fac(x, y)) for (x, y) in pts_px]
+    slots, items = [], []
+    for (x, y, sid, col, text, ty) in FAC_LEDS:
+        u, v = _fac(x, y)
+        slots.append(dict(k='lamp', u=u, v=v, d=9, id=sid, color=col, bezel='ring'))
+        if text:
+            items.append(dict(type='label', text=text, u=u, v=_fac(0, ty)[1], size=4.0))
+    for (sid, x, y, text) in FAC_TOGGLES:
+        u, v = _fac(x, y)
+        items.append(dict(type='toggle', id=sid, u=u, v=v))
+        items.append(dict(type='label', text=text, u=u, v=v + 11.0, size=4.0))
+        items.append(dict(type='label', text='OFF', u=u + 1.0, v=v - 12.5, size=3.8))
+    for (x, y, text, ty) in FAC_BREAKERS:
+        u, v = _fac(x, y)
+        items.append(dict(type='btn', u=u, v=v, d=11, color='k'))
+        items.append(dict(type='label', text=text, u=u + (1.5 if '\n' in text else 0), v=_fac(0, ty)[1], size=4.0))
+    u, v = _fac(285, 465)
+    items.append(dict(type='btn', u=u, v=v, d=18, color='k'))          # blind plug
+    # Doors YES / NO switch in its square plate, LED labels
+    du, dv = _fac(385, 600)
+    items.append(dict(type='toggle', id='doors', u=du, v=dv, on=True))
+    items += [dict(type='label', text='Y\nE\nS', u=_fac(326, 0)[0], v=dv - 1.0, size=3.4),
+              dict(type='label', text='N\nO', u=_fac(452, 0)[0], v=dv + 2.0, size=3.4),
+              dict(type='label', text='Doors', u=_fac(290, 0)[0], v=_fac(0, 557)[1], size=4.0),
+              dict(type='label', text='Left', u=_fac(290, 0)[0], v=_fac(0, 650)[1], size=4.0),
+              dict(type='label', text='Doors', u=_fac(487, 0)[0], v=_fac(0, 557)[1], size=4.0),
+              dict(type='label', text='Right', u=_fac(487, 0)[0], v=_fac(0, 650)[1], size=4.0)]
+    p0 = R(FAC_P0[0], FAC_P0[1], FAC_P0[2])
+    _ob, F, poly = RP.build(ctrl, p0, FAC_TILT, outline, slots=[_mm(s) for s in slots],
+                            items=[_mm(i) for i in items], style={'finish': 'grey', 'color': '#3E4145'},
+                            name='panel_face_2', yaw=FAC_YAW, eye=eye)
+    # metal square plate of the Doors switch, the three panel screws, white mount behind the plate
+    ctrl.box(F.P(du * 0.001, dv * 0.001, 0.0008), (0.019, 0.020, 0.0016), 'Metal_Frame', bevel=0.0006, segs=1,
+             rot=F.R())
+    for (x, y) in ((45, 45), (572, 45), (480, 700)):
+        u, v = _fac(x, y)
+        c = F.P(u * 0.001, v * 0.001)
+        ctrl.cyl(c, c + F.N * 0.0025, 0.0045, 'Btn_Black', n=12)
+    ring0 = [F.P(u, v, -0.004) for (u, v) in poly]
+    ring1 = [clamp_inside(F.P(u * 1.12, v * 1.12, -0.07)) for (u, v) in poly]
+    ctrl.loft([ring0, ring1], 'Jro_Gelcoat', closed=True, cap1=True, smooth=False)
+    return F
+
+
+def slotted_plate(mb, o, s_dir, t_dir, L, w0, w1, holes=(), th=0.005, mat='Jro_Lever', n=36):
+    """Flat lever plate from `o` along s_dir (length L), width w0 -> w1, with oval lightening holes
+    (s_centre, half_length, half_width) cut through it."""
+    n_dir = s_dir.cross(t_dir).normalized()
+
+    def cut(s):
+        for (sc, a, b) in holes:
+            if abs(s - sc) < a:
+                return b * math.sqrt(max(0.0, 1 - ((s - sc) / a) ** 2))
+        return 0.0
+    for side in (-1, 1):
+        rings = []
+        for k in range(n + 1):
+            s = L * k / n
+            w = w0 + (w1 - w0) * s / L
+            c = cut(s)
+            ta, tb = side * c, side * w / 2
+            base = o + s_dir * s
+            rings.append([base + t_dir * ta - n_dir * th / 2, base + t_dir * tb - n_dir * th / 2,
+                          base + t_dir * tb + n_dir * th / 2, base + t_dir * ta + n_dir * th / 2])
+        mb.loft(rings, mat, closed=True, cap0=True, cap1=True, smooth=False)
+
+
+def ribbed_knob(mb, a, axis, length=0.045, r=0.014):
+    """Machined aluminium knob: two black grooves, recessed end with an amber dimple (photo 10)."""
+    prof = [(0.0, 0.0), (r - 0.001, 0.0), (r, 0.002), (r, 0.011), (r - 0.0016, 0.0115), (r - 0.0016, 0.0145),
+            (r, 0.015), (r, 0.020), (r - 0.0016, 0.0205), (r - 0.0016, 0.0235), (r, 0.024), (r, length - 0.0015),
+            (r - 0.0012, length), (r - 0.0035, length), (r - 0.0045, length - 0.004), (0.0, length - 0.004)]
+    mb.lathe(prof, a, axis, 'Jro_Knob', n=20)
+    for h in (0.013, 0.022):
+        mb.cyl(a + axis * (h - 0.0012), a + axis * (h + 0.0012), r - 0.0012, 'Btn_Black', n=20)
+    e = a + axis * (length - 0.004)
+    mb.sphere(e, 0.0032, 'Jro_Amber', seg=10, rings=6)
+    return a + axis * (length * 0.5)
+
+
+THR_IDLE = 12.0        # deg aft of vertical at idle (photo 10)
+THR_TRAVEL = 34.0      # deg idle -> full power (forward)
+BRAKE_PULL = 15.0      # deg the wheel-brake lever comes back against the throttle
+RBRAKE_UP = 24.0       # deg the rotor-brake lever rises when braked
+DECK_Z = -1.985        # hub frame: top of the left deck the levers come out of
+SLOT_Y = 0.300         # lateral plane of the lever plates
+
+
+def build_left_deck(ctrl):
+    """White deck along the left wall with the lever slot and its black cover (photo 10)."""
+    rings = []
+    for X in (0.88, 0.90, 0.95, 1.05, 1.15, 1.25, 1.35, 1.42):
+        zb = R.z(-2.205)
+        yi = 0.255 + max(0.0, X - 1.30) * 0.25
+        dz = 0.0 if X > 0.89 else -0.03                # rounded aft end
+        ring = [V(R.x(X), yi, zb), V(R.x(X), yi, R.z(DECK_Z - 0.03 + dz)),
+                V(R.x(X), yi + 0.012, R.z(DECK_Z - 0.008 + dz)), V(R.x(X), yi + 0.035, R.z(DECK_Z + dz))]
+        for Z in (DECK_Z, DECK_Z - 0.06, DECK_Z - 0.13, -2.205):
+            ring.append(V(R.x(X), max(yi + 0.05, hull_y(X, Z) - 0.006), R.z(Z + (dz if Z == DECK_Z else 0.0))))
+        rings.append(ring)
+    ctrl.loft(rings, 'Jro_Gelcoat', closed=True, cap0=True, cap1=True, smooth=False)
+    # black cover over the slot (capotage)
+    ctrl.box(R(1.04, DECK_Z + 0.004, SLOT_Y + 0.004), (0.25, 0.05, 0.008), 'Btn_Black', bevel=0.003, segs=1)
+
+
+def jro_levers(ctrl):
+    """Throttle (aft) with the wheel-brake lever on it (in front, squeezed back against it; ratchet =
+    parking brake) and the L-shaped rotor-brake lever further forward and lower (POH 7.7/7.8, photo 10).
+    Returns the throttle knob centre and knob axis for the left hand."""
+    Yi = V(0, -1, 0)                                   # inboard
+    lat = V(0, 1, 0)
+
+    def d_aft(deg):
+        a = math.radians(deg)
+        return V(-math.sin(a), 0, math.cos(a))
+    # throttle
+    piv = R(1.00, DECK_Z - 0.035, SLOT_Y)
+    up = d_aft(THR_IDLE)
+    fw = V(up.z, 0, -up.x)
+    th = MB('throttle')
+    th.cyl(piv - lat * 0.012, piv + lat * 0.012, 0.009, 'Metal_Frame', n=12)
+    slotted_plate(th, piv - up * 0.012, up, fw, 0.188, 0.030, 0.024, holes=((0.075, 0.020, 0.0065), (0.130, 0.018, 0.006)))
+    kt = piv + up * 0.170
+    grip = ribbed_knob(th, kt + Yi * 0.003, Yi)
+    for s in (0.045, 0.105):                             # rivets
+        th.cyl(piv + up * s - lat * 0.004, piv + up * s + lat * 0.004, 0.0025, 'Metal_Frame', n=8)
+    tho = th.finish(origin=piv, sharp_angle=40)
+    controls.anim(tho, dict(src='thr', axis=(0, 1, 0), angle=THR_TRAVEL))
+    # wheel brake: pivots on an arm of the throttle under the deck, 45 mm ahead of it, knob 66 mm ahead of the throttle knob
+    bp = piv + up * 0.034 + fw * 0.044 + lat * 0.007
+    kb = kt + V(0.066, 0, 0.0) + lat * 0.007
+    bd = (kb - bp).normalized()
+    bf = V(bd.z, 0, -bd.x)
+    bk = MB('throttle_brake')
+    bk.cyl(bp - lat * 0.004, bp + lat * 0.006, 0.006, 'Metal_Frame', n=10)
+    slotted_plate(bk, bp - bd * 0.010, bd, bf, (kb - bp).length + 0.022, 0.026, 0.024,
+                  holes=((0.040, 0.016, 0.0055), (0.090, 0.014, 0.005)))
+    ribbed_knob(bk, kb + Yi * 0.003, Yi)
+    # parking ratchet: toothed steel plate from the brake lever aft past the throttle, outboard of it
+    rs = bp + bd * 0.060 + lat * 0.006
+    ra = V(-0.97, 0, 0.24).normalized()
+    rn = V(-ra.z, 0, ra.x)
+    bk.box(rs + ra * 0.040, (0.090, 0.0016, 0.016), 'Metal_Frame', bevel=0.0004, segs=1,
+           rot=controls.basis(ra, lat, rn))
+    for k in range(8):
+        bk.box(rs + ra * (0.012 + k * 0.009) + rn * 0.0095, (0.004, 0.0016, 0.004), 'Metal_Frame', bevel=0.0,
+               segs=1, rot=controls.basis(ra, lat, rn))
+    bko = bk.finish(origin=bp, sharp_angle=40)
+    controls.anim(bko, dict(src='brake', axis=(0, 1, 0), angle=-BRAKE_PULL, parent='throttle'))
+    # rotor brake: L plate, vertical 55 mm then forward 70 mm, knob pointing inboard; up = braked
+    rp = R(1.15, DECK_Z - 0.010, SLOT_Y)
+    rb = MB('rotor_brake')
+    rb.cyl(rp - lat * 0.010, rp + lat * 0.010, 0.008, 'Metal_Frame', n=12)
+    up0 = V(0, 0, 1)
+    fw0 = V(1, 0, 0)
+    slotted_plate(rb, rp - up0 * 0.008, up0, fw0, 0.075, 0.032, 0.030)
+    corner = rp + up0 * 0.052
+    slotted_plate(rb, corner - fw0 * 0.010, fw0, up0, 0.088, 0.026, 0.024, holes=((0.040, 0.020, 0.005),))
+    ribbed_knob(rb, corner + fw0 * 0.066 + Yi * 0.003, Yi)
+    rbo = rb.finish(origin=rp, sharp_angle=40)
+    controls.anim(rbo, dict(src='rbrake', axis=(0, 1, 0), angle=-RBRAKE_UP))
+    return grip, Yi
+
+
+def jro_stick(base, top, name='stick', button_node=True):
+    """DTA stick (POH p. 82 photo): grey anodised tube, black ergonomic grip with a flared palm rest at
+    the bottom, rear hump, head overhanging forward; black ribbed 'chapeau chinois' trim hat on top, red
+    pre-rotator push button top rear-left (press and hold), small red PTT trigger under the head, parking
+    cable bracket on the tube. Returns (object, hand point, grip axis)."""
+    jro_materials()
+    mb = MB(name)
+    base, top = Vector(base), Vector(top)
+    d = (top - base).normalized()
+    fwd = (V(1, 0, 0) - d * d.x).normalized()
+    lat = d.cross(fwd).normalized()
+    H = 0.150
+    g0 = top - d * H
+    boot = [(0.0, 0.0), (0.050, 0.0), (0.050, 0.010), (0.043, 0.020), (0.046, 0.030), (0.037, 0.042),
+            (0.040, 0.052), (0.030, 0.064), (0.032, 0.074), (0.022, 0.086), (0.016, 0.096), (0.0, 0.098)]
+    mb.lathe(boot, base, d, 'Rubber', n=20)
+    # tube with a gentle bend under the grip (photo)
+    L = (g0 - base).length
+    mid = base + d * (L * 0.62) - fwd * 0.012
+    mb.tube(catmull([base, mid, g0 + d * 0.012], 6), 0.0125, 'Jro_Tube', n=14)
+    # parking-cable bracket behind the tube, 9 cm under the grip
+    bc = g0 - d * 0.09
+    mb.box(bc - fwd * 0.020, (0.028, 0.026, 0.004), 'Jro_Tube', bevel=0.001, segs=1, rot=controls.basis(fwd, lat, d))
+    mb.box(bc - fwd * 0.033 + d * 0.010, (0.004, 0.026, 0.024), 'Jro_Tube', bevel=0.001, segs=1,
+           rot=controls.basis(fwd, lat, d))
+    prof = [   # (height, front half, rear half, lateral half, forward offset)
+        (0.000, 0.017, 0.017, 0.016, 0.000), (0.004, 0.034, 0.026, 0.023, 0.006), (0.012, 0.036, 0.027, 0.024, 0.007),
+        (0.018, 0.020, 0.023, 0.019, 0.000), (0.040, 0.018, 0.028, 0.019, -0.002), (0.068, 0.018, 0.022, 0.018, 0.000),
+        (0.092, 0.019, 0.030, 0.0195, -0.002), (0.110, 0.028, 0.028, 0.021, 0.006), (0.128, 0.040, 0.024, 0.022, 0.012),
+        (0.142, 0.036, 0.020, 0.019, 0.012), (0.150, 0.022, 0.010, 0.012, 0.010)]
+    rings = []
+    for (h, af, ar, b, off) in prof:
+        c = g0 + d * h + fwd * off
+        ring = []
+        for k in range(24):
+            t = math.tau * k / 24
+            a = af if math.cos(t) > 0 else ar
+            ring.append(c + fwd * (a * math.cos(t)) + lat * (b * math.sin(t)))
+        rings.append(ring)
+    mb.loft(rings, 'Grip_Rubber', closed=True, cap0=True, cap1=True)
+    # trim hat: ribbed black cone on top, just aft of the centre
+    hc = g0 + d * (H - 0.002) + fwd * 0.017
+    mb.lathe([(0.0, 0.0), (0.0115, 0.0), (0.0115, 0.002), (0.0095, 0.005), (0.0099, 0.007), (0.0072, 0.011),
+              (0.0076, 0.013), (0.0045, 0.018), (0.0022, 0.021), (0.0, 0.0215)], hc, d, 'Btn_Black', n=18)
+    # red PTT trigger under the overhanging head
+    tr = g0 + d * 0.101 + fwd * 0.027
+    mb.box(tr, (0.010, 0.011, 0.020), 'Btn_Red', bevel=0.003, segs=2, rot=controls.basis(fwd, lat, d))
+    pc = g0 + d * (H - 0.007) + fwd * 0.001 + lat * 0.008
+    if not button_node:
+        mb.cyl(pc - d * 0.004, pc + d * 0.005, 0.0052, 'Btn_Red', n=14)
+    ob = mb.finish(origin=base, sharp_angle=40)
+    if button_node:
+        pb = MB(name + '_prerot')
+        pb.cyl(pc - d * 0.004, pc + d * 0.005, 0.0052, 'Btn_Red', n=14)
+        pbo = pb.finish(origin=pc, sharp_angle=40)
+        controls.anim(pbo, dict(src='pre', move=tuple(-d * 0.003), parent=name))
+    return ob, g0 + d * 0.062, d
+
+
 def build_jro():
     if 'Keel_Alu' not in MATS:
         B.make_mat('Keel_Alu', B.srgb('#BFC3C7'), metal=0.9, rough=0.30)
@@ -617,21 +996,27 @@ def build_jro():
     cockpit = build_cockpit()
 
     # ---- controls and crew: pilot in front, passenger behind
+    jro_materials()
+    b = math.radians(FRONT_BACK)
+    u = V(-math.sin(b), 0, math.cos(b))
+    eye = FRONT_HIP + u * pilot.SPINE + u * 0.13 + V(0.035, 0, 0.072) + V(0.077, 0, 0.007)
     ctrl = MB('controls_static')
     stick_base = R(1.20, -2.245)
-    stick, grip, axis = controls.gyro_stick(stick_base, R(1.10, -1.79))
-    knob, lever = controls.throttle_lever(ctrl, R(1.06, -1.95, 0.28))
+    # the real controls (DTA POH 7.7 / 7.8, .claude/cabinas/jro): DTA grip on a grey tube; throttle with
+    # the wheel-brake lever on it and the rotor-brake lever, all on the left deck
+    stick, grip, axis = jro_stick(stick_base, R(1.10, -1.79))
+    build_left_deck(ctrl)
+    knob, lever = jro_levers(ctrl)
     pilot.build_pilot('pilot_front', FRONT_HIP, FRONT_BACK,
                       hands={'R': ('stick', grip, axis), 'L': ('knob', knob, lever)},
                       feet={'L': R(1.62, -2.10, 0.14), 'R': R(1.62, -2.10, -0.14)}, knee_out=0.03, elbow_out=0.10,
                       rig=True)
     controls.pedals(ctrl, pilot.JOINTS['pilot_front'], R.z(-2.245))
-    # rear (dual) stick in front of the passenger, static
-    stick_r, grip_r, axis_r = controls.gyro_stick(R(0.64, -2.20), R(0.55, -1.82), name='stick_rear')
-    p0 = R(1.52, -1.64)
-    PANEL.build_panel(ctrl, p0, 24.0, [pod, canopy], zone=(0.0, 0.05, 0.38, 0.14), cw=0.055, v_leg=-0.05,
-                      v_sb=-0.16, v_b=-0.40, top_arch=(0.36, 0.10, 0.17), max_u=0.37, leg_exp=0.3)
-    # glare shield hood over the panel
+    # rear (dual) stick in front of the passenger, static, same grip
+    stick_r, grip_r, axis_r = jro_stick(R(0.64, -2.20), R(0.55, -1.82), name='stick_rear', button_node=False)
+    PF, _outline = build_panel(ctrl, pod, canopy, eye)
+    build_facade(ctrl, eye)
+    RP.leg_section(PF)
     K.print_joints('pilot_front', R)
     ctrl = ctrl.finish(sharp_angle=40)
     pilot.build_pilot('pilot_rear', REAR_HIP, REAR_BACK,

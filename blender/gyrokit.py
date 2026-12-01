@@ -46,6 +46,14 @@ HOW A MODEL IS TRACED (what made the MT-03 match its photo at the first render)
    the sim they read as pen lines and break into dashes at a distance (removed from every model after
    the owner's review). Keep only what is really dark and wide: glazing seals and frames, window
    frames, livery stripes, decals. Hinges, latches and caps are enough to suggest a door or a hatch.
+11. Windscreens and canopies (owner's review of 2026-12-01: a screen that "ended in a point" and
+   "rubber round them that they do not have"). An open-cockpit screen is a bent SHEET cut to a round
+   arch: build it with screens.py (arch_rows / sheet_screen), never by shrinking rows to a tip; from
+   the side it is a fin, from the seat a smooth arch. Its free edge is bare: no tube round it. Draw a
+   dark band, seal or frame round glazing ONLY where a photo shows one (ELA 07 / Tractor: black band
+   with screws along the foot = screens.base_band; DTA J-RO, C-44: black bonding bands; Calidus,
+   ELA 10: nothing, the canopy sits flush in the body colour -> split_glass(seal=False) with a
+   body-colour frame). Check it from `eye_front` and in the sim's cockpit camera, not only outside.
 """
 import bpy, bmesh, math, os, sys
 from mathutils import Vector, Euler, Matrix
@@ -826,9 +834,12 @@ def finalize(static, glass):
     return airframe
 
 
-def required(nodes):
-    """nodes: {name: Vector (model, Blender axes) or None}. Sets B.REQUIRED (glTF axes: y up, z right)."""
-    req = {k: None for k in ('pilot_front', 'throttle', 'throttle_brake', 'pedal_L', 'pedal_R', 'panel_face', 'key')}
+def required(nodes, drop=()):
+    """nodes: {name: Vector (model, Blender axes) or None}. Sets B.REQUIRED (glTF axes: y up, z right).
+    drop: standard nodes this aircraft does not have (a real cockpit without a key switch, or whose
+    wheel brake is not a `throttle_brake` lever)."""
+    req = {k: None for k in ('pilot_front', 'throttle', 'throttle_brake', 'pedal_L', 'pedal_R', 'panel_face', 'key')
+           if k not in drop}
     for k in controls.rig_nodes('pilot_front'):
         req[k] = None
     for name, p in nodes.items():

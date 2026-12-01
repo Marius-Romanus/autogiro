@@ -63,6 +63,30 @@ export interface ViewControls {
   throttle?: number
   wheelBrake?: number
   prerotator?: boolean
+  /** compensador −1..1 y freno del rotor (mandos animados de cada aparato, `extras.anim`) */
+  trim?: number
+  rotorBrake?: boolean
+}
+
+/**
+ * Mando animado declarado en el modelo (`extras.anim` del nodo, JSON; blender/controls.py `anim()`):
+ * el nodo gira `angle` grados sobre `axis` y/o se desplaza `move` metros cuando su fuente vale 1.
+ * Ejes en coordenadas de Blender (+X morro, +Y izquierda, +Z arriba). Fuentes: thr (gas 0..1), brake
+ * (freno de ruedas 0..1), pre (prerrotador 0..1), rbrake (freno del rotor 0..1), trim, pitch, roll y
+ * yaw (−1..1). `parent`: nodo del que cuelga (una maneta montada en la palanca o en el gas).
+ */
+interface AnimSpec {
+  src: string
+  axis?: [number, number, number]
+  angle?: number
+  move?: [number, number, number]
+  parent?: string
+}
+interface AnimNode {
+  o: Object3D
+  rest: Quaternion
+  restPos: Vector3
+  parts: { src: string; axis: Vector3 | null; angle: number; move: Vector3 | null }[]
 }
 
 const DEG = Math.PI / 180
@@ -244,6 +268,8 @@ export class AircraftView {
     this.extraRudders = []
     this.amphWheels = []
     this.retractParts = []
+    this.animNodes = []
+    this.animated.clear()
     this.glow = []
     this.rig = null
     this.rotorSpin = null
@@ -291,6 +317,33 @@ export class AircraftView {
     for (const o of scene.children) if (/^rudder_\w+$/.test(o.name)) this.extraRudders.push({ o, rest: o.quaternion.clone() })
     for (const o of scene.children)
       if (/^amph_(main|nose)_[LR]$/.test(o.name)) this.amphWheels.push({ o, rest: o.position.clone(), main: o.name.startsWith('amph_main') })
+    // mandos animados que declara el modelo (palancas de gas, manetas de freno y prerrotador…)
+    for (const o of [...scene.children]) {
+      const raw = o.userData?.anim
+      if (typeof raw !== 'string') continue
+      try {
+        const parsed = JSON.parse(raw) as AnimSpec | AnimSpec[]
+        const list = Array.isArray(parsed) ? parsed : [parsed]
+        const parent = list.map((a) => a.parent).find((n) => typeof n === 'string')
+        const host = parent ? scene.getObjectByName(parent) : null
+        if (host && host !== o) host.attach(o)
+        this.animNodes.push({
+          o,
+          rest: o.quaternion.clone(),
+          restPos: o.position.clone(),
+          // Blender (x, y, z) → three (x, z, −y)
+          parts: list.map((a) => ({
+            src: a.src,
+            axis: a.axis ? new Vector3(a.axis[0], a.axis[2], -a.axis[1]).normalize() : null,
+            angle: (a.angle ?? 0) * DEG,
+            move: a.move ? new Vector3(a.move[0], a.move[2], -a.move[1]) : null,
+          })),
+        })
+        this.animated.add(o.name)
+      } catch (err) {
+        console.warn(`Mando animado «${o.name}»: no se pudo leer extras.anim`, err)
+      }
+    }
     for (const g of this.retractSpec?.parts ?? []) {
       const o = scene.getObjectByName(g.node)
       if (o)
@@ -342,7 +395,7 @@ export class AircraftView {
     applyAircraftWear(scene, this.modelKey)
     this.lights.attach(scene, scene)
     // la maneta de freno va montada en la palanca de gas
-    if (this.parts.throttle && this.parts.throttle_brake) this.parts.throttle.attach(this.parts.throttle_brake)
+    if (this.parts.throttle && this.parts.throttle_brake && !this.animated.has('throttle_brake')) this.parts.throttle.attach(this.parts.throttle_brake)
     // brazos y piernas que siguen a palanca, gas y pedales
     this.rig = PilotRig.create(scene)
 
@@ -377,7 +430,10 @@ export class AircraftView {
   private propSpin: Object3D | null = null
   private rig: PilotRig | null = null
   /** mandos suavizados (el teclado y los frenos van a saltos) */
-  private anim = { thr: 0, brake: 0, yaw: 0, pre: 0 }
+  private anim = { thr: 0, brake: 0, yaw: 0, pre: 0, rbrake: 0 }
+  /** mandos que anima el propio modelo (`extras.anim`) y sus nombres: la animación fija de siempre no los toca */
+  private animNodes: AnimNode[] = []
+  private animated = new Set<string>()
 
   private disposeBlurDiscs(): void {
     this.rotorDisc.dispose()
@@ -487,7 +543,7 @@ export class AircraftView {
       _q.setFromAxisAngle(Z, -HANGING_PITCH * (ac.headPitch - vis.headBase))
       _q2.setFromAxisAngle(X, -HANGING_ROLL * ac.headRoll)
       p.stick.quaternion.copy(_q).multiply(_q2)
-    } else if (p.stick) {
+    } else if (p.stick && !this.animated.has('stick')) {
       _q.setFromAxisAngle(Z, ctl.pitch * 13 * DEG)
       _q2.setFromAxisAngle(X, ctl.roll * 11 * DEG)
       p.stick.quaternion.copy(_q).multiply(_q2)
@@ -500,19 +556,57 @@ export class AircraftView {
     a.brake += (Math.min(1, Math.max(0, ctl.wheelBrake ?? 0)) - a.brake) * Math.min(1, dt * 14)
     a.yaw += (Math.min(1, Math.max(-1, ctl.yaw ?? ac.noseSteer / NOSE_STEER_MAX)) - a.yaw) * k
     a.pre += ((ctl.prerotator ? 1 : 0) - a.pre) * Math.min(1, dt * 8)
+    a.rbrake += ((ctl.rotorBrake ? 1 : 0) - a.rbrake) * Math.min(1, dt * 8)
+    const has = this.animated
+    // mandos propios del modelo
+    for (const n of this.animNodes) {
+      n.o.quaternion.copy(n.rest)
+      n.o.position.copy(n.restPos)
+      for (const part of n.parts) {
+        let x = 0
+        switch (part.src) {
+          case 'thr':
+            x = a.thr
+            break
+          case 'brake':
+            x = a.brake
+            break
+          case 'pre':
+            x = a.pre
+            break
+          case 'rbrake':
+            x = a.rbrake
+            break
+          case 'yaw':
+            x = a.yaw
+            break
+          case 'pitch':
+            x = ctl.pitch
+            break
+          case 'roll':
+            x = ctl.roll
+            break
+          case 'trim':
+            x = ctl.trim ?? 0
+            break
+        }
+        if (part.axis) n.o.quaternion.multiply(_q.setFromAxisAngle(part.axis, part.angle * x))
+        if (part.move) n.o.position.addScaledVector(part.move, x)
+      }
+    }
     // (todo gas = palanca adelante: giro negativo sobre +Z)
-    if (p.throttle) p.throttle.quaternion.setFromAxisAngle(Z, -a.thr * THROTTLE_TRAVEL)
+    if (p.throttle && !has.has('throttle')) p.throttle.quaternion.setFromAxisAngle(Z, -a.thr * THROTTLE_TRAVEL)
     // propulsor de plasma: un rescoldo al ralentí y todo el brillo a pleno gas; apagado, nada
     if (this.glow.length) {
       const k = ac.engineRpm > 50 ? 0.12 + 0.88 * a.thr : 0
       for (const g of this.glow) g.m.emissiveIntensity = g.base * k
     }
-    if (p.throttle_brake) p.throttle_brake.quaternion.setFromAxisAngle(Z, -a.brake * 18 * DEG)
-    if (p.brake_lever) p.brake_lever.quaternion.setFromAxisAngle(Z, a.brake * 22 * DEG)
-    if (p.starter_lever) p.starter_lever.quaternion.setFromAxisAngle(Z, a.pre * 22 * DEG)
+    if (p.throttle_brake && !has.has('throttle_brake')) p.throttle_brake.quaternion.setFromAxisAngle(Z, -a.brake * 18 * DEG)
+    if (p.brake_lever && !has.has('brake_lever')) p.brake_lever.quaternion.setFromAxisAngle(Z, a.brake * 22 * DEG)
+    if (p.starter_lever && !has.has('starter_lever')) p.starter_lever.quaternion.setFromAxisAngle(Z, a.pre * 22 * DEG)
     // pedal derecho adelante con pie derecho; el izquierdo vuelve lo mismo
-    if (p.pedal_R) p.pedal_R.quaternion.setFromAxisAngle(Z, -a.yaw * PEDAL_TRAVEL)
-    if (p.pedal_L) p.pedal_L.quaternion.setFromAxisAngle(Z, a.yaw * PEDAL_TRAVEL)
+    if (p.pedal_R && !has.has('pedal_R')) p.pedal_R.quaternion.setFromAxisAngle(Z, -a.yaw * PEDAL_TRAVEL)
+    if (p.pedal_L && !has.has('pedal_L')) p.pedal_L.quaternion.setFromAxisAngle(Z, a.yaw * PEDAL_TRAVEL)
     if (p.foot_bar) p.foot_bar.quaternion.setFromAxisAngle(Y, a.yaw * FOOT_BAR_TRAVEL)
     // profundidad (palanca atrás → borde de salida arriba; sube más de lo que baja) y alerones (palanca a la
     // derecha → el derecho sube): nodos de bisagra sobre +Z, el borde de salida hacia −X

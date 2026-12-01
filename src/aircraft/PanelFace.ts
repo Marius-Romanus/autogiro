@@ -17,13 +17,35 @@ import {
   type Camera,
 } from 'three'
 import { onLangChange, t } from '../i18n.ts'
+import type { Slot } from './panel/instruments.ts'
 
 const DEG = Math.PI / 180
 const TAU = Math.PI * 2
 
 export interface PanelItem {
-  type: 'toggle' | 'key' | 'usb' | 'fuel' | 'mano' | 'com' | 'xpdr'
+  type: 'toggle' | 'rotary' | 'key' | 'usb' | 'fuel' | 'mano' | 'com' | 'xpdr' | 'label' | 'btn' | 'knob' | 'frame'
+  /** selector giratorio: ángulo del índice (grados horarios vistos por el piloto) apagado y encendido */
+  a0?: number
+  a1?: number
   id?: string
+  /** rótulo tal como va impreso en el panel real (si falta, el del simulador, traducido) */
+  label?: string
+  /** dónde va el rótulo: 'b' debajo (por defecto), 't' encima, 'l' / 'r' a los lados */
+  lp?: string
+  /** texto de un rótulo suelto (`label`), su alto de letra (m), color y giro (grados) */
+  text?: string
+  size?: number
+  color?: string
+  rot?: number
+  align?: string
+  /** interruptor sin función en el simulador: fijo arriba (true) o abajo (false) */
+  on?: boolean
+  /** radio de esquina de un marco */
+  r?: number
+  /** llave: posiciones tal como van impresas y su ángulo (grados horarios): la primera es apagado, la
+   *  penúltima encendido y la última arranque (p. ej. ['Off', 'On', 'Start'] con [-40, 0, 45]) */
+  labels?: string[]
+  angles?: number[]
   u: number
   v: number
   /** color del piloto de un interruptor: g verde, y amarillo, a ámbar */
@@ -43,10 +65,18 @@ export interface PanelLayout {
   A: number
   vmin: number
   vmax: number
-  /** zona de los relojes vivos: centro (u, v), ancho y alto */
-  zone: [number, number, number, number]
+  /** zona de los relojes vivos genéricos: centro (u, v), ancho y alto (los paneles reales no la traen) */
+  zone?: [number, number, number, number]
   outline: [number, number][]
   items: PanelItem[]
+  /** panel real (blender/realpanel.py): un hueco por instrumento, dibujados por panel/InstrumentBoard.ts */
+  slots?: Slot[]
+  /** giro del panel sobre la vertical (grados; consolas laterales) */
+  yaw?: number
+  /** acabado de la cara: carbon (por defecto), black, grey, alu, white, cream, wood, o un color liso */
+  style?: { finish?: string; color?: string; ink?: string; screws?: boolean }
+  /** motor con turbo (escala de la presión de admisión) */
+  turbo?: boolean
 }
 
 export interface PanelState {
@@ -65,7 +95,13 @@ export type PanelAction = 'lights' | 'rotorBrake' | 'engine'
 const CLICKABLE: Record<string, PanelAction> = {
   sw_light: 'lights',
   sw_strobe: 'lights',
+  sw_nav: 'lights',
+  sw_land: 'lights',
+  sw_acl: 'lights',
   sw_rbrake: 'rotorBrake',
+  sw_flight: 'rotorBrake',
+  sw_ign1: 'engine',
+  sw_ign2: 'engine',
   key: 'engine',
 }
 
@@ -83,12 +119,20 @@ function toggleOn(id: string, s: PanelState): boolean {
   switch (id) {
     case 'pump1':
     case 'pump2':
+    case 'ign1':
+    case 'ign2':
       return s.engineOn
     case 'light':
     case 'strobe':
+    case 'nav':
+    case 'land':
+    case 'acl':
       return s.lightsOn
     case 'rbrake':
       return s.rotorBrake
+    // selector neumático de los AutoGyro: arriba = FLIGHT, abajo = BRAKE
+    case 'flight':
+      return !s.rotorBrake
     default:
       return true // master, avionics
   }
@@ -96,6 +140,7 @@ function toggleOn(id: string, s: PanelState): boolean {
 
 const _v = new Vector3()
 const _w = new Vector3()
+const _up = new Vector3(0, 1, 0)
 
 export class PanelFace {
   readonly layout: PanelLayout
@@ -110,24 +155,37 @@ export class PanelFace {
   private emTex: CanvasTexture
   private mat: MeshStandardMaterial
   private s: number
-  private toggles: { id: string; node: Object3D; ang: number }[] = []
-  private key: { node: Object3D; ang: number } | null = null
+  private toggles: { id: string; node: Object3D; ang: number; fixed?: boolean; rotary?: [number, number] }[] = []
+  private key: { node: Object3D; ang: number; pos: number[] } | null = null
   private keyStart = 0
   private state: PanelState = { engineOn: true, lightsOn: false, rotorBrake: false }
   private drawnKey = ''
   private offLang: () => void
+  /** cara clara (aluminio, blanco): tinta oscura */
+  private light = false
+  private inkOverride: string | null = null
 
   /** Cara del panel del modelo, o null si el GLB no la trae. */
   static create(model: Object3D): PanelFace | null {
-    const face = model.getObjectByName('panel_face')
-    const raw = face?.userData?.layout
-    if (!face || typeof raw !== 'string') return null
-    try {
-      return new PanelFace(model, face, JSON.parse(raw) as PanelLayout)
-    } catch (err) {
-      console.warn('Panel: no se pudo leer la disposición del GLB', err)
-      return null
+    return PanelFace.createAll(model)[0] ?? null
+  }
+
+  /** Todas las caras del modelo (`panel_face`, `panel_face_2`…: panel principal y consolas). */
+  static createAll(model: Object3D): PanelFace[] {
+    const out: PanelFace[] = []
+    const nodes: Object3D[] = []
+    model.traverse((o) => {
+      if (/^panel_face/.test(o.name) && typeof o.userData?.layout === 'string') nodes.push(o)
+    })
+    nodes.sort((a, b) => a.name.localeCompare(b.name))
+    for (const face of nodes) {
+      try {
+        out.push(new PanelFace(model, face, JSON.parse(face.userData.layout as string) as PanelLayout))
+      } catch (err) {
+        console.warn('Panel: no se pudo leer la disposición del GLB', err)
+      }
     }
+    return out
   }
 
   private constructor(model: Object3D, face: Object3D, layout: PanelLayout) {
@@ -136,9 +194,11 @@ export class PanelFace {
     this.p0.set(layout.p0[0], layout.p0[2], -layout.p0[1])
     this.V.set(Math.sin(tl), Math.cos(tl), 0)
     this.N.set(-Math.cos(tl), Math.sin(tl), 0)
+    if (layout.yaw) for (const ax of [this.U, this.V, this.N]) ax.applyAxisAngle(_up, layout.yaw * DEG)
+    this.light = /^(alu|white|cream)$/.test(layout.style?.finish ?? '')
     const w = 2 * layout.A
     const h = layout.vmax - layout.vmin
-    this.s = Math.min(2600, 1600 / w, 1600 / h)
+    this.s = Math.min(2600, 2048 / w, 2048 / h)
     for (const c of [this.canvas, this.em]) {
       c.width = Math.round(w * this.s)
       c.height = Math.round(h * this.s)
@@ -169,20 +229,22 @@ export class PanelFace {
       m.material = this.mat
     })
     for (const it of layout.items) {
-      if (it.type === 'toggle' && it.id) {
+      if ((it.type === 'toggle' || it.type === 'rotary') && it.id) {
         const node = model.getObjectByName(`sw_${it.id}`)
-        if (node) this.toggles.push({ id: it.id, node, ang: TOGGLE_THROW })
+        const rotary: [number, number] | undefined = it.type === 'rotary' ? [(it.a0 ?? 0) * DEG, (it.a1 ?? 90) * DEG] : undefined
+        if (node) this.toggles.push({ id: it.id, node, ang: rotary ? rotary[0] : TOGGLE_THROW, fixed: it.on, rotary })
       } else if (it.type === 'key') {
         const node = model.getObjectByName('key')
-        if (node) this.key = { node, ang: 0 }
+        if (node) this.key = { node, ang: 0, pos: it.angles && it.angles.length >= 2 ? it.angles : KEY_POS }
       }
     }
     this.offLang = onLangChange(() => (this.drawnKey = ''))
     this.update(1, this.state)
   }
 
-  /** Zona de los relojes vivos para LivePanel (centro en coordenadas del modelo). */
-  zoneSpec(): { center: [number, number, number]; width: number; height: number; tilt: number; depth: number; lift: number } {
+  /** Zona de los relojes vivos para LivePanel (centro en coordenadas del modelo); null en un panel real. */
+  zoneSpec(): { center: [number, number, number]; width: number; height: number; tilt: number; depth: number; lift: number } | null {
+    if (!this.layout.zone) return null
     const [zu, zv, zw, zh] = this.layout.zone
     const c = _v.copy(this.p0).addScaledVector(this.U, zu).addScaledVector(this.V, zv)
     return { center: [c.x, c.y, c.z], width: zw, height: zh, tilt: this.layout.tilt, depth: 0, lift: 0.004 }
@@ -195,12 +257,20 @@ export class PanelFace {
     const k = Math.min(1, dt * 14)
     for (const tg of this.toggles) {
       // palanca arriba = encendido (giro negativo sobre el eje horizontal del panel)
-      const target = toggleOn(tg.id, s) ? -TOGGLE_THROW : TOGGLE_THROW
+      const on = tg.fixed ?? toggleOn(tg.id, s)
+      if (tg.rotary) {
+        // selector giratorio: gira sobre la normal del panel (horario visto por el piloto)
+        tg.ang += (tg.rotary[on ? 1 : 0] - tg.ang) * k
+        tg.node.quaternion.setFromAxisAngle(this.N, -tg.ang)
+        continue
+      }
+      const target = on ? -TOGGLE_THROW : TOGGLE_THROW
       tg.ang += (target - tg.ang) * k
       tg.node.quaternion.setFromAxisAngle(this.U, tg.ang)
     }
     if (this.key) {
-      const target = (s.engineOn ? (this.keyStart > 0 ? KEY_POS[4] : KEY_POS[3]) : KEY_POS[0]) * DEG
+      const kp = this.key.pos
+      const target = (s.engineOn ? (this.keyStart > 0 ? kp[kp.length - 1] : kp[kp.length - 2]) : kp[0]) * DEG
       this.key.ang += (target - this.key.ang) * k
       // horario visto por el piloto (que mira en −N)
       this.key.node.quaternion.setFromAxisAngle(this.N, -this.key.ang)
@@ -259,17 +329,7 @@ export class PanelFace {
     const L = this.layout
     const W = this.canvas.width
     const H = this.canvas.height
-    // fibra de carbono (sarga) en todo el lienzo: fuera del contorno no se ve
-    c.fillStyle = '#141518'
-    c.fillRect(0, 0, W, H)
-    const cell = Math.max(3, Math.round(0.0032 * s))
-    for (let y = 0; y < H; y += cell) {
-      for (let x = 0; x < W; x += cell) {
-        const k = (Math.floor(x / cell) + Math.floor(y / cell) * 2) % 4
-        c.fillStyle = k < 2 ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.06)'
-        c.fillRect(x, y, cell, cell)
-      }
-    }
+    this.background(c, W, H)
     const lg = c.createLinearGradient(0, 0, 0, H)
     lg.addColorStop(0, 'rgba(255,255,255,0.05)')
     lg.addColorStop(1, 'rgba(0,0,0,0.22)')
@@ -288,12 +348,14 @@ export class PanelFace {
     c.stroke()
     c.restore()
     // tornillos repartidos por el contorno, 1,1 cm hacia dentro
-    this.screwsAlongOutline(c)
+    if (L.style?.screws !== false) this.screwsAlongOutline(c)
     // rebaje de la zona de relojes
-    const [zu, zv, zw, zh] = L.zone
-    c.fillStyle = 'rgba(0,0,0,0.25)'
-    roundRect(c, this.X(zu - zw / 2) - 0.004 * s, this.Y(zv + zh / 2) - 0.004 * s, (zw + 0.008) * s, (zh + 0.008) * s, 0.006 * s)
-    c.fill()
+    if (L.zone) {
+      const [zu, zv, zw, zh] = L.zone
+      c.fillStyle = 'rgba(0,0,0,0.25)'
+      roundRect(c, this.X(zu - zw / 2) - 0.004 * s, this.Y(zv + zh / 2) - 0.004 * s, (zw + 0.008) * s, (zh + 0.008) * s, 0.006 * s)
+      c.fill()
+    }
 
     // filas de interruptores: marco fino con su piloto y rótulo
     const rows = new Map<number, PanelItem[]>()
@@ -302,7 +364,8 @@ export class PanelFace {
       const key = Math.round(it.v * 1000)
       rows.set(key, [...(rows.get(key) ?? []), it])
     }
-    for (const row of rows.values()) {
+    // (el marco de fila es del panel genérico; en uno real los marcos van como elementos `frame`)
+    for (const row of L.slots ? [] : rows.values()) {
       const u0 = Math.min(...row.map((r) => r.u)) - 0.0145
       const u1 = Math.max(...row.map((r) => r.u)) + 0.0145
       const v = row[0].v
@@ -314,8 +377,22 @@ export class PanelFace {
     for (const it of L.items) {
       switch (it.type) {
         case 'toggle':
-          this.led(c, e, it.u, it.v + 0.0155, it.led ?? 'g', toggleOn(it.id ?? '', this.state))
-          this.label(c, t(`ck.sw.${it.id}`), it.u, it.v - 0.0175, 0.0036)
+          if (it.led || !L.slots) this.led(c, e, it.u, it.v + 0.0155, it.led ?? 'g', it.on ?? toggleOn(it.id ?? '', this.state))
+          this.sideLabel(c, it.label ?? (L.slots ? '' : t(`ck.sw.${it.id}`)), it, 0.0175, it.size ?? 0.0036)
+          break
+        case 'btn':
+        case 'knob':
+        case 'rotary':
+          this.sideLabel(c, it.label ?? '', it, (it.d ?? 0.012) / 2 + 0.006, it.size ?? 0.0034)
+          break
+        case 'label':
+          this.placard(c, it)
+          break
+        case 'frame':
+          c.strokeStyle = this.ink(0.5)
+          c.lineWidth = Math.max(1, 0.0007 * s)
+          roundRect(c, this.X(it.u - (it.w ?? 0.05) / 2), this.Y(it.v + (it.h ?? 0.03) / 2), (it.w ?? 0.05) * s, (it.h ?? 0.03) * s, (it.r ?? 0.003) * s)
+          c.stroke()
           break
         case 'key':
           this.keyLabels(c, it)
@@ -339,8 +416,84 @@ export class PanelFace {
     this.emTex.needsUpdate = true
   }
 
+  /** tinta de los rótulos: clara sobre panel oscuro, oscura sobre aluminio o blanco */
+  private ink(alpha = 0.85): string {
+    if (this.inkOverride) return this.inkOverride
+    const custom = this.layout.style?.ink
+    if (custom) return custom
+    return this.light ? `rgba(22,22,24,${alpha})` : `rgba(238,238,238,${alpha})`
+  }
+
+  /** Fondo de la cara según su acabado (fuera del contorno no se ve). */
+  private background(c: CanvasRenderingContext2D, W: number, H: number): void {
+    const s = this.s
+    const st = this.layout.style ?? {}
+    const finish = st.finish ?? 'carbon'
+    if (finish === 'carbon') {
+      // fibra de carbono (sarga)
+      c.fillStyle = st.color ?? '#141518'
+      c.fillRect(0, 0, W, H)
+      const cell = Math.max(3, Math.round(0.0032 * s))
+      for (let y = 0; y < H; y += cell) {
+        for (let x = 0; x < W; x += cell) {
+          const k = (Math.floor(x / cell) + Math.floor(y / cell) * 2) % 4
+          c.fillStyle = k < 2 ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.06)'
+          c.fillRect(x, y, cell, cell)
+        }
+      }
+      return
+    }
+    const base: Record<string, string> = { black: '#121314', grey: '#4b4e52', alu: '#b9bcc0', white: '#e9e7e0', cream: '#d9d2bd', wood: '#5a3520' }
+    c.fillStyle = st.color ?? base[finish] ?? '#121314'
+    c.fillRect(0, 0, W, H)
+    // grano: pintura texturada (motas), aluminio cepillado (rayas finas) o veta de madera
+    let seed = 7
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+    if (finish === 'alu' || finish === 'wood') {
+      for (let y = 0; y < H; y += 2) {
+        c.fillStyle = rnd() > 0.5 ? `rgba(255,255,255,${0.02 + rnd() * 0.05})` : `rgba(0,0,0,${0.02 + rnd() * (finish === 'wood' ? 0.14 : 0.05)})`
+        c.fillRect(0, y, W, 1 + (finish === 'wood' ? Math.round(rnd() * 3) : 0))
+      }
+    } else {
+      const n = Math.round((W * H) / 220)
+      for (let i = 0; i < n; i++) {
+        c.fillStyle = rnd() > 0.5 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.07)'
+        c.fillRect(rnd() * W, rnd() * H, 2, 2)
+      }
+    }
+  }
+
+  /** Rótulo de un mando, debajo (por defecto), encima o a un lado, a `gap` metros de su centro. */
+  private sideLabel(c: CanvasRenderingContext2D, text: string, it: PanelItem, gap: number, size: number): void {
+    if (!text) return
+    const lines = text.split('\n')
+    const lp = it.lp ?? 'b'
+    lines.forEach((ln, i) => {
+      const k = lp === 't' ? lines.length - 1 - i : i
+      if (lp === 'l') this.label(c, ln, it.u - gap, it.v + (lines.length / 2 - 0.5 - i) * size * 1.25, size, 'right')
+      else if (lp === 'r') this.label(c, ln, it.u + gap, it.v + (lines.length / 2 - 0.5 - i) * size * 1.25, size, 'left')
+      else this.label(c, ln, it.u, it.v + (lp === 't' ? gap + k * size * 1.25 : -gap - k * size * 1.25), size)
+    })
+  }
+
+  /** Rótulo suelto: texto (varias líneas con \n), tamaño, color y giro. */
+  private placard(c: CanvasRenderingContext2D, it: PanelItem): void {
+    const size = it.size ?? 0.004
+    const lines = (it.text ?? '').split('\n')
+    c.save()
+    c.translate(this.X(it.u), this.Y(it.v))
+    if (it.rot) c.rotate((-it.rot * Math.PI) / 180)
+    const colors: Record<string, string> = { r: '#ff4a3d', y: '#ffd23a', g: '#3ddc6a', w: '#f2f2f2', k: '#141414', a: '#ff9a1f' }
+    c.fillStyle = it.color ? (colors[it.color] ?? it.color) : this.ink(0.9)
+    c.font = `700 ${Math.max(5, Math.round(size * this.s))}px "Barlow Condensed", Barlow, Inter, system-ui, sans-serif`
+    c.textAlign = (it.align as CanvasTextAlign) ?? 'center'
+    c.textBaseline = 'middle'
+    lines.forEach((ln, i) => c.fillText(ln, 0, (i - (lines.length - 1) / 2) * size * 1.25 * this.s))
+    c.restore()
+  }
+
   private label(c: CanvasRenderingContext2D, text: string, u: number, v: number, size: number, align: CanvasTextAlign = 'center'): void {
-    c.fillStyle = 'rgba(238,238,238,0.85)'
+    c.fillStyle = this.ink()
     c.font = `700 ${Math.round(size * this.s)}px Inter, system-ui, sans-serif`
     c.textAlign = align
     c.textBaseline = 'middle'
@@ -377,11 +530,20 @@ export class PanelFace {
   }
 
   private keyLabels(c: CanvasRenderingContext2D, it: PanelItem): void {
-    const names = ['OFF', 'L', 'R', t('ck.keyBoth'), t('ck.keyStart')]
+    const custom = it.labels && it.angles && it.labels.length === it.angles.length
+    const names = custom ? it.labels! : ['OFF', 'L', 'R', t('ck.keyBoth'), t('ck.keyStart')]
     const r = 0.0215
-    c.strokeStyle = 'rgba(238,238,238,0.6)'
+    // en un panel claro, el anillo de la llave es negro con letras blancas (como los de verdad)
+    if (this.light && !this.layout.style?.ink) {
+      c.fillStyle = '#131313'
+      c.beginPath()
+      c.arc(this.X(it.u), this.Y(it.v), 0.034 * this.s, 0, TAU)
+      c.fill()
+      this.inkOverride = 'rgba(240,240,236,0.92)'
+    }
+    c.strokeStyle = this.ink(0.6)
     c.lineWidth = Math.max(1, 0.0006 * this.s)
-    KEY_POS.forEach((a, i) => {
+    ;(custom ? it.angles! : KEY_POS).forEach((a, i) => {
       const sa = Math.sin(a * DEG)
       const ca = Math.cos(a * DEG)
       // marca y nombre, horario desde arriba
@@ -390,8 +552,9 @@ export class PanelFace {
       c.lineTo(this.X(it.u + sa * 0.0185), this.Y(it.v + ca * 0.0185))
       c.stroke()
       const align: CanvasTextAlign = sa > 0.3 ? 'left' : sa < -0.3 ? 'right' : 'center'
-      this.label(c, names[i], it.u + sa * r, it.v + ca * r, i === 4 ? 0.0028 : 0.0031, align)
+      this.label(c, names[i], it.u + sa * (custom ? r + 0.002 : r), it.v + ca * (custom ? r + 0.002 : r), custom ? (it.size ?? 0.0045) : i === 4 ? 0.0028 : 0.0031, align)
     })
+    this.inkOverride = null
   }
 
   private fuel(c: CanvasRenderingContext2D, e: CanvasRenderingContext2D, it: PanelItem): void {
