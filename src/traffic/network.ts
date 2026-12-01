@@ -1533,8 +1533,8 @@ function addConflict(A: Move, B: Move, all: number[]): void {
     if (!prev || d2 < prev[1]) best.set(qa, [list[t + 1], d2])
   }
   const keys = [...best.keys()].sort((p, q) => p - q)
-  const mapA = new Float32Array(keys.length)
-  const mapB = new Float32Array(keys.length)
+  const mapA = f32(keys.length)
+  const mapB = f32(keys.length)
   keys.forEach((qa, i) => {
     mapA[i] = A.s[qa]
     mapB[i] = B.s[best.get(qa)![0]]
@@ -1553,11 +1553,33 @@ function addConflict(A: Move, B: Move, all: number[]): void {
   if (!cross) {
     // la tabla de B ordenada por su s
     const idx = [...mapB.keys()].sort((p, q) => mapB[p] - mapB[q])
-    zb.mapA = Float32Array.from(idx.map((i) => mapB[i]))
-    zb.mapB = Float32Array.from(idx.map((i) => mapA[i]))
+    zb.mapA = f32(idx.length)
+    zb.mapB = f32(idx.length)
+    idx.forEach((j, i) => {
+      zb.mapA[i] = mapB[j]
+      zb.mapB[i] = mapA[j]
+    })
   }
   A.zones.push(za)
   B.zones.push(zb)
+}
+
+// Tablas de las zonas: trozos de bloques compartidos. Son millones (1,7 en El Cairo) de unos 23
+// valores, y cada Float32Array suelto con su propio búfer ocupaba casi 300 bytes para 90 de datos:
+// así la red de El Cairo pasa de 1 060 a 860 MB. Un bloque vive mientras viva alguna de sus tablas.
+const F32_BLOCK = 1 << 16
+let f32Block = new Float32Array(0) // (el primero, al montar la primera red: este módulo también se carga fuera del worker)
+let f32At = 0
+
+function f32(n: number): Float32Array {
+  if (n > F32_BLOCK >> 4) return new Float32Array(n)
+  if (f32At + n > f32Block.length) {
+    f32Block = new Float32Array(F32_BLOCK)
+    f32At = 0
+  }
+  const v = f32Block.subarray(f32At, f32At + n)
+  f32At += n
+  return v
 }
 
 function dirAt(m: Move, q: number): [number, number] {
