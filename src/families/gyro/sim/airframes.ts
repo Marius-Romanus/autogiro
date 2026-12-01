@@ -11,13 +11,12 @@
 // también el peso en vacío, la resistencia de la célula y el motor (prestaciones).
 
 import { Vector3 } from 'three'
-import { CELIER_912ULST, GENET_MAJOR, GENET_MAJOR_I, LE_RHONE_9J, LYCOMING_IO540, MCCULLOCH_4318A, PLASMA_MHD, KINNER_R5, ROTAX_503, ROTAX_912ULS, ROTAX_914UL, ROTAX_915IS, type EngineSpec } from '../../../core/sim/engines.ts'
+import { CELIER_912ULST, GENET_MAJOR, GENET_MAJOR_I, LE_RHONE_9J, LYCOMING_IO540, MCCULLOCH_4318A, PLASMA_MHD, KINNER_R5, ROTAX_503, ROTAX_912ULS, ROTAX_914UL, ROTAX_915IS } from '../../../core/sim/engines.ts'
 import { DEFAULT_ROTOR, type RotorParams } from './rotor.ts'
 import type { WreckZones } from '../../../core/sim/wreck/parts.ts'
 import type { CspPropSpec, SlowedRotorSpec, WingSpec } from './compound.ts'
-import type { FloatSpec, HullElement } from '../../../core/sim/hydro.ts'
 import { withFloats } from './floatKit.ts'
-import type { AirframeBase, CrashPoint } from '../../../core/sim/airframe.ts'
+import type { AirframeBase } from '../../../core/sim/airframe.ts'
 
 // lo común a cualquier aparato vive en el núcleo; se reexporta para quien ya lo tomaba de aquí
 export { PASSENGER_MASS, PILOT_MASS } from '../../../core/sim/airframe.ts'
