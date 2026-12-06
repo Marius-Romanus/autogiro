@@ -249,7 +249,7 @@ Palma, il lago di Sanabria, il Lake Hood (Alaska), il porto di Vancouver, il lag
 ### Windows
 
 1. **[Scarica il programma di installazione](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe)**
-   (circa 20 MB) ed eseguilo. Appare in inglese o in spagnolo a seconda del tuo Windows.
+   (circa 50 MB) ed eseguilo. Appare nella lingua del tuo Windows.
 2. La prima volta Windows potrebbe mostrare *«Windows ha protetto il PC»* perché il programma di
    installazione non è firmato: fai clic su **Ulteriori informazioni → Esegui comunque**.
 3. Si installa da solo, senza permessi di amministratore, e aggiunge un collegamento al desktop.
@@ -259,7 +259,7 @@ Palma, il lago di Sanabria, il Lake Hood (Alaska), il porto di Vancouver, il lag
 ### Linux
 
 1. **[Scarica l'AppImage](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Linux.AppImage)**
-   (circa 125 MB), che funziona su qualsiasi distribuzione.
+   (circa 160 MB), che funziona su qualsiasi distribuzione.
 2. Rendila eseguibile: *tasto destro → Proprietà → Consenti l'esecuzione del file come programma*,
    oppure in un terminale `chmod +x Autogiro-Linux.AppImage`.
 3. Fai doppio clic. Nient'altro da installare.
@@ -358,7 +358,6 @@ Per atterrare: avvicinati a 80–90 km/h e, a circa 6–8 m dal suolo, tira la c
 | `Invio` | Chat (multigiocatore) |
 | `\` (tieni premuto) | Parla alla radio (multigiocatore, con la radio accesa; il tasto a sinistra dell'1) |
 | `I` / `F1` / `Esc` / `Backspace` | Strumenti / aiuto / menu / ricomincia |
-| `F3` | Telemetria delle prestazioni (FPS, CPU, GPU e memoria) |
 | `F8` | Realtà virtuale: ricentra la vista |
 | `F4` | Replay del volo (quando esci, `Spazio` per continuare a volare) |
 | Nel replay | `Spazio` pausa · `←` `→` salta 5 s · `,` `.` fotogramma per fotogramma · `↑` `↓` velocità · `J` rallentatore · `C` visuale · `B` nascondi la barra · `Esc` esci |

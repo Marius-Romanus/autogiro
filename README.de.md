@@ -252,7 +252,7 @@ Malé.
 ### Windows
 
 1. **[Lade das Installationsprogramm herunter](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe)**
-   (etwa 20 MB) und führ es aus. Es erscheint je nach deinem Windows auf Englisch oder Spanisch.
+   (etwa 50 MB) und führ es aus. Es erscheint in der Sprache deines Windows.
 2. Beim ersten Mal zeigt Windows vielleicht *„Der Computer wurde durch Windows geschützt“*, weil das
    Installationsprogramm nicht signiert ist: Klick auf **Weitere Informationen → Trotzdem ausführen**.
 3. Es installiert sich von selbst, ohne Administratorrechte, und legt eine Verknüpfung auf deinem Desktop an.
@@ -262,7 +262,7 @@ Malé.
 ### Linux
 
 1. **[Lade das AppImage herunter](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Linux.AppImage)**
-   (etwa 125 MB), das auf jeder Distribution läuft.
+   (etwa 160 MB), das auf jeder Distribution läuft.
 2. Mach es ausführbar: *Rechtsklick → Eigenschaften → Ausführen der Datei als Programm erlauben* oder in
    einem Terminal `chmod +x Autogiro-Linux.AppImage`.
 3. Doppelklick darauf. Sonst musst du nichts installieren.
@@ -360,7 +360,6 @@ Zum Landen: Anflug mit 80–90 km/h und etwa 6–8 m über dem Boden den Knüppe
 | `Enter` | Chat (Mehrspieler) |
 | `^` (halten) | Über Funk sprechen (Mehrspieler, mit eingeschaltetem Funk; die Taste links neben der 1) |
 | `I` / `F1` / `Esc` / `Rücktaste` | Instrumente / Hilfe / Menü / Neustart |
-| `F3` | Leistungs-Telemetrie (FPS, CPU, GPU und Speicher) |
 | `F8` | Virtuelle Realität: Sicht neu zentrieren |
 | `F4` | Flugwiederholung (beim Verlassen `Leertaste`, um weiterzufliegen) |
 | In der Wiederholung | `Leertaste` Pause · `←` `→` 5 s springen · `,` `.` Bild für Bild · `↑` `↓` Geschwindigkeit · `J` Zeitlupe · `C` Kamera · `B` Leiste ausblenden · `Esc` beenden |

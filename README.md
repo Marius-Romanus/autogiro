@@ -247,7 +247,7 @@ Vancouver, el lago de Como y la laguna de Malé.
 ### Windows
 
 1. **[Descarga el instalador](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe)**
-   (unos 20 MB) y ábrelo.
+   (unos 50 MB) y ábrelo. Sale en el idioma de tu Windows.
 2. La primera vez Windows puede avisar con *«Windows protegió su PC»* porque el instalador no está
    firmado: pulsa **Más información → Ejecutar de todas formas**.
 3. Se instala solo, sin permisos de administrador, y crea el acceso directo en el escritorio.
@@ -257,7 +257,7 @@ Vancouver, el lago de Como y la laguna de Malé.
 ### Linux
 
 1. **[Descarga el AppImage](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Linux.AppImage)**
-   (unos 125 MB), que vale para cualquier distribución.
+   (unos 160 MB), que vale para cualquier distribución.
 2. Dale permiso de ejecución: *clic derecho → Propiedades → Permitir ejecutar como programa*, o en
    la terminal `chmod +x Autogiro-Linux.AppImage`.
 3. Ábrelo con doble clic. No hace falta instalar nada más.
@@ -353,7 +353,6 @@ Para tomar: aproximación a 80–90 km/h y, a unos 6–8 m del suelo, tira de pa
 | `Intro` | Chat (en multijugador) |
 | `º` (mantener) | Hablar por la radio (en multijugador, con la radio activada; la tecla a la izquierda del 1) |
 | `I` / `F1` / `Esc` / `Retroceso` | Instrumentos / ayuda / menú / reiniciar |
-| `F3` | Telemetría de rendimiento (FPS, CPU, GPU y memoria) |
 | `F8` | Realidad virtual: recentrar la vista |
 | `F4` | Repetición del vuelo (al salir, `Espacio` para seguir volando) |
 | En la repetición | `Espacio` pausa · `←` `→` saltar 5 s · `,` `.` fotograma a fotograma · `↑` `↓` velocidad · `J` cámara lenta · `C` cámara · `B` ocultar la barra · `Esc` salir |
@@ -839,7 +838,7 @@ Palma, Lake Sanabria, Lake Hood (Alaska), Vancouver harbour, Lake Como and the M
 ### Windows
 
 1. **[Download the installer](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe)**
-   (about 20 MB) and run it. It shows up in English or Spanish depending on your Windows.
+   (about 50 MB) and run it. It shows up in your Windows language.
 2. The first time, Windows may show *“Windows protected your PC”* because the installer isn't signed:
    click **More info → Run anyway**.
 3. It installs by itself, without administrator rights, and adds a shortcut to your desktop.
@@ -849,7 +848,7 @@ Palma, Lake Sanabria, Lake Hood (Alaska), Vancouver harbour, Lake Como and the M
 ### Linux
 
 1. **[Download the AppImage](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Linux.AppImage)**
-   (about 125 MB), which works on any distribution.
+   (about 160 MB), which works on any distribution.
 2. Make it executable: *right click → Properties → Allow executing as program*, or in a terminal
    `chmod +x Autogiro-Linux.AppImage`.
 3. Double-click it. Nothing else to install.
@@ -946,7 +945,6 @@ To land: approach at 80–90 km/h and, about 6–8 m above the ground, pull the 
 | `Enter` | Chat (multiplayer) |
 | `` ` `` (hold) | Talk on the radio (multiplayer, with the radio on; the key left of 1) |
 | `I` / `F1` / `Esc` / `Backspace` | Instruments / help / menu / restart |
-| `F3` | Performance telemetry (FPS, CPU, GPU and memory) |
 | `F8` | Virtual reality: recentre the view |
 | `F4` | Flight replay (when you leave it, `Space` to keep flying) |
 | In the replay | `Space` pause · `←` `→` skip 5 s · `,` `.` frame by frame · `↑` `↓` speed · `J` slow motion · `C` camera · `B` hide the bar · `Esc` exit |

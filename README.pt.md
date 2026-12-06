@@ -248,7 +248,7 @@ o lago de Sanabria, o Lake Hood (Alasca), o porto de Vancouver, o lago de Como e
 ### Windows
 
 1. **[Descarrega o instalador](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe)**
-   (cerca de 20 MB) e executa-o. Aparece em inglês ou em espanhol, conforme o teu Windows.
+   (cerca de 50 MB) e executa-o. Aparece na língua do teu Windows.
 2. Da primeira vez, o Windows pode mostrar *«O Windows protegeu o computador»* porque o instalador não
    está assinado: clica em **Mais informações → Executar mesmo assim**.
 3. Instala-se sozinho, sem permissões de administrador, e cria um atalho no ambiente de trabalho.
@@ -258,7 +258,7 @@ o lago de Sanabria, o Lake Hood (Alasca), o porto de Vancouver, o lago de Como e
 ### Linux
 
 1. **[Descarrega o AppImage](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Linux.AppImage)**
-   (cerca de 125 MB), que funciona em qualquer distribuição.
+   (cerca de 160 MB), que funciona em qualquer distribuição.
 2. Torna-o executável: *botão direito → Propriedades → Permitir executar o ficheiro como programa*, ou
    num terminal `chmod +x Autogiro-Linux.AppImage`.
 3. Faz duplo clique. Não há mais nada a instalar.
@@ -355,7 +355,6 @@ Para aterrar: aproxima-te a 80–90 km/h e, a uns 6–8 m do chão, puxa o manch
 | `Enter` | Chat (multijogador) |
 | `\` (manter) | Falar na rádio (multijogador, com a rádio ligada; a tecla à esquerda do 1) |
 | `I` / `F1` / `Esc` / `Retrocesso` | Instrumentos / ajuda / menu / recomeçar |
-| `F3` | Telemetria de desempenho (FPS, CPU, GPU e memória) |
 | `F8` | Realidade virtual: recentrar a vista |
 | `F4` | Repetição do voo (ao sair, `Espaço` para continuar a voar) |
 | Na repetição | `Espaço` pausa · `←` `→` saltar 5 s · `,` `.` imagem a imagem · `↑` `↓` velocidade · `J` câmara lenta · `C` câmara · `B` ocultar a barra · `Esc` sair |
