@@ -1,0 +1,145 @@
+name: "🐞 Algo não funciona"
+description: "Um erro, um fecho inesperado, algo que se vê mal ou que está muito lento."
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por avisares. Quanto mais concretos forem os dados, mais depressa se corrige.
+        Antes de mais, confirma que tens a [última versão](https://github.com/Marius-Romanus/autogiro/releases/latest): o jogo atualiza-se sozinho ao abri-lo.
+
+        **Jogas no navegador e faltam edifícios, a água, a ortofoto ou o relevo?** Quase sempre é um bloqueador de anúncios ou de rastreio (Adblock Plus, uBlock Origin, Privacy Badger…): experimenta com a página nas exceções dele antes de abrir o aviso. O jogo avisa-te lá em cima se detetar que algo não carrega.
+
+        *Podes escrever em espanhol, inglês, português, italiano, francês ou alemão.*
+
+  - type: input
+    id: version
+    attributes:
+      label: "Versão do jogo"
+      description: "Aparece no canto inferior direito do menu (tecla Esc)."
+      placeholder: "v1.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: "Sistema operativo"
+      options:
+        - "Windows 11"
+        - "Windows 10"
+        - "Linux · AppImage"
+        - "Linux · .deb"
+        - "Linux · .rpm"
+        - "Outro (explica abaixo)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: donde
+    attributes:
+      label: "Onde jogas"
+      options:
+        - "Aplicação de computador (instalador)"
+        - "Navegador (Chrome, Edge, Firefox…)"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: bloqueador
+    attributes:
+      label: "Bloqueadores"
+      options:
+        - label: "No navegador uso um bloqueador de anúncios ou de rastreio (Adblock, uBlock Origin, Privacy Badger, Brave Shields…)"
+        - label: "Já experimentei com o jogo nas exceções do bloqueador"
+
+  - type: input
+    id: grafica
+    attributes:
+      label: "Placa gráfica"
+      description: "Se não sabes qual é, no Windows: Gestor de Tarefas → Desempenho → GPU."
+      placeholder: "NVIDIA RTX 3060, AMD Radeon RX 6600, Intel Iris Xe…"
+
+  - type: input
+    id: coordenadas
+    attributes:
+      label: "Coordenadas"
+      description: "Aparecem na barra de cima enquanto voas. Com elas vou direto a esse sítio."
+      placeholder: "40.2350° -4.0280°"
+
+  - type: input
+    id: sitio
+    attributes:
+      label: "Onde voavas"
+      description: "O aeródromo (de preferência com o código OACI), a localidade, a serra…"
+      placeholder: "Casarrubios (LEMT), ponte de Rande, sobre Madrid…"
+
+  - type: input
+    id: autogiro
+    attributes:
+      label: "Autogiro"
+      placeholder: "ELA 07 Cougar, AutoGyro MT-03, Cierva C.30A…"
+
+  - type: dropdown
+    id: escenario
+    attributes:
+      label: "Cenário"
+      description: "Passo 4 do menu."
+      options:
+        - "Ortofoto + terreno (grátis)"
+        - "Google 3D fotorrealista"
+        - "Não sei"
+
+  - type: dropdown
+    id: calidad
+    attributes:
+      label: "Qualidade gráfica"
+      description: "Definições → Gráficos → Qualidade."
+      options:
+        - "Automática"
+        - "Baixa"
+        - "Média"
+        - "Alta"
+        - "Ultra"
+        - "Não sei"
+
+  - type: dropdown
+    id: mandos
+    attributes:
+      label: "Com que pilotavas"
+      multiple: true
+      options:
+        - "Teclado"
+        - "Rato"
+        - "Comando"
+        - "Joystick / HOTAS"
+
+  - type: checkboxes
+    id: multijugador
+    attributes:
+      label: "Multijogador"
+      options:
+        - label: "Aconteceu a voar numa sala com outros pilotos"
+
+  - type: textarea
+    id: que-pasa
+    attributes:
+      label: "O que acontece"
+      description: "O que vês e o que esperavas que acontecesse."
+    validations:
+      required: true
+
+  - type: textarea
+    id: pasos
+    attributes:
+      label: "Como fazer com que aconteça"
+      placeholder: |
+        1. Escolho o MT-03 em Casarrubios, na cabeceira 08
+        2. Descolo e viro à esquerda
+        3. Ao passar por cima da vila…
+
+  - type: textarea
+    id: capturas
+    attributes:
+      label: "Capturas de ecrã ou vídeo"
+      description: "Arrasta-os para aqui. Se a barra de cima aparecer na captura, já leva as coordenadas, a altitude e os FPS."

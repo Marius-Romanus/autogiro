@@ -1,0 +1,47 @@
+name: "💡 Vorschlag"
+description: "Ein Tragschrauber, ein Ort, etwas an der Physik oder am Spiel, das du verbessern würdest."
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Schau zuerst, ob es schon jemand in den [offenen Issues](https://github.com/Marius-Romanus/autogiro/issues?q=is%3Aissue+label%3Aenhancement) gewünscht hat: Wenn ja, gib dort ein 👍.
+
+        *Du kannst auf Spanisch, Englisch, Portugiesisch, Italienisch, Französisch oder Deutsch schreiben.*
+
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: "Worum geht es"
+      options:
+        - "Ein neuer Tragschrauber"
+        - "Ein Flugplatz oder ein Ort"
+        - "Physik oder Flugverhalten"
+        - "Szenerie, Grafik oder Verkehr"
+        - "Steuerung"
+        - "Menü oder Oberfläche"
+        - "Mehrspieler"
+        - "Etwas anderes"
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: "Dein Vorschlag"
+      description: "Was du ändern oder hinzufügen würdest und wozu."
+    validations:
+      required: true
+
+  - type: input
+    id: coordenadas
+    attributes:
+      label: "Koordinaten"
+      description: "Wenn es um einen bestimmten Ort geht. Sie stehen beim Fliegen in der oberen Leiste."
+      placeholder: "40.2350° -4.0280°"
+
+  - type: textarea
+    id: referencias
+    attributes:
+      label: "Fotos, Daten oder Links"
+      description: "Für einen Tragschrauber oder die Physik hilft am meisten das Handbuch des Fluggeräts, Datenblätter, Fotos aus mehreren Blickwinkeln oder Flugvideos."

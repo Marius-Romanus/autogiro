@@ -1,0 +1,145 @@
+name: "🐞 Quelque chose ne marche pas"
+description: "Un bug, un plantage, un problème d'affichage ou une grosse lenteur."
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de le signaler. Plus les informations sont précises, plus vite c'est corrigé.
+        Avant tout, vérifiez que vous avez la [dernière version](https://github.com/Marius-Romanus/autogiro/releases/latest) : le jeu se met à jour tout seul à l'ouverture.
+
+        **Vous jouez dans le navigateur et il manque des bâtiments, l'eau, l'orthophoto ou le relief ?** C'est presque toujours un bloqueur de publicités ou de pistage (Adblock Plus, uBlock Origin, Privacy Badger…) : essayez avec la page dans ses exceptions avant d'ouvrir le signalement. Le jeu vous prévient en haut s'il détecte que quelque chose ne se charge pas.
+
+        *Vous pouvez écrire en espagnol, anglais, portugais, italien, français ou allemand.*
+
+  - type: input
+    id: version
+    attributes:
+      label: "Version du jeu"
+      description: "En bas à droite du menu (touche Esc)."
+      placeholder: "v1.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: "Système d'exploitation"
+      options:
+        - "Windows 11"
+        - "Windows 10"
+        - "Linux · AppImage"
+        - "Linux · .deb"
+        - "Linux · .rpm"
+        - "Autre (précisez ci-dessous)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: donde
+    attributes:
+      label: "Où jouez-vous"
+      options:
+        - "Application de bureau (installateur)"
+        - "Navigateur (Chrome, Edge, Firefox…)"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: bloqueador
+    attributes:
+      label: "Bloqueurs"
+      options:
+        - label: "J'utilise un bloqueur de publicités ou de pistage dans le navigateur (Adblock, uBlock Origin, Privacy Badger, Brave Shields…)"
+        - label: "J'ai déjà essayé avec le jeu dans les exceptions du bloqueur"
+
+  - type: input
+    id: grafica
+    attributes:
+      label: "Carte graphique"
+      description: "Si vous ne la connaissez pas, sous Windows : Gestionnaire des tâches → Performance → GPU."
+      placeholder: "NVIDIA RTX 3060, AMD Radeon RX 6600, Intel Iris Xe…"
+
+  - type: input
+    id: coordenadas
+    attributes:
+      label: "Coordonnées"
+      description: "Elles s'affichent dans la barre du haut pendant le vol. Avec elles, je vais directement à cet endroit."
+      placeholder: "40.2350° -4.0280°"
+
+  - type: input
+    id: sitio
+    attributes:
+      label: "Où voliez-vous"
+      description: "L'aérodrome (de préférence avec son code OACI), la ville, le massif…"
+      placeholder: "Casarrubios (LEMT), pont de Rande, au-dessus de Madrid…"
+
+  - type: input
+    id: autogiro
+    attributes:
+      label: "Autogire"
+      placeholder: "ELA 07 Cougar, AutoGyro MT-03, Cierva C.30A…"
+
+  - type: dropdown
+    id: escenario
+    attributes:
+      label: "Décor"
+      description: "Étape 4 du menu."
+      options:
+        - "Orthophoto + relief (gratuit)"
+        - "Google photoréaliste 3D"
+        - "Je ne sais pas"
+
+  - type: dropdown
+    id: calidad
+    attributes:
+      label: "Qualité graphique"
+      description: "Réglages → Graphismes → Qualité."
+      options:
+        - "Automatique"
+        - "Basse"
+        - "Moyenne"
+        - "Haute"
+        - "Ultra"
+        - "Je ne sais pas"
+
+  - type: dropdown
+    id: mandos
+    attributes:
+      label: "Avec quoi pilotiez-vous"
+      multiple: true
+      options:
+        - "Clavier"
+        - "Souris"
+        - "Manette"
+        - "Joystick / HOTAS"
+
+  - type: checkboxes
+    id: multijugador
+    attributes:
+      label: "Multijoueur"
+      options:
+        - label: "C'est arrivé en volant dans un salon avec d'autres pilotes"
+
+  - type: textarea
+    id: que-pasa
+    attributes:
+      label: "Ce qui se passe"
+      description: "Ce que vous voyez, et ce que vous attendiez."
+    validations:
+      required: true
+
+  - type: textarea
+    id: pasos
+    attributes:
+      label: "Comment le reproduire"
+      placeholder: |
+        1. Je choisis le MT-03 à Casarrubios, au seuil 08
+        2. Je décolle et je vire à gauche
+        3. En survolant le village…
+
+  - type: textarea
+    id: capturas
+    attributes:
+      label: "Captures d'écran ou vidéo"
+      description: "Glissez-les ici. Si la barre du haut est visible sur la capture, elle indique déjà les coordonnées, l'altitude et les FPS."

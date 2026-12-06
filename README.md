@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <b>Español</b> · <a href="#english"><b>English</b></a>
+  <b>Español</b> · <a href="#english"><b>English</b></a> · <a href="README.pt.md"><b>Português</b></a> · <a href="README.it.md"><b>Italiano</b></a> · <a href="README.fr.md"><b>Français</b></a> · <a href="README.de.md"><b>Deutsch</b></a>
 </p>
 
 <p align="center">
@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  Gratis · Windows y Linux · en español e inglés · se actualiza solo ·
+  Gratis · Windows y Linux · en español, inglés, portugués, italiano, francés y alemán · se actualiza solo ·
   <a href="https://github.com/Marius-Romanus/autogiro/releases">novedades</a>
 </p>
 
@@ -101,8 +101,9 @@ autogiro no se pilota como un avión ni como un helicóptero.
   tecla o botón, inviertes los ejes y ves tus mandos en vivo. La app de escritorio lee también los
   joysticks de más de 32 botones. Hay una ayuda al pilotaje opcional para volar con teclado sin
   pelearte con el fugoide.
-- **En español e inglés.** El juego se pone en el idioma de tu ordenador y se cambia en el menú
-  (botones `ES` / `EN`, arriba).
+- **En seis idiomas:** español, inglés, portugués, italiano, francés y alemán, también la radio del
+  tráfico, con la fraseología y la voz de cada país. El juego se pone en el idioma de tu ordenador y se
+  cambia en el menú (el desplegable de arriba a la derecha).
 
 <table>
   <tr>
@@ -285,7 +286,7 @@ pantalla completa.
    palanca para acelerar a 90–100 km/h pegado al suelo, y sube.
 
 Para tomar: aproximación a 80–90 km/h y, a unos 6–8 m del suelo, tira de palanca y mantenla
-(sale el aviso «RECOGIDA»). Con `H` tienes la ayuda en pantalla en cualquier momento.
+(sale el aviso «RECOGIDA»). Con `F1` tienes la ayuda en pantalla en cualquier momento.
 
 ## Cómo se vuela (y por qué es distinto)
 
@@ -547,7 +548,9 @@ si te gusta, [invítame a un café en Ko-fi](https://ko-fi.com/mario_creativecod
   ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es)).
 - Voces de la radio del tráfico aéreo: modelos de [Piper](https://huggingface.co/rhasspy/piper-voices)
   `es_ES-sharvard` (corpus Sharvard, [Universidad de Edimburgo](https://datashare.ed.ac.uk/handle/10283/574),
-  CC BY 3.0) y `en_US-libritts_r` ([LibriTTS-R](https://www.openslr.org/141/), CC BY 4.0), con
+  CC BY 3.0), `en_US-libritts_r` ([LibriTTS-R](https://www.openslr.org/141/), CC BY 4.0),
+  `pt_PT-tugão` ([NabuCasa](https://github.com/NabuCasa/voice-datasets), CC0), `it_IT-paola` ([Paola Persico](https://huggingface.co/datasets/paolapersico1/Voice-Dataset-Italian), CC0) y `fr_FR-mls` / `de_DE-mls`
+  ([Multilingual LibriSpeech](https://www.openslr.org/94/), CC BY 4.0), con
   [ONNX Runtime Web](https://onnxruntime.ai).
 - [3d-tiles-renderer](https://github.com/NASA-AMMOS/3DTilesRendererJS) (NASA-AMMOS),
   [three-geospatial](https://github.com/takram-design-engineering/three-geospatial) (takram) para
@@ -595,7 +598,7 @@ los demás juegos de la familia.
 </p>
 
 <p align="center">
-  <a href="#espanol"><b>Español</b></a> · <b>English</b>
+  <a href="#espanol"><b>Español</b></a> · <b>English</b> · <a href="README.pt.md"><b>Português</b></a> · <a href="README.it.md"><b>Italiano</b></a> · <a href="README.fr.md"><b>Français</b></a> · <a href="README.de.md"><b>Deutsch</b></a>
 </p>
 
 <p align="center">
@@ -604,7 +607,7 @@ los demás juegos de la familia.
 </p>
 
 <p align="center">
-  Free · Windows and Linux · in English and Spanish · updates itself ·
+  Free · Windows and Linux · in English, Spanish, Portuguese, Italian, French and German · updates itself ·
   <a href="https://github.com/Marius-Romanus/autogiro/releases">release notes</a> (in Spanish)
 </p>
 
@@ -690,8 +693,9 @@ like an aeroplane nor like a helicopter.
   key or button, invert axes and see your controllers live. The desktop app also reads joysticks with
   more than 32 buttons. There is an optional flying assist so you can fly with the keyboard without
   fighting the phugoid.
-- **In English and Spanish.** The game follows your computer's language, and you can switch it in the
-  menu (`ES` / `EN` buttons at the top).
+- **In six languages:** English, Spanish, Portuguese, Italian, French and German, radio traffic
+  included, with each country's phraseology and voice. The game follows your computer's language, and
+  you can switch it in the menu (the drop-down at the top right).
 
 <table>
   <tr>
@@ -874,7 +878,7 @@ screen.
    stick forward to accelerate to 90–100 km/h close to the ground, and climb.
 
 To land: approach at 80–90 km/h and, about 6–8 m above the ground, pull the stick back and hold it
-(the “FLARE” warning appears). Press `H` for the on-screen help at any time.
+(the “FLARE” warning appears). Press `F1` for the on-screen help at any time.
 
 ## How to fly a gyro (and why it's different)
 
@@ -1139,7 +1143,9 @@ if you like it, [buy me a coffee on Ko-fi](https://ko-fi.com/mario_creativecode)
   ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 - Air traffic radio voices: [Piper](https://huggingface.co/rhasspy/piper-voices) models
   `es_ES-sharvard` (Sharvard corpus, [University of Edinburgh](https://datashare.ed.ac.uk/handle/10283/574),
-  CC BY 3.0) and `en_US-libritts_r` ([LibriTTS-R](https://www.openslr.org/141/), CC BY 4.0), run with
+  CC BY 3.0), `en_US-libritts_r` ([LibriTTS-R](https://www.openslr.org/141/), CC BY 4.0),
+  `pt_PT-tugão` ([NabuCasa](https://github.com/NabuCasa/voice-datasets), CC0), `it_IT-paola` ([Paola Persico](https://huggingface.co/datasets/paolapersico1/Voice-Dataset-Italian), CC0) and `fr_FR-mls` / `de_DE-mls`
+  ([Multilingual LibriSpeech](https://www.openslr.org/94/), CC BY 4.0), run with
   [ONNX Runtime Web](https://onnxruntime.ai).
 - [3d-tiles-renderer](https://github.com/NASA-AMMOS/3DTilesRendererJS) (NASA-AMMOS),
   [three-geospatial](https://github.com/takram-design-engineering/three-geospatial) (takram) for

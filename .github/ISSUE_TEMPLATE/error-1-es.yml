@@ -1,0 +1,145 @@
+name: "🐞 Algo no funciona"
+description: "Un fallo, un cierre, algo que se ve mal o que va muy lento."
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por avisar. Cuanto más concretos sean los datos, antes se arregla.
+        Antes de nada, comprueba que tienes la [última versión](https://github.com/Marius-Romanus/autogiro/releases/latest): el juego se actualiza solo al abrirlo.
+
+        **¿Juegas en el navegador y faltan edificios, el agua, la foto o el relieve?** Casi siempre es un bloqueador de anuncios o de rastreo (Adblock Plus, uBlock Origin, Privacy Badger…): pruébalo con la página en sus excepciones antes de abrir el aviso. El juego te avisa arriba si detecta que algo no carga.
+
+        *Puedes escribir en español, inglés, portugués, italiano, francés o alemán.*
+
+  - type: input
+    id: version
+    attributes:
+      label: "Versión del juego"
+      description: "Sale abajo a la derecha del menú (tecla Esc)."
+      placeholder: "v1.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: "Sistema"
+      options:
+        - "Windows 11"
+        - "Windows 10"
+        - "Linux · AppImage"
+        - "Linux · .deb"
+        - "Linux · .rpm"
+        - "Otro (dilo abajo)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: donde
+    attributes:
+      label: "Dónde juegas"
+      options:
+        - "App de escritorio (instalador)"
+        - "Navegador (Chrome, Edge, Firefox…)"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: bloqueador
+    attributes:
+      label: "Bloqueadores"
+      options:
+        - label: "En el navegador uso un bloqueador de anuncios o de rastreo (Adblock, uBlock Origin, Privacy Badger, Brave Shields…)"
+        - label: "Ya lo he probado con el juego en las excepciones del bloqueador"
+
+  - type: input
+    id: grafica
+    attributes:
+      label: "Tarjeta gráfica"
+      description: "Si no la sabes, en Windows: Administrador de tareas → Rendimiento → GPU."
+      placeholder: "NVIDIA RTX 3060, AMD Radeon RX 6600, Intel Iris Xe…"
+
+  - type: input
+    id: coordenadas
+    attributes:
+      label: "Coordenadas"
+      description: "Salen en la barra de arriba mientras vuelas. Con ellas voy justo a ese sitio."
+      placeholder: "40.2350° -4.0280°"
+
+  - type: input
+    id: sitio
+    attributes:
+      label: "Dónde volabas"
+      description: "El aeródromo (mejor con su código OACI), el pueblo, la sierra…"
+      placeholder: "Casarrubios (LEMT), puente de Rande, sobre Madrid…"
+
+  - type: input
+    id: autogiro
+    attributes:
+      label: "Autogiro"
+      placeholder: "ELA 07 Cougar, AutoGyro MT-03, Cierva C.30A…"
+
+  - type: dropdown
+    id: escenario
+    attributes:
+      label: "Escenario"
+      description: "Paso 4 del menú."
+      options:
+        - "Ortofoto + relieve (gratis)"
+        - "Fotorrealista 3D de Google"
+        - "No lo sé"
+
+  - type: dropdown
+    id: calidad
+    attributes:
+      label: "Calidad gráfica"
+      description: "Ajustes → Gráficos → Calidad."
+      options:
+        - "Automática"
+        - "Baja"
+        - "Media"
+        - "Alta"
+        - "Ultra"
+        - "No lo sé"
+
+  - type: dropdown
+    id: mandos
+    attributes:
+      label: "Con qué pilotabas"
+      multiple: true
+      options:
+        - "Teclado"
+        - "Ratón"
+        - "Mando"
+        - "Joystick / HOTAS"
+
+  - type: checkboxes
+    id: multijugador
+    attributes:
+      label: "Multijugador"
+      options:
+        - label: "Pasó volando en una sala con otros pilotos"
+
+  - type: textarea
+    id: que-pasa
+    attributes:
+      label: "Qué pasa"
+      description: "Lo que ves, y lo que esperabas que pasara."
+    validations:
+      required: true
+
+  - type: textarea
+    id: pasos
+    attributes:
+      label: "Cómo hacer que pase"
+      placeholder: |
+        1. Elijo el MT-03 en Casarrubios, en la cabecera 08
+        2. Despego y giro a la izquierda
+        3. Al pasar por encima del pueblo…
+
+  - type: textarea
+    id: capturas
+    attributes:
+      label: "Capturas o vídeo"
+      description: "Arrástralos aquí. Si en la captura se ve la barra de arriba, ya lleva las coordenadas, la altitud y los FPS."

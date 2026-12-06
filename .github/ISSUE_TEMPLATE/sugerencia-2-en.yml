@@ -1,0 +1,47 @@
+name: "💡 Suggestion"
+description: "A gyroplane, a place, something in the physics or the game you'd improve."
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check first whether someone has already asked for it in the [open issues](https://github.com/Marius-Romanus/autogiro/issues?q=is%3Aissue+label%3Aenhancement): if so, leave a 👍 there.
+
+        *You can write in Spanish, English, Portuguese, Italian, French or German.*
+
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: "What is it about"
+      options:
+        - "A new aircraft"
+        - "An airfield or a place"
+        - "Flight physics or handling"
+        - "Scenery, graphics or traffic"
+        - "Controls"
+        - "Menu or interface"
+        - "Multiplayer"
+        - "Something else"
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: "Your idea"
+      description: "What you'd change or add, and why."
+    validations:
+      required: true
+
+  - type: input
+    id: coordenadas
+    attributes:
+      label: "Coordinates"
+      description: "If it's about a specific place. Shown in the top bar while you fly."
+      placeholder: "40.2350° -4.0280°"
+
+  - type: textarea
+    id: referencias
+    attributes:
+      label: "Photos, data or links"
+      description: "For a gyroplane or for the physics, what helps most is the aircraft's manual, spec sheets, photos from several angles or flight videos."

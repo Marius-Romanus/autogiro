@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: "🔒 Fallo de seguridad · Security issue"
+  - name: "🔒 Fallo de seguridad · Security issue · Falha de segurança · Problema di sicurezza · Faille de sécurité · Sicherheitslücke"
     url: https://github.com/Marius-Romanus/autogiro/security/advisories/new
-    about: "Avísalo en privado, no en un issue público. · Report it privately, not in a public issue."
-  - name: "📥 Descargar la última versión · Download the latest version"
+    about: "Avísalo en privado, no en un issue público. · Report it privately, not in a public issue. · Avisa em privado, não num issue público. · Segnalalo in privato, non in una issue pubblica. · Signalez-le en privé, pas dans une issue publique. · Melde es privat, nicht in einem öffentlichen Issue."
+  - name: "📥 Descargar la última versión · Download the latest version · Descarregar a última versão · Scarica l'ultima versione · Télécharger la dernière version · Neueste Version herunterladen"
     url: https://github.com/Marius-Romanus/autogiro/releases/latest
-    about: "Comprueba que el fallo sigue en la última versión. · Check the bug is still there in the latest version."
+    about: "Comprueba que el fallo sigue en la última versión. · Check the bug is still there in the latest version. · Confirma que o erro continua na última versão. · Controlla che il problema ci sia ancora nell'ultima versione. · Vérifiez que le bug est toujours là dans la dernière version. · Prüfe, ob der Fehler in der neuesten Version noch auftritt."

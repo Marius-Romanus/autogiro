@@ -1,0 +1,47 @@
+name: "💡 Sugestão"
+description: "Um autogiro, um sítio, algo da física ou do jogo que melhorarias."
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Vê primeiro se alguém já o pediu nos [issues abertos](https://github.com/Marius-Romanus/autogiro/issues?q=is%3Aissue+label%3Aenhancement): se for o caso, deixa um 👍 lá.
+
+        *Podes escrever em espanhol, inglês, português, italiano, francês ou alemão.*
+
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: "Sobre o que é"
+      options:
+        - "Um autogiro novo"
+        - "Um aeródromo ou um sítio"
+        - "Física ou pilotagem"
+        - "Cenário, gráficos ou trânsito"
+        - "Comandos"
+        - "Menu ou interface"
+        - "Multijogador"
+        - "Outra coisa"
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: "O que propões"
+      description: "O que mudarias ou acrescentarias, e para quê."
+    validations:
+      required: true
+
+  - type: input
+    id: coordenadas
+    attributes:
+      label: "Coordenadas"
+      description: "Se for um sítio concreto. Aparecem na barra de cima enquanto voas."
+      placeholder: "40.2350° -4.0280°"
+
+  - type: textarea
+    id: referencias
+    attributes:
+      label: "Fotos, dados ou ligações"
+      description: "Para um autogiro ou para a física, o que mais ajuda é o manual do aparelho, fichas técnicas, fotos de vários ângulos ou vídeos de voo."

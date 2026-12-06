@@ -1,0 +1,145 @@
+name: "🐞 Etwas funktioniert nicht"
+description: "Ein Fehler, ein Absturz, ein Darstellungsfehler oder starkes Ruckeln."
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für die Meldung. Je genauer die Angaben, desto schneller ist es behoben.
+        Prüfe vor allem, ob du die [neueste Version](https://github.com/Marius-Romanus/autogiro/releases/latest) hast: Das Spiel aktualisiert sich beim Öffnen von selbst.
+
+        **Spielst du im Browser und es fehlen Gebäude, das Wasser, das Orthofoto oder das Gelände?** Fast immer ist ein Werbe- oder Tracking-Blocker schuld (Adblock Plus, uBlock Origin, Privacy Badger…): Probier es mit der Seite in seinen Ausnahmen, bevor du die Meldung öffnest. Das Spiel warnt dich oben, wenn es merkt, dass etwas nicht lädt.
+
+        *Du kannst auf Spanisch, Englisch, Portugiesisch, Italienisch, Französisch oder Deutsch schreiben.*
+
+  - type: input
+    id: version
+    attributes:
+      label: "Spielversion"
+      description: "Steht unten rechts im Menü (Esc-Taste)."
+      placeholder: "v1.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: "Betriebssystem"
+      options:
+        - "Windows 11"
+        - "Windows 10"
+        - "Linux · AppImage"
+        - "Linux · .deb"
+        - "Linux · .rpm"
+        - "Anderes (unten erklären)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: donde
+    attributes:
+      label: "Wo spielst du"
+      options:
+        - "Desktop-App (Installer)"
+        - "Browser (Chrome, Edge, Firefox…)"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: bloqueador
+    attributes:
+      label: "Blocker"
+      options:
+        - label: "Ich nutze im Browser einen Werbe- oder Tracking-Blocker (Adblock, uBlock Origin, Privacy Badger, Brave Shields…)"
+        - label: "Ich habe es schon mit dem Spiel in den Ausnahmen des Blockers probiert"
+
+  - type: input
+    id: grafica
+    attributes:
+      label: "Grafikkarte"
+      description: "Falls du sie nicht kennst, unter Windows: Task-Manager → Leistung → GPU."
+      placeholder: "NVIDIA RTX 3060, AMD Radeon RX 6600, Intel Iris Xe…"
+
+  - type: input
+    id: coordenadas
+    attributes:
+      label: "Koordinaten"
+      description: "Sie stehen beim Fliegen in der oberen Leiste. Damit komme ich genau an diese Stelle."
+      placeholder: "40.2350° -4.0280°"
+
+  - type: input
+    id: sitio
+    attributes:
+      label: "Wo bist du geflogen"
+      description: "Der Flugplatz (am besten mit ICAO-Code), der Ort, das Gebirge…"
+      placeholder: "Casarrubios (LEMT), Rande-Brücke, über Madrid…"
+
+  - type: input
+    id: autogiro
+    attributes:
+      label: "Tragschrauber"
+      placeholder: "ELA 07 Cougar, AutoGyro MT-03, Cierva C.30A…"
+
+  - type: dropdown
+    id: escenario
+    attributes:
+      label: "Szenerie"
+      description: "Schritt 4 im Menü."
+      options:
+        - "Orthofoto + Gelände (kostenlos)"
+        - "Google fotorealistisch 3D"
+        - "Weiß nicht"
+
+  - type: dropdown
+    id: calidad
+    attributes:
+      label: "Grafikqualität"
+      description: "Einstellungen → Grafik → Qualität."
+      options:
+        - "Automatisch"
+        - "Niedrig"
+        - "Mittel"
+        - "Hoch"
+        - "Ultra"
+        - "Weiß nicht"
+
+  - type: dropdown
+    id: mandos
+    attributes:
+      label: "Womit hast du gesteuert"
+      multiple: true
+      options:
+        - "Tastatur"
+        - "Maus"
+        - "Controller"
+        - "Joystick / HOTAS"
+
+  - type: checkboxes
+    id: multijugador
+    attributes:
+      label: "Mehrspieler"
+      options:
+        - label: "Es passierte beim Fliegen in einem Raum mit anderen Piloten"
+
+  - type: textarea
+    id: que-pasa
+    attributes:
+      label: "Was passiert"
+      description: "Was du siehst und was du erwartet hast."
+    validations:
+      required: true
+
+  - type: textarea
+    id: pasos
+    attributes:
+      label: "So lässt es sich nachstellen"
+      placeholder: |
+        1. Ich wähle den MT-03 in Casarrubios, am Pistenanfang 08
+        2. Ich starte und kurve nach links
+        3. Beim Überfliegen des Ortes…
+
+  - type: textarea
+    id: capturas
+    attributes:
+      label: "Screenshots oder Video"
+      description: "Zieh sie hierher. Ist auf dem Screenshot die obere Leiste zu sehen, stehen dort schon Koordinaten, Höhe und FPS."
