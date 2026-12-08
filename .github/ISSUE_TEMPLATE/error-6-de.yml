@@ -28,6 +28,7 @@ body:
       options:
         - "Windows 11"
         - "Windows 10"
+        - "macOS"
         - "Linux · AppImage"
         - "Linux · .deb"
         - "Linux · .rpm"
@@ -57,7 +58,7 @@ body:
     id: grafica
     attributes:
       label: "Grafikkarte"
-      description: "Falls du sie nicht kennst, unter Windows: Task-Manager → Leistung → GPU."
+      description: "Falls du sie nicht kennst, unter Windows: Task-Manager → Leistung → GPU. Am Mac: Apple-Menü → Über diesen Mac."
       placeholder: "NVIDIA RTX 3060, AMD Radeon RX 6600, Intel Iris Xe…"
 
   - type: input

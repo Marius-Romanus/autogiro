@@ -1,6 +1,6 @@
-# Publica una versión nueva de Autogiro: compila en GitHub el instalador de Windows y los paquetes
-# de Linux (AppImage, .deb y .rpm) y crea aquí la release con ellos y el latest.json que usan las
-# apps instaladas para actualizarse solas.
+# Publica una versión nueva de Autogiro: compila en GitHub el instalador de Windows, la app de Mac
+# (.dmg) y los paquetes de Linux (AppImage, .deb y .rpm) y crea aquí la release con ellos y el
+# latest.json que usan las apps instaladas para actualizarse solas.
 #
 # El código del juego está en Marius-Romanus/flight-world, junto con el de los demás juegos de la
 # familia. Este flujo solo llama a su receta común (.github/workflows/build-edition.yml) para la

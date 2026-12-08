@@ -10,11 +10,12 @@
 
 <p align="center">
   <a href="https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=F%C3%BCr%20Windows%20herunterladen&color=f6c400&labelColor=0d0d0d" alt="Für Windows herunterladen" /></a>
+  <a href="#mac-de"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=F%C3%BCr%20Mac%20herunterladen&color=e6e6e6&labelColor=0d0d0d" alt="Für Mac herunterladen" /></a>
   <a href="#linux-de"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=F%C3%BCr%20Linux%20herunterladen&color=e6e6e6&labelColor=0d0d0d" alt="Für Linux herunterladen" /></a>
 </p>
 
 <p align="center">
-  Kostenlos · Windows und Linux · auf Deutsch, Spanisch, Englisch, Portugiesisch, Italienisch und Französisch · aktualisiert sich selbst ·
+  Kostenlos · Windows, Mac und Linux · auf Deutsch, Spanisch, Englisch, Portugiesisch, Italienisch und Französisch · aktualisiert sich selbst ·
   <a href="https://github.com/Marius-Romanus/autogiro/releases">Versionshinweise</a> (auf Spanisch)
 </p>
 
@@ -257,6 +258,21 @@ Malé.
    Installationsprogramm nicht signiert ist: Klick auf **Weitere Informationen → Trotzdem ausführen**.
 3. Es installiert sich von selbst, ohne Administratorrechte, und legt eine Verknüpfung auf deinem Desktop an.
 
+<a name="mac-de"></a>
+
+### Mac
+
+1. **[Lade das Disk-Image herunter](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Mac.dmg)**,
+   das auf Macs mit Apple-Chip (M1 oder neuer) und auf Intel-Macs läuft.
+2. Öffne es und zieh **Autogiro** in den Ordner **Programme**.
+3. Beim ersten Öffnen meldet der Mac, dass er nicht überprüfen kann, ob die App frei von
+   Schadsoftware ist, weil sie nicht von Apple signiert ist. Schließ die Meldung (nicht in den
+   Papierkorb legen), öffne *Systemeinstellungen → Datenschutz & Sicherheit*, scroll ganz nach unten
+   und klick auf **Dennoch öffnen**. Das ist nur einmal nötig.
+
+Meldet er stattdessen, die App sei „beschädigt“, öffne die App „Terminal“, gib
+`xattr -dr com.apple.quarantine /Applications/Autogiro.app` ein und öffne sie erneut.
+
 <a name="linux-de"></a>
 
 ### Linux
@@ -275,11 +291,11 @@ Wenn dir ein Paket für deine Distribution lieber ist, gibt es auch
 
 Wenn eine neue Version erscheint, sagt dir das Spiel das beim Öffnen und aktualisiert sich mit einem Klick.
 
-**Du brauchst:** Windows 10 oder 11 oder ein aktuelles 64-Bit-Linux (Ubuntu 22.04, Debian 12, Fedora 36
+**Du brauchst:** Windows 10 oder 11, ein Mac mit macOS 12 oder neuer oder ein aktuelles 64-Bit-Linux (Ubuntu 22.04, Debian 12, Fedora 36
 oder neuer), eine Internetverbindung (die Szenerie wird beim Fliegen heruntergeladen) und am besten eine
 eigene Grafikkarte. Das Spiel wählt die Qualität selbst; du kannst sie im Menü ändern (*Einstellungen →
 Grafik → Qualität*). Unter Windows nutzt es immer die starke GPU des Laptops. **F11** schaltet den
-Vollbildmodus um.
+Vollbildmodus um (am Mac der grüne Knopf des Fensters).
 
 ## Dein erster Flug
 

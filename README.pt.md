@@ -10,11 +10,12 @@
 
 <p align="center">
   <a href="https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=Descarregar%20para%20Windows&color=f6c400&labelColor=0d0d0d" alt="Descarregar para Windows" /></a>
+  <a href="#mac-pt"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=Descarregar%20para%20Mac&color=e6e6e6&labelColor=0d0d0d" alt="Descarregar para Mac" /></a>
   <a href="#linux-pt"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=Descarregar%20para%20Linux&color=e6e6e6&labelColor=0d0d0d" alt="Descarregar para Linux" /></a>
 </p>
 
 <p align="center">
-  Grátis · Windows e Linux · em português, espanhol, inglês, italiano, francês e alemão · atualiza-se sozinho ·
+  Grátis · Windows, Mac e Linux · em português, espanhol, inglês, italiano, francês e alemão · atualiza-se sozinho ·
   <a href="https://github.com/Marius-Romanus/autogiro/releases">notas das versões</a> (em espanhol)
 </p>
 
@@ -253,6 +254,21 @@ o lago de Sanabria, o Lake Hood (Alasca), o porto de Vancouver, o lago de Como e
    está assinado: clica em **Mais informações → Executar mesmo assim**.
 3. Instala-se sozinho, sem permissões de administrador, e cria um atalho no ambiente de trabalho.
 
+<a name="mac-pt"></a>
+
+### Mac
+
+1. **[Descarrega a imagem de disco](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Mac.dmg)**,
+   que funciona nos Mac com chip da Apple (M1 ou posterior) e nos Mac com Intel.
+2. Abre-a e arrasta o **Autogiro** para a pasta **Aplicações**.
+3. Da primeira vez que o abrires, o Mac diz que não consegue verificar que não tem software
+   malicioso, porque a aplicação não está assinada pela Apple. Fecha o aviso (sem a mover para o
+   lixo), vai a *Definições do Sistema → Privacidade e segurança*, desce até ao fim e clica em
+   **Abrir mesmo assim**. Só é preciso uma vez.
+
+Se, em vez disso, disser que a aplicação «está danificada», abre a aplicação Terminal, escreve
+`xattr -dr com.apple.quarantine /Applications/Autogiro.app` e volta a abri-la.
+
 <a name="linux-pt"></a>
 
 ### Linux
@@ -271,10 +287,10 @@ Se preferires um pacote para a tua distribuição, também há pacotes
 
 Quando sai uma versão nova, o jogo avisa-te ao abri-lo e atualiza-se com um clique.
 
-**Precisas de:** Windows 10 ou 11 ou um Linux de 64 bits recente (Ubuntu 22.04, Debian 12, Fedora 36 ou
+**Precisas de:** Windows 10 ou 11, um Mac com macOS 12 ou mais recente ou um Linux de 64 bits recente (Ubuntu 22.04, Debian 12, Fedora 36 ou
 mais recente), ligação à Internet (o cenário descarrega-se enquanto voas) e, de preferência, uma placa
 gráfica dedicada. O jogo escolhe a qualidade sozinho; podes mudá-la no menu (*Definições → Gráficos →
-Qualidade*). No Windows usa sempre a GPU potente do portátil. **F11** liga e desliga o ecrã inteiro.
+Qualidade*). No Windows usa sempre a GPU potente do portátil. **F11** liga e desliga o ecrã inteiro (no Mac, o botão verde da janela).
 
 ## O teu primeiro voo
 
