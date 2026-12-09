@@ -10,8 +10,8 @@
 
 <p align="center">
   <a href="https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=T%C3%A9l%C3%A9charger%20pour%20Windows&color=f6c400&labelColor=0d0d0d" alt="Télécharger pour Windows" /></a>
-  <a href="#mac-fr"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=T%C3%A9l%C3%A9charger%20pour%20Mac&color=e6e6e6&labelColor=0d0d0d" alt="Télécharger pour Mac" /></a>
-  <a href="#linux-fr"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=T%C3%A9l%C3%A9charger%20pour%20Linux&color=e6e6e6&labelColor=0d0d0d" alt="Télécharger pour Linux" /></a>
+  <a href="#mac-fr"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=T%C3%A9l%C3%A9charger%20pour%20Mac&color=f6c400&labelColor=0d0d0d" alt="Télécharger pour Mac" /></a>
+  <a href="#linux-fr"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=T%C3%A9l%C3%A9charger%20pour%20Linux&color=f6c400&labelColor=0d0d0d" alt="Télécharger pour Linux" /></a>
 </p>
 
 <p align="center">

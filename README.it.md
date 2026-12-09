@@ -10,8 +10,8 @@
 
 <p align="center">
   <a href="https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=Scarica%20per%20Windows&color=f6c400&labelColor=0d0d0d" alt="Scarica per Windows" /></a>
-  <a href="#mac-it"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=Scarica%20per%20Mac&color=e6e6e6&labelColor=0d0d0d" alt="Scarica per Mac" /></a>
-  <a href="#linux-it"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=Scarica%20per%20Linux&color=e6e6e6&labelColor=0d0d0d" alt="Scarica per Linux" /></a>
+  <a href="#mac-it"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=Scarica%20per%20Mac&color=f6c400&labelColor=0d0d0d" alt="Scarica per Mac" /></a>
+  <a href="#linux-it"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=Scarica%20per%20Linux&color=f6c400&labelColor=0d0d0d" alt="Scarica per Linux" /></a>
 </p>
 
 <p align="center">

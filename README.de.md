@@ -10,8 +10,8 @@
 
 <p align="center">
   <a href="https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=F%C3%BCr%20Windows%20herunterladen&color=f6c400&labelColor=0d0d0d" alt="Für Windows herunterladen" /></a>
-  <a href="#mac-de"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=F%C3%BCr%20Mac%20herunterladen&color=e6e6e6&labelColor=0d0d0d" alt="Für Mac herunterladen" /></a>
-  <a href="#linux-de"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=F%C3%BCr%20Linux%20herunterladen&color=e6e6e6&labelColor=0d0d0d" alt="Für Linux herunterladen" /></a>
+  <a href="#mac-de"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=F%C3%BCr%20Mac%20herunterladen&color=f6c400&labelColor=0d0d0d" alt="Für Mac herunterladen" /></a>
+  <a href="#linux-de"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=F%C3%BCr%20Linux%20herunterladen&color=f6c400&labelColor=0d0d0d" alt="Für Linux herunterladen" /></a>
 </p>
 
 <p align="center">

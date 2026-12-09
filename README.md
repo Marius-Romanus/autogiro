@@ -10,8 +10,8 @@
 
 <p align="center">
   <a href="https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=Descargar%20para%20Windows&color=f6c400&labelColor=0d0d0d" alt="Descargar para Windows" /></a>
-  <a href="#mac"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=Descargar%20para%20Mac&color=e6e6e6&labelColor=0d0d0d" alt="Descargar para Mac" /></a>
-  <a href="#linux"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=Descargar%20para%20Linux&color=e6e6e6&labelColor=0d0d0d" alt="Descargar para Linux" /></a>
+  <a href="#mac"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=Descargar%20para%20Mac&color=f6c400&labelColor=0d0d0d" alt="Descargar para Mac" /></a>
+  <a href="#linux"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=Descargar%20para%20Linux&color=f6c400&labelColor=0d0d0d" alt="Descargar para Linux" /></a>
 </p>
 
 <p align="center">
@@ -618,8 +618,8 @@ los demás juegos de la familia.
 
 <p align="center">
   <a href="https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=Download%20for%20Windows&color=f6c400&labelColor=0d0d0d" alt="Download for Windows" /></a>
-  <a href="#mac-en"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=Download%20for%20Mac&color=e6e6e6&labelColor=0d0d0d" alt="Download for Mac" /></a>
-  <a href="#linux-en"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=Download%20for%20Linux&color=e6e6e6&labelColor=0d0d0d" alt="Download for Linux" /></a>
+  <a href="#mac-en"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=Download%20for%20Mac&color=f6c400&labelColor=0d0d0d" alt="Download for Mac" /></a>
+  <a href="#linux-en"><img src="https://img.shields.io/github/v/release/Marius-Romanus/autogiro?style=for-the-badge&label=Download%20for%20Linux&color=f6c400&labelColor=0d0d0d" alt="Download for Linux" /></a>
 </p>
 
 <p align="center">
