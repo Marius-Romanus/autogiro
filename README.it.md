@@ -250,7 +250,7 @@ Palma, il lago di Sanabria, il Lake Hood (Alaska), il porto di Vancouver, il lag
 ### Windows
 
 1. **[Scarica il programma di installazione](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe)**
-   (circa 50 MB) ed eseguilo. Appare nella lingua del tuo Windows.
+   (circa 65 MB) ed eseguilo. Appare nella lingua del tuo Windows.
 2. La prima volta Windows potrebbe mostrare *«Windows ha protetto il PC»* perché il programma di
    installazione non è firmato: fai clic su **Ulteriori informazioni → Esegui comunque**.
 3. Si installa da solo, senza permessi di amministratore, e aggiunge un collegamento al desktop.
@@ -275,7 +275,7 @@ Se invece dice che l'app «è danneggiata», apri l'app Terminale, scrivi
 ### Linux
 
 1. **[Scarica l'AppImage](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Linux.AppImage)**
-   (circa 160 MB), che funziona su qualsiasi distribuzione.
+   (circa 175 MB), che funziona su qualsiasi distribuzione.
 2. Rendila eseguibile: *tasto destro → Proprietà → Consenti l'esecuzione del file come programma*,
    oppure in un terminale `chmod +x Autogiro-Linux.AppImage`.
 3. Fai doppio clic. Nient'altro da installare.

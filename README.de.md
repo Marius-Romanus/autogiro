@@ -253,7 +253,7 @@ Malé.
 ### Windows
 
 1. **[Lade das Installationsprogramm herunter](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe)**
-   (etwa 50 MB) und führ es aus. Es erscheint in der Sprache deines Windows.
+   (etwa 65 MB) und führ es aus. Es erscheint in der Sprache deines Windows.
 2. Beim ersten Mal zeigt Windows vielleicht *„Der Computer wurde durch Windows geschützt“*, weil das
    Installationsprogramm nicht signiert ist: Klick auf **Weitere Informationen → Trotzdem ausführen**.
 3. Es installiert sich von selbst, ohne Administratorrechte, und legt eine Verknüpfung auf deinem Desktop an.
@@ -278,7 +278,7 @@ Meldet er stattdessen, die App sei „beschädigt“, öffne die App „Terminal
 ### Linux
 
 1. **[Lade das AppImage herunter](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Linux.AppImage)**
-   (etwa 160 MB), das auf jeder Distribution läuft.
+   (etwa 175 MB), das auf jeder Distribution läuft.
 2. Mach es ausführbar: *Rechtsklick → Eigenschaften → Ausführen der Datei als Programm erlauben* oder in
    einem Terminal `chmod +x Autogiro-Linux.AppImage`.
 3. Doppelklick darauf. Sonst musst du nichts installieren.

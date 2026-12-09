@@ -248,7 +248,7 @@ Vancouver, el lago de Como y la laguna de Malé.
 ### Windows
 
 1. **[Descarga el instalador](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe)**
-   (unos 50 MB) y ábrelo. Sale en el idioma de tu Windows.
+   (unos 65 MB) y ábrelo. Sale en el idioma de tu Windows.
 2. La primera vez Windows puede avisar con *«Windows protegió su PC»* porque el instalador no está
    firmado: pulsa **Más información → Ejecutar de todas formas**.
 3. Se instala solo, sin permisos de administrador, y crea el acceso directo en el escritorio.
@@ -273,7 +273,7 @@ Si en vez de eso dice que la app «está dañada», abre la app Terminal, escrib
 ### Linux
 
 1. **[Descarga el AppImage](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Linux.AppImage)**
-   (unos 160 MB), que vale para cualquier distribución.
+   (unos 175 MB), que vale para cualquier distribución.
 2. Dale permiso de ejecución: *clic derecho → Propiedades → Permitir ejecutar como programa*, o en
    la terminal `chmod +x Autogiro-Linux.AppImage`.
 3. Ábrelo con doble clic. No hace falta instalar nada más.
@@ -855,7 +855,7 @@ Palma, Lake Sanabria, Lake Hood (Alaska), Vancouver harbour, Lake Como and the M
 ### Windows
 
 1. **[Download the installer](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe)**
-   (about 50 MB) and run it. It shows up in your Windows language.
+   (about 65 MB) and run it. It shows up in your Windows language.
 2. The first time, Windows may show *“Windows protected your PC”* because the installer isn't signed:
    click **More info → Run anyway**.
 3. It installs by itself, without administrator rights, and adds a shortcut to your desktop.
@@ -880,7 +880,7 @@ If it says the app “is damaged” instead, open the Terminal app, type
 ### Linux
 
 1. **[Download the AppImage](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Linux.AppImage)**
-   (about 160 MB), which works on any distribution.
+   (about 175 MB), which works on any distribution.
 2. Make it executable: *right click → Properties → Allow executing as program*, or in a terminal
    `chmod +x Autogiro-Linux.AppImage`.
 3. Double-click it. Nothing else to install.

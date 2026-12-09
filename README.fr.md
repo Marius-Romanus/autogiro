@@ -253,7 +253,7 @@ Palma, le lac de Sanabria, le lac Hood (Alaska), le port de Vancouver, le lac de
 ### Windows
 
 1. **[Téléchargez l'installateur](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe)**
-   (environ 50 Mo) et lancez-le. Il s'affiche dans la langue de votre Windows.
+   (environ 65 Mo) et lancez-le. Il s'affiche dans la langue de votre Windows.
 2. La première fois, Windows peut afficher *« Windows a protégé votre ordinateur »* parce que l'installateur n'est pas signé :
    cliquez sur **Informations complémentaires → Exécuter quand même**.
 3. Il s'installe tout seul, sans droits d'administrateur, et ajoute un raccourci sur votre bureau.
@@ -278,7 +278,7 @@ S'il indique plutôt que l'app « est endommagée », ouvrez l'app Terminal, tap
 ### Linux
 
 1. **[Téléchargez l'AppImage](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Linux.AppImage)**
-   (environ 160 Mo), qui fonctionne sur n'importe quelle distribution.
+   (environ 175 Mo), qui fonctionne sur n'importe quelle distribution.
 2. Rendez-la exécutable : *clic droit → Propriétés → Autoriser l'exécution du fichier comme un programme*, ou dans un terminal
    `chmod +x Autogiro-Linux.AppImage`.
 3. Double-cliquez dessus. Rien d'autre à installer.
