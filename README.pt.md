@@ -604,6 +604,3 @@ dinheiro** (incluindo versões modificadas) sem autorização do autor. Se o par
 versão modificada, tem de levar a licença e o aviso de direitos de autor: *Copyright (c) 2026 Mario (creativecode.es)*.
 Texto completo em [LICENSE](LICENSE) ([PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)).
 Para uso comercial, contacta através de [creativecode.es](https://creativecode.es/).
-
-O código do jogo está no [flight-world](https://github.com/Marius-Romanus/flight-world), juntamente com os
-outros jogos da família.

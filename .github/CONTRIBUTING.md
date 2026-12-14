@@ -24,11 +24,8 @@ con datos reales, así que una idea con fuente llega antes.
 
 ## Cambiar el código
 
-El código de Autogiro está en [flight-world](https://github.com/Marius-Romanus/flight-world), junto con
-el de los demás juegos de la familia; este repositorio guarda la página del juego y sus versiones.
-Antes de ponerte con algo grande, **abre aquí un issue para hablarlo**. Cómo está organizado el código
-y qué comprobar antes de mandar un cambio lo explica
-[su guía para colaborar](https://github.com/Marius-Romanus/flight-world/blob/main/.github/CONTRIBUTING.md).
+Este repositorio guarda la página del juego y sus versiones; el código del juego no es público.
+Si quieres proponer un cambio, **abre aquí un issue para hablarlo**.
 
 ### Licencia
 
@@ -63,11 +60,8 @@ data, so an idea with a source gets in sooner.
 
 ## Changing the code
 
-Autogiro's code lives in [flight-world](https://github.com/Marius-Romanus/flight-world), together with
-that of the other games in the family; this repository holds the game's page and its releases.
-Before you start on anything big, **open an issue here to discuss it**. How the code is organised and
-what to check before sending a change is explained in
-[its contributing guide](https://github.com/Marius-Romanus/flight-world/blob/main/.github/CONTRIBUTING.md#contributing).
+This repository holds the game's page and its releases; the game's code is not public.
+If you would like to propose a change, **open an issue here to discuss it**.
 
 ### License
 
@@ -102,11 +96,8 @@ dados reais, por isso uma ideia com fonte chega mais depressa.
 
 ## Alterar o código
 
-O código do Autogiro está no [flight-world](https://github.com/Marius-Romanus/flight-world), juntamente
-com o dos outros jogos da família; este repositório guarda a página do jogo e as suas versões.
-Antes de começares algo grande, **abre aqui um issue para falarmos disso**. Como o código está
-organizado e o que verificar antes de enviar uma alteração está explicado
-[no seu guia para colaborar](https://github.com/Marius-Romanus/flight-world/blob/main/.github/CONTRIBUTING.md#portugues).
+Este repositório guarda a página do jogo e as suas versões; o código do jogo não é público.
+Se quiseres propor uma alteração, **abre aqui um issue para falarmos disso**.
 
 ### Licença
 
@@ -141,11 +132,8 @@ confrontate con dati reali, quindi un'idea con una fonte arriva prima.
 
 ## Modificare il codice
 
-Il codice di Autogiro si trova in [flight-world](https://github.com/Marius-Romanus/flight-world), insieme a
-quello degli altri giochi della famiglia; questo repository contiene la pagina del gioco e le sue versioni.
-Prima di metterti a lavorare su qualcosa di grosso, **apri qui una issue per parlarne**. Come è
-organizzato il codice e cosa controllare prima di inviare una modifica lo spiega
-[la sua guida per collaborare](https://github.com/Marius-Romanus/flight-world/blob/main/.github/CONTRIBUTING.md#italiano).
+Questo repository contiene la pagina del gioco e le sue versioni; il codice del gioco non è pubblico.
+Se vuoi proporre una modifica, **apri qui una issue per parlarne**.
 
 ### Licenza
 
@@ -182,11 +170,8 @@ source arrive plus vite.
 
 ## Modifier le code
 
-Le code d'Autogiro se trouve dans [flight-world](https://github.com/Marius-Romanus/flight-world), avec
-celui des autres jeux de la famille ; ce dépôt contient la page du jeu et ses versions.
-Avant de vous lancer dans quelque chose d'important, **ouvrez ici une issue pour en discuter**. La façon
-dont le code est organisé et ce qu'il faut vérifier avant d'envoyer une modification sont expliqués dans
-[son guide de contribution](https://github.com/Marius-Romanus/flight-world/blob/main/.github/CONTRIBUTING.md#francais).
+Ce dépôt contient la page du jeu et ses versions ; le code du jeu n'est pas public.
+Si vous voulez proposer une modification, **ouvrez ici une issue pour en discuter**.
 
 ### Licence
 
@@ -222,11 +207,8 @@ Luftfahrzeugs werden mit echten Daten abgeglichen, deshalb kommt eine Idee mit Q
 
 ## Den Code ändern
 
-Der Code von Autogiro liegt in [flight-world](https://github.com/Marius-Romanus/flight-world), zusammen
-mit dem der anderen Spiele der Familie; dieses Repository enthält die Seite des Spiels und seine Versionen.
-Bevor du dich an etwas Größeres machst, **eröffne hier ein Issue, um es zu besprechen**. Wie der Code
-aufgebaut ist und was du vor dem Einsenden einer Änderung prüfen solltest, erklärt
-[seine Anleitung zum Mitmachen](https://github.com/Marius-Romanus/flight-world/blob/main/.github/CONTRIBUTING.md#deutsch).
+Dieses Repository enthält die Seite des Spiels und seine Versionen; der Code des Spiels ist nicht öffentlich.
+Wenn du eine Änderung vorschlagen möchtest, **eröffne hier ein Issue, um sie zu besprechen**.
 
 ### Lizenz
 

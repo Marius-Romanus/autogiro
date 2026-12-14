@@ -617,6 +617,3 @@ weitergibst oder eine veränderte Version veröffentlichst, müssen die Lizenz u
 dabei sein: *Copyright (c) 2026 Mario (creativecode.es)*.
 Volltext in [LICENSE](LICENSE) ([PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)).
 Für kommerzielle Nutzung melde dich über [creativecode.es](https://creativecode.es/).
-
-Der Code des Spiels liegt in [flight-world](https://github.com/Marius-Romanus/flight-world), zusammen mit den
-anderen Spielen der Familie.

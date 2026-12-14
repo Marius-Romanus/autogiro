@@ -1,0 +1,207 @@
+# Compila una versión de un juego y la publica aquí: el instalador de Windows, la app de Mac (.dmg,
+# una sola para Apple Silicon e Intel), los paquetes de Linux (AppImage, .deb y .rpm) y el
+# latest.json que usan las apps instaladas para actualizarse solas. Lo llama release.yml.
+#
+# El código está en un repositorio privado: los `actions/checkout` entran con CODE_DEPLOY_KEY, una
+# llave de solo lectura que solo vale para ese repositorio.
+#
+# Windows, Mac y Linux se compilan a la vez. Si falla Mac o Linux, se publica igualmente con lo
+# demás; si falla Windows, no se publica nada. La app de Mac no está firmada por Apple: lleva una
+# firma «ad hoc». Las máquinas de GitHub Actions son gratis porque ESTE repositorio es público.
+
+name: Compilar y publicar una edición
+
+on:
+  workflow_call:
+    inputs:
+      edition:
+        description: Edición del juego (src/editions.ts)
+        type: string
+        required: true
+      ref:
+        description: Etiqueta de flight-world que se compila (vX.Y.Z)
+        type: string
+        required: true
+      draft:
+        description: Prueba, publica un borrador que no ve nadie y no toca la última versión
+        type: boolean
+        default: false
+    secrets:
+      TAURI_SIGNING_PRIVATE_KEY:
+        required: true
+      CODE_DEPLOY_KEY:
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.repository }}-${{ inputs.ref }}
+
+jobs:
+  windows:
+    name: Instalador de Windows
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: Marius-Romanus/flight-world
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.CODE_DEPLOY_KEY }}
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - run: npm ci
+
+      - name: Compilar el juego y el instalador
+        env:
+          VITE_EDITION: ${{ inputs.edition }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
+        run: npx tauri build --ci --config src-tauri/tauri.release.conf.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: src-tauri/target/release/bundle/nsis/*-setup.exe*
+          if-no-files-found: error
+          retention-days: 7
+
+  linux:
+    name: Paquetes de Linux
+    # la versión de Ubuntu más antigua que hay: lo compilado aquí funciona en las distribuciones
+    # con una glibc igual o más nueva (Ubuntu 22.04, Debian 12, Fedora 36 y posteriores)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: Marius-Romanus/flight-world
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.CODE_DEPLOY_KEY }}
+
+      - name: Bibliotecas de WebKitGTK y GStreamer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev \
+            libssl-dev libayatana-appindicator3-dev librsvg2-dev patchelf \
+            gstreamer1.0-plugins-base gstreamer1.0-plugins-good
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - run: npm ci
+
+      - name: Compilar el juego y los paquetes
+        env:
+          VITE_EDITION: ${{ inputs.edition }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
+        run: npx tauri build --ci --config src-tauri/tauri.release.conf.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            src-tauri/target/release/bundle/appimage/*.AppImage*
+            src-tauri/target/release/bundle/deb/*.deb*
+            src-tauri/target/release/bundle/rpm/*.rpm*
+          if-no-files-found: error
+          retention-days: 7
+
+  macos:
+    name: App de Mac
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: Marius-Romanus/flight-world
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.CODE_DEPLOY_KEY }}
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      # las dos arquitecturas: Tauri las junta en un solo programa (universal-apple-darwin)
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - run: npm ci
+
+      - name: Compilar el juego y la app
+        env:
+          VITE_EDITION: ${{ inputs.edition }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
+        run: npx tauri build --ci --target universal-apple-darwin --config src-tauri/tauri.release.conf.json
+
+      # el .dmg para descargar; el .app.tar.gz y su .sig, para las actualizaciones automáticas
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: |
+            src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+            src-tauri/target/universal-apple-darwin/release/bundle/macos/*.app.tar.gz*
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publicar la release
+    needs: [windows, macos, linux]
+    if: ${{ !cancelled() && needs.windows.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TAG: ${{ inputs.ref }}
+      DRAFT: ${{ inputs.draft && '1' || '' }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: Marius-Romanus/flight-world
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.CODE_DEPLOY_KEY }}
+
+      - name: Notas de la versión (mensaje de la etiqueta)
+        run: |
+          git fetch --force origin "refs/tags/$TAG:refs/tags/$TAG" || true
+          git tag -l --format='%(contents)' "$TAG" > release-notes.md
+          cat release-notes.md
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - uses: actions/download-artifact@v5
+        with:
+          path: bundles
+
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/publish-release.mjs bundles

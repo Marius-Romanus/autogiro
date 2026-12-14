@@ -610,6 +610,3 @@ appassionati, club, scuole e organizzazioni senza scopo di lucro. **Non puoi ven
 deve riportare la licenza e l'avviso di copyright: *Copyright (c) 2026 Mario (creativecode.es)*.
 Testo completo in [LICENSE](LICENSE) ([PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)).
 Per l'uso commerciale, contattami tramite [creativecode.es](https://creativecode.es/).
-
-Il codice del gioco si trova in [flight-world](https://github.com/Marius-Romanus/flight-world), insieme agli
-altri giochi della famiglia.
