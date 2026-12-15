@@ -24,13 +24,13 @@ con datos reales, así que una idea con fuente llega antes.
 
 ## Cambiar el código
 
-Este repositorio guarda la página del juego y sus versiones; el código del juego no es público.
-Si quieres proponer un cambio, **abre aquí un issue para hablarlo**.
+Este repositorio guarda la página del juego y sus versiones; el código del juego no es público y, de
+momento, **no se aceptan cambios de código ni pull requests**. Los avisos de fallos y las sugerencias sí,
+y ayudan mucho.
 
 ### Licencia
 
-El proyecto usa la licencia [PolyForm Noncommercial 1.0.0](../LICENSE). Al mandar un cambio aceptas que
-tu aportación se publique con esa misma licencia.
+El proyecto usa la licencia [PolyForm Noncommercial 1.0.0](../LICENSE).
 
 ---
 
@@ -60,13 +60,12 @@ data, so an idea with a source gets in sooner.
 
 ## Changing the code
 
-This repository holds the game's page and its releases; the game's code is not public.
-If you would like to propose a change, **open an issue here to discuss it**.
+This repository holds the game's page and its releases; the game's code is not public and, for now,
+**code changes and pull requests are not accepted**. Bug reports and suggestions are, and they help a lot.
 
 ### License
 
-The project uses the [PolyForm Noncommercial 1.0.0](../LICENSE) license. By sending a change you agree
-that your contribution is published under that same license.
+The project uses the [PolyForm Noncommercial 1.0.0](../LICENSE) license.
 
 ---
 
@@ -96,13 +95,13 @@ dados reais, por isso uma ideia com fonte chega mais depressa.
 
 ## Alterar o código
 
-Este repositório guarda a página do jogo e as suas versões; o código do jogo não é público.
-Se quiseres propor uma alteração, **abre aqui um issue para falarmos disso**.
+Este repositório guarda a página do jogo e as suas versões; o código do jogo não é público e, por
+agora, **não se aceitam alterações de código nem pull requests**. Os avisos de falhas e as sugestões sim,
+e ajudam muito.
 
 ### Licença
 
-O projeto usa a licença [PolyForm Noncommercial 1.0.0](../LICENSE). Ao enviar uma alteração aceitas que
-o teu contributo seja publicado com essa mesma licença.
+O projeto usa a licença [PolyForm Noncommercial 1.0.0](../LICENSE).
 
 ---
 
@@ -132,13 +131,13 @@ confrontate con dati reali, quindi un'idea con una fonte arriva prima.
 
 ## Modificare il codice
 
-Questo repository contiene la pagina del gioco e le sue versioni; il codice del gioco non è pubblico.
-Se vuoi proporre una modifica, **apri qui una issue per parlarne**.
+Questo repository contiene la pagina del gioco e le sue versioni; il codice del gioco non è pubblico e,
+per ora, **non si accettano modifiche al codice né pull request**. Le segnalazioni di errori e i
+suggerimenti sì, e aiutano molto.
 
 ### Licenza
 
-Il progetto usa la licenza [PolyForm Noncommercial 1.0.0](../LICENSE). Inviando una modifica accetti che
-il tuo contributo venga pubblicato con questa stessa licenza.
+Il progetto usa la licenza [PolyForm Noncommercial 1.0.0](../LICENSE).
 
 ---
 
@@ -170,13 +169,13 @@ source arrive plus vite.
 
 ## Modifier le code
 
-Ce dépôt contient la page du jeu et ses versions ; le code du jeu n'est pas public.
-Si vous voulez proposer une modification, **ouvrez ici une issue pour en discuter**.
+Ce dépôt contient la page du jeu et ses versions ; le code du jeu n'est pas public et, pour l'instant,
+**les modifications de code et les pull requests ne sont pas acceptées**. Les signalements de bugs et les
+propositions le sont, et ils aident beaucoup.
 
 ### Licence
 
-Le projet utilise la licence [PolyForm Noncommercial 1.0.0](../LICENSE). En envoyant une modification,
-vous acceptez que votre contribution soit publiée sous cette même licence.
+Le projet utilise la licence [PolyForm Noncommercial 1.0.0](../LICENSE).
 
 ---
 
@@ -207,10 +206,10 @@ Luftfahrzeugs werden mit echten Daten abgeglichen, deshalb kommt eine Idee mit Q
 
 ## Den Code ändern
 
-Dieses Repository enthält die Seite des Spiels und seine Versionen; der Code des Spiels ist nicht öffentlich.
-Wenn du eine Änderung vorschlagen möchtest, **eröffne hier ein Issue, um sie zu besprechen**.
+Dieses Repository enthält die Seite des Spiels und seine Versionen; der Code des Spiels ist nicht
+öffentlich, und **Codeänderungen und Pull Requests werden derzeit nicht angenommen**. Fehlermeldungen und
+Vorschläge dagegen schon, und sie helfen sehr.
 
 ### Lizenz
 
-Das Projekt steht unter der Lizenz [PolyForm Noncommercial 1.0.0](../LICENSE). Wenn du eine Änderung
-einsendest, bist du einverstanden, dass dein Beitrag unter derselben Lizenz veröffentlicht wird.
+Das Projekt steht unter der Lizenz [PolyForm Noncommercial 1.0.0](../LICENSE).
