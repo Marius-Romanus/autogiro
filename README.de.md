@@ -33,13 +33,13 @@ einen Tragschrauber weder wie ein Flugzeug noch wie einen Hubschrauber fliegt.
   Autorotation, du musst ihn zum Start vorrotieren, seine Drehzahl hängt von der Last ab, und er warnt
   dich vor Blattschlagen und vor Entlastung (Low-g). Die Flugleistungen sind für jedes Luftfahrzeug mit
   echten Daten abgeglichen.
-- **21 verschiedene Tragschrauber.** Schulmaschinen, geschlossene Kabinen, offene Einsitzer, drei von Juan
+- **23 verschiedene Tragschrauber.** Schulmaschinen, geschlossene Kabinen, offene Einsitzer, drei von Juan
   de la Cierva (die C.6bis von 1925, die C.19 Mk IV von 1932 und die C.30A von 1934), der
   Ambulanz-Tragschrauber BellComm C-44 MEDEVAC, das Wasserflugzeug Wilford XOZ-1 der US Navy von 1936, der
-  Wallis WA-116, ein Agrarflugzeug, das wirklich sprüht (Taste U), der Kombinationsschrauber Carter PAV und
+  Wallis WA-116, ein Agrarflugzeug, das wirklich sprüht (Taste U), der Eclipse REVO, der mit einem Sprung abhebt (Taste J), der Kombinationsschrauber Carter PAV und
   zwei erfundene futuristische, einer davon ein Tarnkappendesign, jeder mit eigenem Motor, Rotor und eigener
   Physik. Cavalon und MT-03 lassen sich mit den Amphibienschwimmern des Herstellers ausrüsten, um auf Seen
-  und auf dem Meer zu starten und zu landen. Elf haben ihr echtes Instrumentenbrett, ihre Steuerorgane
+  und auf dem Meer zu starten und zu landen. Dreizehn haben ihr echtes Instrumentenbrett, ihre Steuerorgane
   bewegen sich im Cockpit, und die mit Werksfarben lassen sich darin lackieren.
 - **Die echte Welt.** In ganz Spanien fliegst du über die PNOA-Orthofotos und das 5-m-Geländemodell des IGN,
   mit Gebäuden aus OpenStreetMap und dem spanischen Kataster samt ihren Dächern und mit Bäumen, die im
@@ -76,11 +76,15 @@ einen Tragschrauber weder wie ein Flugzeug noch wie einen Hubschrauber fliegt.
   Gaztelugatxe, der Teide, Es Vedrà, Ceuta und Melilla …) und weltweit das Matterhorn, der
   Mont-Saint-Michel, der Eiffelturm, der Vatikan, die Amalfiküste, die norwegischen Fjorde, die
   Pyramiden von Gizeh, das Taj Mahal, der Fuji, die Verbotene Stadt, die Halong-Bucht, New York, Las Vegas,
-  der Grand Canyon, Machu Picchu, Iguazú, Patagonien, Bora Bora … Rund 35 Wahrzeichen haben ein eigenes
-  3D-Modell: die Alhambra, Gizeh, die Akropolis, die Freiheitsstatue, das Opernhaus von Sydney, der Cristo
+  der Grand Canyon, Machu Picchu, Iguazú, Patagonien, Bora Bora … Rund 70 Wahrzeichen
+  und Gebäude haben ein eigenes 3D-Modell: 28 spanische Kathedralen, die Türme der Castellana, die Alhambra, Gizeh, die Akropolis, die Freiheitsstatue, das Opernhaus von Sydney, der Cristo
   Redentor …
+- **Flughäfen voller Leben.** Auf der ganzen Welt verglaste Terminals mit Fluggastbrücken, Kontrolltürmen und geparkten
+  Verkehrsflugzeugen. 29 der berühmtesten haben ein eigenes Modell: das T4 in Barajas, Heathrow, CDG, Dubai,
+  Denver, Changi, Peking …
 - **Mit Freunden.** Erstell einen Raum, gib den Code weiter und fliegt zusammen, bis zu 8 Piloten, mit Chat und Sprechfunk.
 - **Realistische Abstürze.** Wenn du abstürzt, zerbricht das Luftfahrzeug Stück für Stück, je nach den Aufschlägen.
+  Und bei zu viel g oder zu hoher Geschwindigkeit zerbricht es in der Luft (abschaltbar in den Optionen des Luftfahrzeugs).
 - **Flugwiederholung.** Drück `F4` (oder nach einem Absturz „Wiederholung ansehen“), um dir die letzten 20 Minuten
   aus jeder Kamera noch einmal anzusehen, in Zeitlupe oder im Zeitraffer, mit den Instrumenten, dem Staub,
   dem Feuer und jedem Trümmerteil. Die Kamera „Vom Boden“ stellt dich an die Piste, damit du deine Landung
@@ -115,8 +119,16 @@ einen Tragschrauber weder wie ein Flugzeug noch wie einen Hubschrauber fliegt.
     <td width="50%"><img src="docs/img/puente.jpg" alt="AutoGyro MT-03 im Anflug auf die Rande-Brücke" /></td>
   </tr>
   <tr>
-    <td align="center"><sub>Madrid mit seinen 3D-Gebäuden und Dächern</sub></td>
+    <td align="center"><sub>Madrid: die Plaza de Castilla und die Türme der Castellana</sub></td>
     <td align="center"><sub>Die Rande-Brücke über der Ría de Vigo, mit der Sonne auf dem Wasser</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/img/catedral.jpg" alt="Kathedrale von Burgos" /></td>
+    <td width="50%"><img src="docs/img/aeropuerto.jpg" alt="Über dem T4 von Barajas" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Die Kathedrale von Burgos, eine von 28 in Spanien mit eigenem Modell</sub></td>
+    <td align="center"><sub>Das T4 von Barajas mit seinen Fluggastbrücken und Flugzeugen</sub></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/img/trafico.jpg" alt="Verkehr auf dem Paseo de la Castellana" /></td>
@@ -203,7 +215,7 @@ einen Tragschrauber weder wie ein Flugzeug noch wie einen Hubschrauber fliegt.
   </tr>
   <tr>
     <td><b>DTA J-RO</b> · französischer geschlossener Tandem aus Kohlefaser mit Flügeltüren und drei Seitenflossen.</td>
-    <td><b>ELA 10 Eclipse</b> · schlanke geschlossene Kabine, der schnellste von allen, Rotax 914 Turbo.</td>
+    <td><b>ELA 10 Eclipse</b> · schlanke geschlossene Kabine, schnell und bequem, Rotax 914 Turbo.</td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/img/carterpav.jpg" alt="Carter PAV" /></td>
@@ -215,10 +227,18 @@ einen Tragschrauber weder wie ein Flugzeug noch wie einen Hubschrauber fliegt.
   </tr>
   <tr>
     <td width="50%"><img src="docs/img/tractor.jpg" alt="ELA Gyro Tractor" /></td>
-    <td width="50%"><img src="docs/img/vencejo.jpg" alt="Vencejo X1" /></td>
+    <td width="50%"><img src="docs/img/ela10evo.jpg" alt="ELA 10 Eclipse EVO" /></td>
   </tr>
   <tr>
     <td><b>ELA Gyro Tractor</b> · das Agrarflugzeug von ELA: 200-l-Behälter und 8,25 m lange Sprühbalken. Drück <kbd>U</kbd>, um 15 m breite Bahnen zu sprühen; er wird dabei immer leichter.</td>
+    <td><b>ELA 10 Eclipse EVO</b> · der schnelle Eclipse: „High-Speed“-Rotor, 180 km/h Reisegeschwindigkeit und Dynon-SkyView-Instrumentenbrett. Wahlweise mit Rotax 915 iS oder 916 iS.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/img/ela10revo.jpg" alt="ELA Eclipse REVO" /></td>
+    <td width="50%"><img src="docs/img/vencejo.jpg" alt="Vencejo X1" /></td>
+  </tr>
+  <tr>
+    <td><b>ELA Eclipse REVO</b> · hebt mit einem Sprung in unter 10 m ab: <kbd>J</kbd> bringt den Rotor auf 500 U/min, und beim nächsten Druck stellen sich Rotor und Propeller zugleich an. Rotax 916 iS mit 160 PS.</td>
     <td><b>Vencejo X1</b> · ein futuristischer, für das Spiel erfunden: einteilige Haube, Dreiblattrotor und Mantelpropeller.</td>
   </tr>
   <tr>
@@ -234,8 +254,13 @@ einen Tragschrauber weder wie ein Flugzeug noch wie einen Hubschrauber fliegt.
 Alle außer den Einsitzern (Sport Copter, Gyro Tractor, WA-116 und Cierva C.6bis) lassen sich allein oder mit Passagier fliegen, und jeder hat seine eigenen Gewichte, seinen Motor, Rotor
 und sein Leitwerk: Sie fliegen sich nicht gleich.
 
+**Motor.** Bietet der Hersteller mehrere Motoren an, hast du auch im Spiel die Wahl, in den Optionen des Luftfahrzeugs: vom
+Rotax 912 bis zum 916 iS beim Calidus und mehrere bei Cavalon, MT-03, ELA 07 Cougar, J-RO, Niki und Eclipse EVO. Jeder
+verändert Leistung, Gewicht, Verbrauch und Flugverhalten. Dort trägst du auch deinen Namen und dein Kennzeichen ein, das
+auf den modernen Tragschraubern steht und mit dem man dich am Funk ruft.
+
 **Farben.** Muster, deren Hersteller seine Farben veröffentlicht, lassen sich im Menü darin lackieren: die
-dreizehn von ELA für Cougar und Scorpion und acht für den Eclipse (glänzend, metallic und matt), das
+dreizehn von ELA für Cougar, Scorpion, EVO und REVO und acht für den Eclipse (glänzend, metallic und matt), das
 Standard-Weiß, -Rot und -Gelb von AutoGyro für Calidus und Cavalon, die fünf des MT-03 von 2007 und die des
 DTA J-RO. Deine Freunde sehen dich in deiner. Die historischen tragen ihre Museumslackierung.
 
@@ -368,6 +393,7 @@ Zum Landen: Anflug mit 80–90 km/h und etwa 6–8 m über dem Boden den Knüppe
 | `F2` | Übung Motorausfall (der Fluglehrer nimmt das Gas raus) oder, mit echten Ausfällen, ein Ausfall |
 | `L` | Beleuchtung |
 | `U` | Sprühflug (Gyro Tractor) |
+| `J` | INSTO-Start (Eclipse REVO): ein Druck bei Vollgas bringt den Rotor auf Touren, der nächste lässt ihn springen; oder halten und loslassen |
 | `T` | Fahrwerk: das Amphibienfahrwerk (Amphibienschwimmer) und das Einziehfahrwerk des Sigilo |
 | `G` | Flugleitfaden am Bildschirmrand (Start, Flug und Landung); auch der Knopf „Leitfaden“ |
 | `C` / `V` | Kamera wechseln / nach hinten schauen |
@@ -466,13 +492,25 @@ wann du sendest. Seine eigene Lautstärke findest du unter *Einstellungen → To
 
 ### Wahrzeichen
 
-Rund 35 Wahrzeichen haben statt des Blocks aus OpenStreetMap ein eigenes 3D-Modell, gebaut nach Plänen und
-Fotos: darunter der Eiffelturm, die Tower Bridge, die Pyramiden von Gizeh, die Akropolis, die Alhambra, das
-Aquädukt und der Alcázar von Segovia, die Giralda, die Kathedrale von Toledo, der Mont-Saint-Michel, der
-Schiefe Turm von Pisa, die Freiheitsstatue, das Opernhaus von Sydney, der Tokyo Tower, die
-Basilius-Kathedrale, der Cristo Redentor, die Moai von Rapa Nui und die Windmühlen von Campo de Criptana. Und
+Rund 70 Wahrzeichen und Gebäude haben statt des Blocks aus OpenStreetMap ein eigenes 3D-Modell, gebaut nach Plänen, Fotos
+und Lasermessungen: darunter der Eiffelturm, die Tower Bridge, die Pyramiden von Gizeh, die Akropolis, die Alhambra, das
+Aquädukt und der Alcázar von Segovia, der Mont-Saint-Michel, der Schiefe Turm von Pisa, die Freiheitsstatue, das Opernhaus
+von Sydney, die Basilius-Kathedrale, der Cristo Redentor und die Moai von Rapa Nui. In Spanien sind es
+28 Kathedralen (Burgos, León, Santiago, Sevilla, Toledo, El Pilar, die Mezquita von Córdoba …), die Türme der Castellana und
+der Plaza de Castilla, das Bernabéu-Stadion sowie der Alcázar und die Stadtmauern von Toledo. Und
 auf der ganzen Welt werden Kirchen, Kathedralen, Moscheen und Burgen aus Stein und ohne Fenster gebaut, nicht
 als Wohnblocks.
+
+Ebenfalls weltweit sind Bürohochhäuser aus Glas und spiegeln den Himmel, Stadien haben ihre Tribünen, und es gibt
+Stadtmauern (zum Beispiel Ávila) und Wassertürme.
+
+### Flughäfen
+
+Flughäfen auf der ganzen Welt haben ihre verglasten Terminals, Fluggastbrücken, Kontrolltürme und auf ihren Positionen
+geparkte Verkehrsflugzeuge, nach OpenStreetMap; nachts gehen die Vorfeldscheinwerfer an. Und 29 der berühmtesten haben ein
+eigenes Modell: Madrid-Barajas (T4 und T4S), Barcelona, Bilbao, Sevilla, Palma, Heathrow, Paris-CDG, München, Frankfurt,
+Amsterdam, Istanbul, Dubai, Doha, Peking, Hongkong, Singapur, Tokio, Osaka, Seoul, Sydney, New York, Denver, Washington, Los
+Angeles, Atlanta, Chicago, Toronto und Mexiko-Stadt.
 
 ### Wasser
 
@@ -552,7 +590,8 @@ fest, wie viel los ist; in Räumen mit Freunden und bei Übungen der Flugschule 
 <summary><b>So bekommst du den Google-Schlüssel</b></summary>
 
 1. Geh auf <https://console.cloud.google.com/> und erstell ein Projekt.
-2. Aktivier die Abrechnung (es gibt ein großzügiges kostenloses Monatskontingent).
+2. Aktivier die Abrechnung (es gibt ein großzügiges kostenloses Monatskontingent). Mit einer Rechnungsadresse im
+   Europäischen Wirtschaftsraum (auch Deutschland) stellt Google diese Szenerie möglicherweise nicht bereit.
 3. *APIs und Dienste → Bibliothek* → aktivier die **Map Tiles API**.
 4. *Anmeldedaten → Anmeldedaten erstellen → API-Schlüssel*.
 5. Füg ihn im Menü des Spiels ein. Er wird nur auf deinem Computer gespeichert.
@@ -602,7 +641,7 @@ wenn es dir gefällt, [spendier mir einen Kaffee auf Ko-fi](https://ko-fi.com/ma
   Fotos von Wikimedia Commons und aus der Presse (defensa.com, fly-news.es).
 - Schwimmer von Cavalon und MT-03: Fotos des Cavalon Amphib C-FGYE und des MTOamphib von AutoGyro sowie die
   schwedische Ergänzung zum Flughandbuch des MTOsport mit Schwimmern.
-- MT-03, Calidus, Cavalon, ELA 07 Cougar und Scorpion, ELA 10, ELA Gyro Tractor, J-RO, Niki Lightning, Sport Copter
+- MT-03, Calidus, Cavalon, ELA 07 Cougar und Scorpion, ELA 10 Eclipse, EVO und REVO, ELA Gyro Tractor, J-RO, Niki Lightning, Sport Copter
   Lightning, Wallis WA-116 und Carter PAV:
   nachgezeichnet auf Fotos von [Wikimedia Commons](https://commons.wikimedia.org) und der Hersteller, nach den
   Flughandbüchern von AutoGyro und DTA, den Datenblättern der britischen CAA und, beim Carter PAV, dem Paper

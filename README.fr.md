@@ -33,13 +33,13 @@ pourquoi un autogire ne se pilote ni comme un avion ni comme un hélicoptère.
   autorotation, il faut le pré-lancer pour décoller, ses tours dépendent de la charge, et il vous prévient
   du battement des pales et du facteur de charge faible (low-g). Les performances ont été vérifiées avec
   les données réelles de chaque appareil.
-- **21 autogires différents.** Des appareils d'école, des cabines fermées, des monoplaces à structure
+- **23 autogires différents.** Des appareils d'école, des cabines fermées, des monoplaces à structure
   ouverte, trois de Juan de la Cierva (le C.6bis de 1925, le C.19 Mk IV de 1932 et le C.30A de 1934),
   l'autogire ambulance BellComm C-44 MEDEVAC, l'hydro-autogire Wilford XOZ-1 de l'US Navy (1936), le
-  Wallis WA-116, un épandeur agricole qui pulvérise pour de vrai (touche U), le combiné Carter PAV et deux
+  Wallis WA-116, un épandeur agricole qui pulvérise pour de vrai (touche U), l'Eclipse REVO qui décolle d'un bond (touche J), le combiné Carter PAV et deux
   appareils futuristes inventés, dont un furtif, chacun avec son moteur, son rotor et sa physique. Le
   Cavalon et le MT-03 peuvent recevoir les flotteurs amphibies du constructeur pour décoller des lacs et de
-  la mer et s'y poser. Onze ont leur véritable tableau de bord et leurs commandes bougent dans le cockpit,
+  la mer et s'y poser. Treize ont leur véritable tableau de bord et leurs commandes bougent dans le cockpit,
   et ceux qui ont des couleurs d'usine peuvent être peints à ces couleurs.
 - **Le monde réel.** Partout en Espagne, vous survolez les orthophotos PNOA et le modèle de terrain à 5 m
   de l'IGN espagnol, avec les bâtiments d'OpenStreetMap et du cadastre espagnol (Catastro) avec leurs
@@ -78,11 +78,15 @@ pourquoi un autogire ne se pilote ni comme un avion ni comme un hélicoptère.
   Médulas, Gaztelugatxe, le Teide, Es Vedrà, Ceuta et Melilla…), et dans le monde le Cervin, le
   Mont-Saint-Michel, la tour Eiffel, le Vatican, la côte amalfitaine, les fjords norvégiens, les
   pyramides de Gizeh, le Taj Mahal, le mont Fuji, la Cité interdite, la baie d'Ha Long, New York, Las
-  Vegas, le Grand Canyon, le Machu Picchu, Iguazú, la Patagonie, Bora-Bora… Environ 35 sites ont leur
-  propre modèle 3D : l'Alhambra, Gizeh, l'Acropole, la statue de la Liberté, l'opéra de Sydney, le Christ
+  Vegas, le Grand Canyon, le Machu Picchu, Iguazú, la Patagonie, Bora-Bora… Environ 70 sites
+  et bâtiments ont leur propre modèle 3D : 28 cathédrales espagnoles, les tours de la Castellana, l'Alhambra, Gizeh, l'Acropole, la statue de la Liberté, l'opéra de Sydney, le Christ
   Rédempteur…
+- **Des aéroports vivants.** Partout dans le monde, des terminaux vitrés avec leurs passerelles, des tours de contrôle et
+  des avions de ligne stationnés. 29 des plus célèbres ont leur propre modèle : le T4 de Barajas, Heathrow, CDG,
+  Dubaï, Denver, Changi, Pékin…
 - **Entre amis.** Créez un salon, partagez le code et volez ensemble, jusqu'à 8 pilotes, avec chat et radio vocale.
 - **Des accidents réalistes.** Si vous vous écrasez, l'appareil se disloque pièce par pièce selon les impacts.
+  Et si vous tirez trop de g ou volez trop vite, il se brise en vol (désactivable dans les options de l'appareil).
 - **Replay du vol.** Appuyez sur `F4` (ou « Voir le replay » après un accident) pour revoir les 20 dernières
   minutes depuis n'importe quelle caméra, au ralenti ou en accéléré, avec les instruments, la poussière, le
   feu et chaque morceau de l'épave. La caméra « Depuis le sol » vous place au bord de la piste pour regarder
@@ -117,8 +121,16 @@ pourquoi un autogire ne se pilote ni comme un avion ni comme un hélicoptère.
     <td width="50%"><img src="docs/img/puente.jpg" alt="AutoGyro MT-03 en approche du pont de Rande" /></td>
   </tr>
   <tr>
-    <td align="center"><sub>Madrid avec ses bâtiments et ses toits en 3D</sub></td>
+    <td align="center"><sub>Madrid : la Plaza de Castilla et les tours de la Castellana</sub></td>
     <td align="center"><sub>Le pont de Rande sur la ria de Vigo, avec le soleil sur l'eau</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/img/catedral.jpg" alt="Cathédrale de Burgos" /></td>
+    <td width="50%"><img src="docs/img/aeropuerto.jpg" alt="Au-dessus du T4 de Barajas" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>La cathédrale de Burgos, l'une des 28 d'Espagne à avoir leur propre modèle</sub></td>
+    <td align="center"><sub>Le T4 de Barajas, avec ses passerelles et ses avions</sub></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/img/trafico.jpg" alt="Circulation sur le Paseo de la Castellana" /></td>
@@ -205,7 +217,7 @@ pourquoi un autogire ne se pilote ni comme un avion ni comme un hélicoptère.
   </tr>
   <tr>
     <td><b>DTA J-RO</b> · tandem fermé français en carbone, avec portes papillon et trois dérives.</td>
-    <td><b>ELA 10 Eclipse</b> · cabine fermée effilée, la plus rapide, Rotax 914 turbo.</td>
+    <td><b>ELA 10 Eclipse</b> · cabine fermée effilée, rapide et confortable, Rotax 914 turbo.</td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/img/carterpav.jpg" alt="Carter PAV" /></td>
@@ -217,10 +229,18 @@ pourquoi un autogire ne se pilote ni comme un avion ni comme un hélicoptère.
   </tr>
   <tr>
     <td width="50%"><img src="docs/img/tractor.jpg" alt="ELA Gyro Tractor" /></td>
-    <td width="50%"><img src="docs/img/vencejo.jpg" alt="Vencejo X1" /></td>
+    <td width="50%"><img src="docs/img/ela10evo.jpg" alt="ELA 10 Eclipse EVO" /></td>
   </tr>
   <tr>
     <td><b>ELA Gyro Tractor</b> · l'épandeur agricole d'ELA : trémie de 200 l et rampes de 8,25 m. Appuyez sur <kbd>U</kbd> pour pulvériser des bandes de 15 m ; il s'allège au fur et à mesure.</td>
+    <td><b>ELA 10 Eclipse EVO</b> · l'Eclipse rapide : rotor « High-Speed », 180 km/h en croisière et planche de bord Dynon SkyView. Au choix, Rotax 915 iS ou 916 iS.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/img/ela10revo.jpg" alt="ELA Eclipse REVO" /></td>
+    <td width="50%"><img src="docs/img/vencejo.jpg" alt="Vencejo X1" /></td>
+  </tr>
+  <tr>
+    <td><b>ELA Eclipse REVO</b> · décolle d'un bond en moins de 10 m : <kbd>J</kbd> lance le rotor à 500 tr/min et, à la pression suivante, rotor et hélice prennent leur pas en même temps. Rotax 916 iS de 160 ch.</td>
     <td><b>Vencejo X1</b> · un appareil futuriste inventé pour le jeu : verrière d'une seule pièce, rotor tripale et soufflante carénée.</td>
   </tr>
   <tr>
@@ -236,8 +256,13 @@ pourquoi un autogire ne se pilote ni comme un avion ni comme un hélicoptère.
 Tous sauf les monoplaces (Sport Copter, Gyro Tractor, WA-116 et Cierva C.6bis) peuvent voler en solo ou avec un passager, et chacun a ses propres masses, son moteur, son rotor
 et son empennage : ils ne volent pas de la même façon.
 
+**Moteur.** Quand le constructeur propose plusieurs moteurs, vous choisissez aussi, dans les options de l'appareil : du
+Rotax 912 au 916 iS sur le Calidus, et plusieurs sur le Cavalon, le MT-03, l'ELA 07 Cougar, le J-RO, le Niki et
+l'Eclipse EVO. Chacun change la puissance, la masse, la consommation et le comportement en vol. C'est aussi là que vous
+mettez votre nom et votre immatriculation, peinte sur les autogires modernes et utilisée pour vous appeler à la radio.
+
 **Couleurs.** Les types dont le constructeur publie les couleurs peuvent être peints à ces couleurs depuis le menu : les treize
-d'ELA pour le Cougar et le Scorpion et huit pour l'Eclipse (brillantes, métallisées et mates), le blanc, le rouge et le jaune
+d'ELA pour le Cougar, le Scorpion, l'EVO et le REVO et huit pour l'Eclipse (brillantes, métallisées et mates), le blanc, le rouge et le jaune
 de série d'AutoGyro pour le Calidus et le Cavalon, les cinq du MT-03 de 2007 et celles du DTA J-RO.
 Vos amis vous voient à vos couleurs. Les appareils historiques portent leur livrée de musée.
 
@@ -370,6 +395,7 @@ Pour atterrir : approchez à 80–90 km/h et, à environ 6–8 m du sol, tirez 
 | `F2` | Panne moteur d'exercice (l'instructeur réduit les gaz) ou, avec les pannes réelles, une panne |
 | `L` | Feux |
 | `U` | Épandage (Gyro Tractor) |
+| `J` | Décollage INSTO (Eclipse REVO) : une pression à pleins gaz lance le rotor, une autre fait sauter ; ou maintenir et relâcher |
 | `T` | Train d'atterrissage : celui des flotteurs amphibies et le train escamotable du Sigilo |
 | `G` | Guide de pilotage latéral (décollage, vol et atterrissage) ; aussi le bouton « Guide » |
 | `C` / `V` | Changer de caméra / regarder derrière |
@@ -466,13 +492,25 @@ vous émettez. Son volume se règle à part dans *Réglages → Son*.
 
 ### Sites célèbres
 
-Environ 35 sites ont leur propre modèle 3D, construit d'après des plans et des photos, au lieu du bloc
-d'OpenStreetMap : parmi eux la tour Eiffel, Tower Bridge, les pyramides de Gizeh, l'Acropole, l'Alhambra,
-l'aqueduc et l'Alcázar de Ségovie, la Giralda, la cathédrale de Tolède, le Mont-Saint-Michel, la tour de
-Pise, la statue de la Liberté, l'opéra de Sydney, la tour de Tokyo, la cathédrale Saint-Basile, le Christ
-Rédempteur, les moaïs de Rapa Nui et les moulins de Campo de Criptana. Et partout dans le monde, les églises,
+Environ 70 sites et bâtiments ont leur propre modèle 3D, construit d'après des plans, des photos et des mesures laser, au
+lieu du bloc d'OpenStreetMap : parmi eux la tour Eiffel, Tower Bridge, les pyramides de Gizeh, l'Acropole, l'Alhambra,
+l'aqueduc et l'Alcázar de Ségovie, le Mont-Saint-Michel, la tour de Pise, la statue de la Liberté, l'opéra de Sydney, la
+cathédrale Saint-Basile, le Christ Rédempteur et les moaïs de Rapa Nui. L'Espagne compte 28 cathédrales
+(Burgos, León, Saint-Jacques, Séville, Tolède, le Pilar, la Mosquée de Cordoue…), les tours de la Castellana et de la
+Plaza de Castilla, le stade Bernabéu, ainsi que l'Alcázar et les remparts de Tolède. Et partout dans le monde, les églises,
 cathédrales, mosquées et châteaux sont construits en pierre et sans fenêtres, et non comme des immeubles
 d'habitation.
+
+Partout dans le monde aussi, les gratte-ciel de bureaux sont en verre et reflètent le ciel, les stades ont leurs
+gradins, et l'on trouve les remparts des villes (Ávila, par exemple) et les châteaux d'eau.
+
+### Aéroports
+
+Les aéroports du monde entier ont leurs terminaux vitrés, leurs passerelles d'embarquement, leurs tours de contrôle et des
+avions de ligne stationnés à leurs postes, d'après OpenStreetMap ; la nuit, les projecteurs de l'aire de trafic s'allument.
+Et 29 des plus célèbres ont leur propre modèle : Madrid-Barajas (T4 et T4S), Barcelone, Bilbao, Séville, Palma, Heathrow,
+Paris-CDG, Munich, Francfort, Amsterdam, Istanbul, Dubaï, Doha, Pékin, Hong Kong, Singapour, Tokyo, Osaka, Séoul, Sydney,
+New York, Denver, Washington, Los Angeles, Atlanta, Chicago, Toronto et Mexico.
 
 ### Eau
 
@@ -552,7 +590,8 @@ dans les salons entre amis et pendant les exercices de l'école de pilotage.
 <summary><b>Comment obtenir la clé Google</b></summary>
 
 1. Allez sur <https://console.cloud.google.com/> et créez un projet.
-2. Activez la facturation (il y a un quota mensuel gratuit généreux).
+2. Activez la facturation (il y a un quota mensuel gratuit généreux). Avec une adresse de facturation dans
+   l'Espace économique européen (France comprise), il se peut que Google ne fournisse pas ce décor.
 3. *API et services → Bibliothèque* → activez la **Map Tiles API**.
 4. *Identifiants → Créer des identifiants → Clé API*.
 5. Collez-la dans le menu du jeu. Elle n'est enregistrée que sur votre ordinateur.
@@ -602,7 +641,7 @@ si le jeu vous plaît, [offrez-moi un café sur Ko-fi](https://ko-fi.com/mario_c
   photos de Wikimedia Commons et de la presse (defensa.com, fly-news.es).
 - Flotteurs du Cavalon et du MT-03 : photos du Cavalon Amphib C-FGYE et du MTOamphib d'AutoGyro, et le
   supplément suédois au manuel de vol du MTOsport sur flotteurs.
-- MT-03, Calidus, Cavalon, ELA 07 Cougar et Scorpion, ELA 10, ELA Gyro Tractor, J-RO, Niki Lightning, Sport Copter
+- MT-03, Calidus, Cavalon, ELA 07 Cougar et Scorpion, ELA 10 Eclipse, EVO et REVO, ELA Gyro Tractor, J-RO, Niki Lightning, Sport Copter
   Lightning, Wallis WA-116 et Carter PAV :
   relevés sur des photos de [Wikimedia Commons](https://commons.wikimedia.org) et de leurs constructeurs, les
   manuels de vol d'AutoGyro et de DTA, les fiches de la CAA britannique et, pour le Carter PAV, l'article de

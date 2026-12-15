@@ -32,12 +32,12 @@ como um helicóptero.
 - **Física de autogiro, não um avião com uma hélice em cima.** O rotor gira livre em autorrotação,
   tens de o pré-rodar para descolar, as rpm dele dependem da carga e avisa-te do batimento das pás e
   da carga g baixa. As prestações foram verificadas com dados reais de cada aparelho.
-- **21 autogiros diferentes.** De instrução, de cabina fechada, monolugares de estrutura aberta, três
+- **23 autogiros diferentes.** De instrução, de cabina fechada, monolugares de estrutura aberta, três
   de Juan de la Cierva (o C.6bis de 1925, o C.19 Mk IV de 1932 e o C.30A de 1934), o autogiro
   ambulância BellComm C-44 MEDEVAC, o hidroautogiro Wilford XOZ-1 da Marinha dos EUA de 1936, o Wallis
-  WA-116, um de pulverização agrícola que pulveriza mesmo (tecla U), o composto Carter PAV e dois
+  WA-116, um de pulverização agrícola que pulveriza mesmo (tecla U), o Eclipse REVO que descola de um salto (tecla J), o composto Carter PAV e dois
   futuristas inventados, um deles furtivo, cada um com o seu motor, rotor e física. O Cavalon e o MT-03
-  podem levar os flutuadores anfíbios do fabricante para descolar e amarar em lagos e no mar. Onze têm
+  podem levar os flutuadores anfíbios do fabricante para descolar e amarar em lagos e no mar. Treze têm
   o seu painel de instrumentos real e os comandos mexem-se no cockpit, e os que têm cores de fábrica
   podem pintar-se com elas.
 - **O mundo real.** Em toda a Espanha sobrevoas as ortofotos PNOA e o modelo de terreno de 5 m do IGN,
@@ -74,11 +74,15 @@ como um helicóptero.
   Gaztelugatxe, o Teide, Es Vedrà, Ceuta e Melilla…) e, pelo mundo, o Matterhorn, o
   Mont-Saint-Michel, a Torre Eiffel, o Vaticano, a Costa Amalfitana, os fiordes noruegueses, as
   pirâmides de Gizé, o Taj Mahal, o monte Fuji, a Cidade Proibida, a baía de Ha Long, Nova Iorque, Las
-  Vegas, o Grand Canyon, Machu Picchu, Iguaçu, a Patagónia, Bora Bora… Cerca de 35 monumentos têm o seu
-  próprio modelo 3D: a Alhambra, Gizé, a Acrópole, a Estátua da Liberdade, a Ópera de Sydney, o Cristo
+  Vegas, o Grand Canyon, Machu Picchu, Iguaçu, a Patagónia, Bora Bora… Cerca de 70 monumentos
+  e edifícios têm o seu próprio modelo 3D: 28 catedrais espanholas, as torres da Castellana, a Alhambra, Gizé, a Acrópole, a Estátua da Liberdade, a Ópera de Sydney, o Cristo
   Redentor…
+- **Aeroportos com vida.** Em todo o mundo, terminais envidraçados com as suas mangas de embarque, torres de controlo
+  e aviões de linha estacionados. 29 dos mais famosos têm modelo próprio: o T4 de Barajas, Heathrow, CDG, Dubai,
+  Denver, Changi, Pequim…
 - **Com amigos.** Cria uma sala, partilha o código e voem juntos, até 8 pilotos, com chat e rádio de voz.
-- **Acidentes realistas.** Se te despenhas, o aparelho parte-se peça a peça conforme os impactos.
+- **Acidentes realistas.** Se te despenhas, o aparelho parte-se peça a peça conforme os impactos. E se
+  passares dos g ou da velocidade, parte-se no ar (podes desligar isto nas opções do aparelho).
 - **Repetição do voo.** Carrega em `F4` (ou em «Ver repetição» depois de um acidente) para voltar a ver
   os últimos 20 minutos a partir de qualquer câmara, em câmara lenta ou acelerado, com os instrumentos,
   o pó, o fogo e cada peça dos destroços. A câmara «Do chão» põe-te junto à pista para veres a tua
@@ -113,8 +117,16 @@ como um helicóptero.
     <td width="50%"><img src="docs/img/puente.jpg" alt="AutoGyro MT-03 a aproximar-se da ponte de Rande" /></td>
   </tr>
   <tr>
-    <td align="center"><sub>Madrid com os seus edifícios 3D e telhados</sub></td>
+    <td align="center"><sub>Madrid: a Plaza de Castilla e as torres da Castellana</sub></td>
     <td align="center"><sub>A ponte de Rande sobre a ria de Vigo, com o sol na água</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/img/catedral.jpg" alt="Catedral de Burgos" /></td>
+    <td width="50%"><img src="docs/img/aeropuerto.jpg" alt="Sobre o T4 de Barajas" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>A catedral de Burgos, uma das 28 espanholas com modelo próprio</sub></td>
+    <td align="center"><sub>O T4 de Barajas, com as suas mangas e os seus aviões</sub></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/img/trafico.jpg" alt="Trânsito no Paseo de la Castellana" /></td>
@@ -201,7 +213,7 @@ como um helicóptero.
   </tr>
   <tr>
     <td><b>DTA J-RO</b> · tandem fechado francês em carbono, com portas de asa de gaivota e três derivas.</td>
-    <td><b>ELA 10 Eclipse</b> · cabina fechada e elegante, o mais rápido, Rotax 914 turbo.</td>
+    <td><b>ELA 10 Eclipse</b> · cabina fechada e elegante, rápida e confortável, Rotax 914 turbo.</td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/img/carterpav.jpg" alt="Carter PAV" /></td>
@@ -213,10 +225,18 @@ como um helicóptero.
   </tr>
   <tr>
     <td width="50%"><img src="docs/img/tractor.jpg" alt="ELA Gyro Tractor" /></td>
-    <td width="50%"><img src="docs/img/vencejo.jpg" alt="Vencejo X1" /></td>
+    <td width="50%"><img src="docs/img/ela10evo.jpg" alt="ELA 10 Eclipse EVO" /></td>
   </tr>
   <tr>
     <td><b>ELA Gyro Tractor</b> · o pulverizador agrícola da ELA: depósito de 200 l e barras de 8,25 m. Carrega em <kbd>U</kbd> para pulverizar faixas de 15 m; vai ficando mais leve.</td>
+    <td><b>ELA 10 Eclipse EVO</b> · o Eclipse rápido: rotor «High-Speed», 180 km/h de cruzeiro e painel Dynon SkyView. À escolha, Rotax 915 iS ou 916 iS.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/img/ela10revo.jpg" alt="ELA Eclipse REVO" /></td>
+    <td width="50%"><img src="docs/img/vencejo.jpg" alt="Vencejo X1" /></td>
+  </tr>
+  <tr>
+    <td><b>ELA Eclipse REVO</b> · descola de um salto em menos de 10 m: com <kbd>J</kbd> lança o rotor até às 500 rpm e, ao carregar outra vez, rotor e hélice ganham passo ao mesmo tempo. Rotax 916 iS de 160 cv.</td>
     <td><b>Vencejo X1</b> · um futurista inventado para o jogo: cúpula inteiriça, rotor de três pás e hélice carenada.</td>
   </tr>
   <tr>
@@ -232,8 +252,13 @@ como um helicóptero.
 Todos, exceto os monolugares (Sport Copter, Gyro Tractor, WA-116 e Cierva C.6bis), podem voar-se sozinho ou com passageiro, e cada um tem os seus pesos, motor, rotor
 e cauda: não voam todos igual.
 
+**Motor.** Se o fabricante dá a escolher o motor, tu também escolhes, nas opções do aparelho: do Rotax 912 ao 916 iS no
+Calidus, e vários no Cavalon, no MT-03, no ELA 07 Cougar, no J-RO, no Niki e no Eclipse EVO. Cada um muda a potência,
+o peso, o consumo e a forma de voar. É também aí que pões o teu nome e a tua matrícula, que vai pintada nos autogiros
+modernos e é como te chamam pelo rádio.
+
 **Cores.** Os modelos cujo fabricante publica as suas cores podem pintar-se com elas no menu: as treze da
-ELA para o Cougar e o Scorpion e oito para o Eclipse (brilhantes, metalizadas e mate), o branco, vermelho e
+ELA para o Cougar, o Scorpion, o EVO e o REVO e oito para o Eclipse (brilhantes, metalizadas e mate), o branco, vermelho e
 amarelo de série da AutoGyro para o Calidus e o Cavalon, as cinco do MT-03 de 2007 e as do DTA J-RO. Os
 teus amigos veem-te com as tuas. Os históricos levam a pintura do museu.
 
@@ -363,6 +388,7 @@ Para aterrar: aproxima-te a 80–90 km/h e, a uns 6–8 m do chão, puxa o manch
 | `F2` | Falha de motor de treino (o instrutor fecha o acelerador) ou, com falhas reais, uma falha |
 | `L` | Luzes |
 | `U` | Pulverização agrícola (Gyro Tractor) |
+| `J` | Descolagem INSTO (Eclipse REVO): um toque a todo o gás lança o rotor e outro salta; ou manter e largar |
 | `T` | Trem de aterragem: o anfíbio (flutuadores anfíbios) e o retrátil do Sigilo |
 | `G` | Guia de pilotagem lateral (descolagem, voo e aterragem); também o botão «Guia» |
 | `C` / `V` | Mudar de câmara / olhar para trás |
@@ -461,12 +487,24 @@ caixa *TX* por cima dos instrumentos mostra quando estás a transmitir. Tem o se
 
 ### Monumentos
 
-Cerca de 35 monumentos têm o seu próprio modelo 3D, feito a partir de plantas e fotos, em vez do bloco do
-OpenStreetMap: entre eles a Torre Eiffel, a Tower Bridge, as pirâmides de Gizé, a Acrópole, a Alhambra, o
-aqueduto e o Alcázar de Segóvia, a Giralda, a catedral de Toledo, o Mont-Saint-Michel, a Torre Inclinada
-de Pisa, a Estátua da Liberdade, a Ópera de Sydney, a Torre de Tóquio, a catedral de São Basílio, o Cristo
-Redentor, os moai de Rapa Nui e os moinhos de Campo de Criptana. E em todo o mundo, igrejas, catedrais,
+Cerca de 70 monumentos e edifícios têm o seu próprio modelo 3D, feito a partir de plantas, fotos e medições laser, em
+vez do bloco do OpenStreetMap: entre eles a Torre Eiffel, a Tower Bridge, as pirâmides de Gizé, a Acrópole, a
+Alhambra, o aqueduto e o Alcázar de Segóvia, o Mont-Saint-Michel, a Torre Inclinada de Pisa, a Estátua da Liberdade, a
+Ópera de Sydney, a catedral de São Basílio, o Cristo Redentor e os moai de Rapa Nui. Em Espanha há 28
+catedrais (Burgos, Leão, Santiago, Sevilha, Toledo, o Pilar, a Mesquita de Córdova…), as torres da Castellana e da
+Plaza de Castilla, o Bernabéu e o Alcázar e as muralhas de Toledo. E em todo o mundo, igrejas, catedrais,
 mesquitas e castelos são construídos em pedra e sem janelas, não como prédios de habitação.
+
+Também em todo o mundo, os arranha-céus de escritórios são de vidro e refletem o céu, os estádios têm as suas bancadas,
+e há muralhas de cidades (Ávila, por exemplo) e depósitos de água elevados.
+
+### Aeroportos
+
+Os aeroportos de todo o mundo têm os seus terminais envidraçados, mangas de embarque, torres de controlo e aviões de
+linha estacionados nos seus lugares, segundo o OpenStreetMap; à noite acendem-se os projetores da placa. E 29 dos mais
+famosos têm modelo próprio: Madrid-Barajas (T4 e T4S), Barcelona, Bilbau, Sevilha, Palma, Heathrow, Paris-CDG, Munique,
+Frankfurt, Amesterdão, Istambul, Dubai, Doha, Pequim, Hong Kong, Singapura, Tóquio, Osaka, Seul, Sydney, Nova Iorque,
+Denver, Washington, Los Angeles, Atlanta, Chicago, Toronto e Cidade do México.
 
 ### Água
 
@@ -540,7 +578,8 @@ exercícios da escola de voo.
 <summary><b>Como obter a chave da Google</b></summary>
 
 1. Entra em <https://console.cloud.google.com/> e cria um projeto.
-2. Ativa a faturação (há uma quota mensal gratuita generosa).
+2. Ativa a faturação (há uma quota mensal gratuita generosa). Com uma morada de faturação no Espaço
+   Económico Europeu (Portugal incluído), é possível que a Google não forneça este cenário.
 3. *APIs e serviços → Biblioteca* → ativa a **Map Tiles API**.
 4. *Credenciais → Criar credenciais → Chave de API*.
 5. Cola-a no menu do jogo. Só fica guardada no teu computador.
@@ -590,7 +629,7 @@ se gostas, [paga-me um café no Ko-fi](https://ko-fi.com/mario_creativecode) ☕
   fotos da Wikimedia Commons e da imprensa (defensa.com, fly-news.es).
 - Flutuadores do Cavalon e do MT-03: fotos do Cavalon Amphib C-FGYE e do MTOamphib da AutoGyro, e o
   suplemento sueco do manual de voo do MTOsport com flutuadores.
-- MT-03, Calidus, Cavalon, ELA 07 Cougar e Scorpion, ELA 10, ELA Gyro Tractor, J-RO, Niki Lightning, Sport Copter
+- MT-03, Calidus, Cavalon, ELA 07 Cougar e Scorpion, ELA 10 Eclipse, EVO e REVO, ELA Gyro Tractor, J-RO, Niki Lightning, Sport Copter
   Lightning, Wallis WA-116 e Carter PAV:
   desenhados sobre fotos da [Wikimedia Commons](https://commons.wikimedia.org) e dos seus fabricantes, os
   manuais de voo da AutoGyro e da DTA, as fichas técnicas da CAA britânica e, para o Carter PAV, o artigo de
