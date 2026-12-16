@@ -87,6 +87,9 @@ einen Tragschrauber weder wie ein Flugzeug noch wie einen Hubschrauber fliegt.
 - **Echte Hindernisse.** Über eine Million Windräder, Masten, Schornsteine und Leuchttürme auf der ganzen
   Welt an ihrem Platz, dazu 28.000 Seilbahnen, Sessellifte und Schlepplifte in Betrieb. Nachts gehen ihre
   Warnlichter an, und die Leuchttürme blinken. Und du kannst mit allen zusammenstoßen.
+- **Pistenlichter und Heliports.** Beleuchtete Pisten auf der ganzen Welt schalten nachts und bei Nebel ihre
+  Lichter ein, mit PAPI für den richtigen Gleitweg. Und es gibt 71.000 Heliports, auch auf Dächern, auf
+  denen du landen oder deinen Flug beginnen kannst.
 - **Mit Freunden.** Erstell einen Raum, gib den Code weiter und fliegt zusammen, bis zu 8 Piloten, mit Chat und Sprechfunk.
 - **Realistische Abstürze.** Wenn du abstürzt, zerbricht das Luftfahrzeug Stück für Stück, je nach den Aufschlägen.
   Und bei zu viel g oder zu hoher Geschwindigkeit zerbricht es in der Luft (abschaltbar in den Optionen des Luftfahrzeugs).
@@ -134,6 +137,14 @@ einen Tragschrauber weder wie ein Flugzeug noch wie einen Hubschrauber fliegt.
   <tr>
     <td align="center"><sub>Der Flughafen von Madeira, die halbe Piste auf Pfeilern</sub></td>
     <td align="center"><sub>Zwischen den Windrädern von La Muela bei Saragossa</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/img/casarrubios.jpg" alt="ELA 07 über dem Flugplatz Casarrubios" /></td>
+    <td width="50%"><img src="docs/img/pista.jpg" alt="AutoGyro Cavalon im Anflug auf Frankfurt mit eingeschalteten Pistenlichtern" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Der Flugplatz Casarrubios bei Madrid, mit seinen Hangars und abgestellten Luftfahrzeugen</sub></td>
+    <td align="center"><sub>Die Pistenlichter von Frankfurt, in der Dämmerung und bei Dunst</sub></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/img/catedral.jpg" alt="Kathedrale von Burgos" /></td>
@@ -496,7 +507,9 @@ wann du sendest. Seine eigene Lautstärke findest du unter *Einstellungen → To
   Wohnsiedlungen und Dörfern. In Spanien werden sie aus dem Kataster (Catastro) ergänzt, mit ihrer echten
   Anzahl an Stockwerken; in Frankreich, der Schweiz, Luxemburg, den Niederlanden, Estland, Tschechien, Wien,
   Tokio und Hongkong aus den amtlichen Registern; und im Rest der Welt, auch in Deutschland, aus Umrissen
-  vom Satelliten. Wo niemand ein Gebäude vermessen hat, kommt seine Höhe aus Höhenkarten vom Satelliten.
+  vom Satelliten. In Belgien, Polen, der Slowakei, Slowenien, Malta und großen Teilen Deutschlands und
+  Italiens ist die Höhe die amtlich gemessene jedes Gebäudes: über 50 Millionen. Wo niemand ein Gebäude
+  vermessen hat, kommt seine Höhe aus Höhenkarten vom Satelliten.
   Sie laden sich von selbst um dich herum und voraus auf deinem Kurs herunter und bleiben auf deinem Computer.
   *Menü → Szenerie → Heruntergeladene Gebäude nach Ländern* zeigt, wie viel jedes Land belegt, mit einem
   Knopf zum Löschen. Das Baskenland und Navarra haben eigene Kataster: Dort kommen die fehlenden vom
@@ -528,6 +541,10 @@ von Courchevel und Megève, Innsbruck, Gibraltar, London City, Barra am Strand, 
 Dumont, Queenstown, Telluride, Catalina … In Spanien auch El Hierro, La Palma, Vigo, San Sebastián und La
 Seu d'Urgell.
 
+Auch die spanischen Flugplätze, auf denen wirklich mit Tragschraubern und Segelflugzeugen geflogen wird,
+haben ein eigenes Modell: Casarrubios, La Juliana, Ocaña, Fuentemilanos und La Cerdanya, mit ihren Hangars
+und mit abgestellten Kleinflugzeugen, Segelflugzeugen und Tragschraubern.
+
 ### Windräder, Masten und Leuchttürme
 
 Über 1.100.000 Windräder, Masten, Schornsteine, Kühltürme und Leuchttürme auf der ganzen Welt, aus
@@ -535,6 +552,18 @@ OpenStreetMap. Die Windräder drehen sich in den Wind, den du einstellst, und la
 langsamer; hohe Masten haben ihre Abspannseile, die man kaum sieht, bis man direkt davor ist. Nachts gehen
 die roten Warnlichter an, und jeder Leuchtturm blinkt in seiner Farbe und seinem Rhythmus. Wenn die Karte
 keine Höhe angibt, wird eine übliche verwendet.
+
+### Pistenlichter, PAPI und Heliports
+
+Rund 10.000 Pisten auf der ganzen Welt schalten nachts ihre Lichter ein, und auch tagsüber bei weniger als 5
+km Sicht: Rand, Schwelle und Ende und an großen Flughäfen auch Mittellinie, Aufsetzzone und Anflugreihen,
+mit Blitzen, die auf die Piste zulaufen. Über 15.000 Pistenenden haben ein PAPI: Zwei weiße und zwei rote
+Lichter heißen, du bist auf dem Gleitweg; alle rot, du bist zu tief. Wo die Karte nicht sagt, welche Lichter
+es gibt, werden die für so eine Piste üblichen gesetzt.
+
+Und es gibt rund 71.000 Heliports, am Boden, auf den Dächern von Krankenhäusern und Wolkenkratzern und über
+dem Wasser. Die wichtigsten stehen mit einem H auf der Karte im Menü und in der Suche, und du kannst von
+ihnen starten oder im Flug ankommen.
 
 ### Seilbahnen, Sessellifte und Schlepplifte
 
@@ -647,8 +676,8 @@ wenn es dir gefällt, [spendier mir einen Kaffee auf Ko-fi](https://ko-fi.com/ma
   Copernicus DEM. Google Photorealistic 3D Tiles © Google.
 - Gebäude in anderen Ländern: BD TOPO® © IGN France, © swisstopo, ACT Luxemburg, © 3DBAG, ETAK Estland,
   RÚIAN © ČÚZK, Stadt Wien, PLATEAU (Japan) und das Lands Department von Hongkong. Höhen: WSF3D © DLR und
-  GHS-BUILT-H © Europäische Union, JRC (CC BY 4.0). Bodenbedeckung und Waldtyp: © ESA WorldCover 2021 und
-  Copernicus Global Land Service (CC BY 4.0).
+  GHS-BUILT-H © Europäische Union, JRC (CC BY 4.0) · [EUBUCCO](https://eubucco.com) v0.2 (ODbL).
+  Bodenbedeckung und Waldtyp: © ESA WorldCover 2021 und Copernicus Global Land Service (CC BY 4.0).
 - Stromleitungen © OpenStreetMap-Mitwirkende (ODbL): in Spanien aus den [Geofabrik](https://download.geofabrik.de)-Extrakten;
   anderswo Kacheln von [Open Infrastructure Map](https://openinframap.org).
 - Gebäude, Dachformen, Wasser (Meere, Seen und Flüsse), Brücken sowie die Straßen, Gleise und Häfen

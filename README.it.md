@@ -87,6 +87,9 @@ né come un aeroplano né come un elicottero.
 - **Ostacoli veri.** Più di un milione di pale eoliche, antenne, ciminiere e fari di tutto il mondo al loro
   posto, e 28.000 funivie, seggiovie e skilift in movimento. Di notte si accendono le luci di segnalazione e
   i fari lampeggiano. E puoi sbattere contro tutti.
+- **Luci di pista ed eliporti.** Le piste illuminate di tutto il mondo si accendono di notte e con la
+  nebbia, con il loro PAPI per scendere lungo il sentiero. E ci sono 71.000 eliporti, anche sui tetti, dove
+  puoi posarti o iniziare il volo.
 - **Con gli amici.** Crea una stanza, condividi il codice e volate insieme, fino a 8 piloti, con chat e radio vocale.
 - **Incidenti realistici.** Se ti schianti, il velivolo si rompe pezzo per pezzo a seconda degli urti. E se
   esageri con i g o con la velocità, si rompe in volo (si può disattivare nelle opzioni del velivolo).
@@ -134,6 +137,14 @@ né come un aeroplano né come un elicottero.
   <tr>
     <td align="center"><sub>L'aeroporto di Madeira, con mezza pista su pilastri</sub></td>
     <td align="center"><sub>Tra le pale eoliche di La Muela, vicino a Saragozza</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/img/casarrubios.jpg" alt="ELA 07 sull'aerodromo di Casarrubios" /></td>
+    <td width="50%"><img src="docs/img/pista.jpg" alt="AutoGyro Cavalon in arrivo a Francoforte con le luci di pista accese" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>L'aerodromo di Casarrubios, vicino a Madrid, con i suoi hangar e i velivoli parcheggiati</sub></td>
+    <td align="center"><sub>Le luci di pista di Francoforte, all'imbrunire e con foschia</sub></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/img/catedral.jpg" alt="Cattedrale di Burgos" /></td>
@@ -492,8 +503,10 @@ e un riquadro *TX* sopra gli strumenti indica quando stai trasmettendo. Ha un su
 - **Edifici che mancano sulla mappa**: molte case non sono in OpenStreetMap, soprattutto nelle lottizzazioni
   e nei paesi. In Spagna si completano con il Catasto (Catastro), con il loro numero reale di piani; in
   Francia, Svizzera, Lussemburgo, Paesi Bassi, Estonia, Cechia, Vienna, Tokyo e Hong Kong, con i loro
-  registri ufficiali; e nel resto del mondo, Italia compresa, con le sagome viste dal satellite. Dove
-  nessuno ha misurato un edificio, la sua altezza viene da mappe delle altezze satellitari.
+  registri ufficiali; e nel resto del mondo, Italia compresa, con le sagome viste dal satellite. In Belgio,
+  Polonia, Slovacchia, Slovenia, Malta e buona parte di Germania e Italia, l'altezza è la misura ufficiale
+  di ogni edificio: più di 50 milioni. Dove nessuno ha misurato un edificio, la sua altezza viene da mappe
+  delle altezze satellitari.
   Si scaricano da soli intorno a te e davanti a te lungo la prua, e restano sul tuo computer. *Menu → Scenario
   → Edifici scaricati, per paese* mostra quanto occupa ogni paese, con un pulsante per eliminarlo. I Paesi
   Baschi e la Navarra hanno catasti propri: lì quelli mancanti vengono dal satellite.
@@ -523,6 +536,10 @@ Courchevel e Megève, Innsbruck, Gibilterra, London City, Barra sulla spiaggia, 
 Dumont, Queenstown, Telluride, Catalina… In Spagna, anche El Hierro, La Palma, Vigo, San Sebastián e La Seu
 d'Urgell.
 
+Hanno un loro modello anche gli aerodromi spagnoli dove si vola davvero in autogiro e in aliante:
+Casarrubios, La Juliana, Ocaña, Fuentemilanos e La Cerdanya, con i loro hangar e con aerei leggeri, alianti
+e autogiri parcheggiati.
+
 ### Pale eoliche, antenne e fari
 
 Più di 1.100.000 pale eoliche, antenne, ciminiere, torri di raffreddamento e fari di tutto il mondo, presi
@@ -530,6 +547,17 @@ da OpenStreetMap. Le pale eoliche si orientano al vento che imposti e girano pi�
 antenne alte hanno i loro tiranti, che quasi non si vedono finché non ci sei sopra. Di notte si accendono le
 luci rosse e ogni faro lampeggia con il suo colore e il suo ritmo. Quando la mappa non riporta l'altezza, se
 ne usa una tipica.
+
+### Luci di pista, PAPI ed eliporti
+
+Circa 10.000 piste di tutto il mondo accendono le luci di notte, e anche di giorno con meno di 5 km di
+visibilità: bordo, soglia e fine e, nei grandi aeroporti, l'asse, la zona di contatto e le file di
+avvicinamento, con i lampi che corrono verso la pista. Più di 15.000 testate hanno il PAPI: due luci bianche
+e due rosse, sei sul sentiero; tutte rosse, sei basso. Dove la mappa non dice quali luci ci sono, si mettono
+quelle abituali per una pista così.
+
+E ci sono circa 71.000 eliporti, a terra, sui tetti di ospedali e grattacieli e sull'acqua. I principali
+compaiono nella mappa del menu con una H e nella ricerca, e puoi decollare da lì o arrivarci in volo.
 
 ### Funivie, seggiovie e skilift
 
@@ -639,8 +667,8 @@ se ti piace, [offrimi un caffè su Ko-fi](https://ko-fi.com/mario_creativecode) 
   ogni paese, e Copernicus DEM. Google Photorealistic 3D Tiles © Google.
 - Edifici di altri paesi: BD TOPO® © IGN France, © swisstopo, ACT Lussemburgo, © 3DBAG, ETAK Estonia, RÚIAN
   © ČÚZK, Stadt Wien, PLATEAU (Giappone) e Lands Department di Hong Kong. Altezze: WSF3D © DLR e GHS-BUILT-H
-  © Unione europea, JRC (CC BY 4.0). Tipo di suolo e di bosco: © ESA WorldCover 2021 e Copernicus Global
-  Land Service (CC BY 4.0).
+  © Unione europea, JRC (CC BY 4.0) · [EUBUCCO](https://eubucco.com) v0.2 (ODbL). Tipo di suolo e di bosco:
+  © ESA WorldCover 2021 e Copernicus Global Land Service (CC BY 4.0).
 - Linee elettriche © contributori di OpenStreetMap (ODbL): in Spagna, dagli estratti di
   [Geofabrik](https://download.geofabrik.de); altrove, tile di [Open Infrastructure Map](https://openinframap.org).
 - Edifici, forme dei tetti, acqua (mari, laghi e fiumi), ponti e le strade, i binari e i porti

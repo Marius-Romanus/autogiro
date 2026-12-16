@@ -89,6 +89,9 @@ pourquoi un autogire ne se pilote ni comme un avion ni comme un hélicoptère.
 - **De vrais obstacles.** Plus d'un million d'éoliennes, d'antennes, de cheminées et de phares du monde
   entier à leur place, et 28 000 téléphériques, télésièges et téléskis en marche. La nuit, leurs feux
   s'allument et les phares lancent leurs éclats. Et vous pouvez tous les percuter.
+- **Feux de piste et héliports.** Les pistes éclairées du monde entier s'allument la nuit et par brouillard,
+  avec leur PAPI pour descendre sur le plan. Et il y a 71 000 héliports, même sur les toits, où vous pouvez
+  vous poser ou commencer le vol.
 - **Entre amis.** Créez un salon, partagez le code et volez ensemble, jusqu'à 8 pilotes, avec chat et radio vocale.
 - **Des accidents réalistes.** Si vous vous écrasez, l'appareil se disloque pièce par pièce selon les impacts.
   Et si vous tirez trop de g ou volez trop vite, il se brise en vol (désactivable dans les options de l'appareil).
@@ -136,6 +139,14 @@ pourquoi un autogire ne se pilote ni comme un avion ni comme un hélicoptère.
   <tr>
     <td align="center"><sub>L'aéroport de Madère, la moitié de sa piste sur piliers</sub></td>
     <td align="center"><sub>Parmi les éoliennes de La Muela, près de Saragosse</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/img/casarrubios.jpg" alt="ELA 07 au-dessus de l'aérodrome de Casarrubios" /></td>
+    <td width="50%"><img src="docs/img/pista.jpg" alt="AutoGyro Cavalon arrivant à Francfort, feux de piste allumés" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>L'aérodrome de Casarrubios, près de Madrid, avec ses hangars et ses appareils stationnés</sub></td>
+    <td align="center"><sub>Les feux de piste de Francfort, au crépuscule et dans la brume</sub></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/img/catedral.jpg" alt="Cathédrale de Burgos" /></td>
@@ -496,8 +507,9 @@ vous émettez. Son volume se règle à part dans *Réglages → Son*.
   lotissements et les villages. En Espagne, le cadastre (Catastro) les complète, avec leur vrai nombre
   d'étages ; en France (BD TOPO de l'IGN), en Suisse, au Luxembourg, aux Pays-Bas, en Estonie, en Tchéquie,
   à Vienne, à Tokyo et à Hong Kong, ce sont leurs registres officiels ; et dans le reste du monde, les
-  emprises vues par satellite. Là où personne n'a mesuré un bâtiment, sa hauteur vient de cartes de hauteurs
-  par satellite.
+  emprises vues par satellite. En Belgique, en Pologne, en Slovaquie, en Slovénie, à Malte et dans une bonne
+  partie de l'Allemagne et de l'Italie, la hauteur est la mesure officielle de chaque bâtiment : plus de 50
+  millions. Là où personne n'a mesuré un bâtiment, sa hauteur vient de cartes de hauteurs par satellite.
   Ils se téléchargent tout seuls autour de vous et devant vous dans votre cap, et restent sur votre
   ordinateur. *Menu → Décor → Bâtiments téléchargés, par pays* montre la place que prend chaque pays, avec
   un bouton pour le supprimer. Le Pays basque espagnol et la Navarre ont leurs propres cadastres : là, ceux
@@ -529,6 +541,10 @@ Saint-Barthélemy, les altiports de Courchevel et de Megève, Innsbruck, Gibralt
 plage, Vágar, le Svalbard, Santos Dumont, Queenstown, Telluride, Catalina… En Espagne, aussi El Hierro, La
 Palma, Vigo, Saint-Sébastien et La Seu d'Urgell.
 
+Les aérodromes espagnols où l'on vole vraiment en autogire et en planeur ont aussi leur propre modèle :
+Casarrubios, La Juliana, Ocaña, Fuentemilanos et La Cerdanya, avec leurs hangars et des avions légers, des
+planeurs et des autogires stationnés.
+
 ### Éoliennes, antennes et phares
 
 Plus de 1 100 000 éoliennes, antennes, cheminées, tours de refroidissement et phares du monde entier, tirés
@@ -536,6 +552,18 @@ d'OpenStreetMap. Les éoliennes s'orientent face au vent que vous réglez et tou
 lui ; les grandes antennes ont leurs haubans, presque invisibles jusqu'à ce que vous soyez dessus. La nuit,
 les feux rouges s'allument et chaque phare lance ses éclats avec sa couleur et son rythme. Quand la carte ne
 donne pas la hauteur, on en met une courante.
+
+### Feux de piste, PAPI et héliports
+
+Environ 10 000 pistes du monde entier allument leurs feux la nuit, et aussi de jour quand la visibilité
+passe sous 5 km : bord, seuil et extrémité et, sur les grands aéroports, l'axe, la zone de toucher et les
+rampes d'approche, avec leurs éclats qui courent vers la piste. Plus de 15 000 seuils ont un PAPI : deux
+feux blancs et deux rouges, vous êtes sur le plan ; tous rouges, vous êtes bas. Là où la carte ne dit pas
+quels feux il y a, on met ceux d'une piste de ce type.
+
+Et il y a environ 71 000 héliports, au sol, sur les toits d'hôpitaux et de gratte-ciel et sur l'eau. Les
+principaux apparaissent sur la carte du menu avec un H et dans la recherche, et vous pouvez en décoller ou y
+arriver en vol.
 
 ### Téléphériques, télésièges et téléskis
 
@@ -647,8 +675,8 @@ si le jeu vous plaît, [offrez-moi un café sur Ko-fi](https://ko-fi.com/mario_c
   modèles ouverts de chaque pays, et Copernicus DEM. Google Photorealistic 3D Tiles © Google.
 - Bâtiments d'autres pays : BD TOPO® © IGN France, © swisstopo, ACT Luxembourg, © 3DBAG, ETAK Estonie, RÚIAN
   © ČÚZK, Stadt Wien, PLATEAU (Japon) et Lands Department de Hong Kong. Hauteurs : WSF3D © DLR et
-  GHS-BUILT-H © Union européenne, JRC (CC BY 4.0). Nature du sol et type de forêt : © ESA WorldCover 2021 et
-  Copernicus Global Land Service (CC BY 4.0).
+  GHS-BUILT-H © Union européenne, JRC (CC BY 4.0) · [EUBUCCO](https://eubucco.com) v0.2 (ODbL). Nature du
+  sol et type de forêt : © ESA WorldCover 2021 et Copernicus Global Land Service (CC BY 4.0).
 - Lignes électriques © contributeurs d'OpenStreetMap (ODbL) : en Espagne, à partir des extraits de [Geofabrik](https://download.geofabrik.de) ;
   ailleurs, tuiles d'[Open Infrastructure Map](https://openinframap.org).
 - Bâtiments, formes de toits, eau (mers, lacs et rivières), ponts, ainsi que les rues, voies ferrées et ports

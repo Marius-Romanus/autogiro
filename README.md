@@ -87,6 +87,9 @@ autogiro no se pilota como un avión ni como un helicóptero.
 - **Obstáculos de verdad.** Más de un millón de aerogeneradores, antenas, chimeneas y faros de todo el mundo
   en su sitio, y 28.000 teleféricos, telesillas y telesquís en marcha. De noche se encienden sus balizas y
   los faros dan sus destellos. Y te puedes dar con todos.
+- **Luces de pista y helipuertos.** Las pistas iluminadas de todo el mundo se encienden de noche y con
+  niebla, con su PAPI para bajar por la senda. Y hay 71.000 helipuertos, también en azoteas, en los que
+  puedes posarte o empezar el vuelo.
 - **Con amigos.** Crea una sala, pasa el código y volad juntos hasta 8 pilotos, con chat y radio de voz.
 - **Accidentes realistas.** Si te la pegas, el aparato se rompe por piezas según los golpes. Y si te
   pasas de g o de velocidad, se rompe en el aire (se puede quitar en las opciones del aparato).
@@ -132,6 +135,14 @@ autogiro no se pilota como un avión ni como un helicóptero.
   <tr>
     <td align="center"><sub>El aeropuerto de Madeira, con media pista sobre pilares</sub></td>
     <td align="center"><sub>Entre los aerogeneradores de La Muela, en Zaragoza</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/img/casarrubios.jpg" alt="ELA 07 sobre el aeródromo de Casarrubios" /></td>
+    <td width="50%"><img src="docs/img/pista.jpg" alt="AutoGyro Cavalon llegando a Fráncfort con las luces de pista encendidas" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Casarrubios, con sus hangares y sus aparatos aparcados</sub></td>
+    <td align="center"><sub>Las luces de pista de Fráncfort, al anochecer y con bruma</sub></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/img/catedral.jpg" alt="Catedral de Burgos" /></td>
@@ -486,8 +497,9 @@ y una montaña en medio corta la comunicación. Arriba ves quién habla y abajo,
 - **Edificios que faltan en el mapa**: muchas casas no están en OpenStreetMap, sobre todo en urbanizaciones
   y pueblos. En España se completan con el Catastro, con su número real de plantas; en Francia, Suiza,
   Luxemburgo, Países Bajos, Estonia, Chequia, Viena, Tokio y Hong Kong, con sus registros oficiales; y en el
-  resto del mundo, con las huellas vistas por satélite. Donde nadie ha medido un edificio, su altura sale de
-  mapas de alturas por satélite.
+  resto del mundo, con las huellas vistas por satélite. En Bélgica, Polonia, Eslovaquia, Eslovenia, Malta y
+  buena parte de Alemania e Italia, la altura es la medida oficial de cada edificio: más de 50 millones.
+  Donde nadie ha medido un edificio, su altura sale de mapas de alturas por satélite.
   Se descargan solos a tu alrededor y por delante según tu rumbo, y quedan guardados en tu ordenador. *Menú →
   Escenario → Edificios descargados, por países* muestra lo que ocupa cada país, con un botón para borrarlo.
   El País Vasco y Navarra tienen catastros propios: allí los que faltan salen del satélite.
@@ -517,6 +529,10 @@ Courchevel y Megève, Innsbruck, Gibraltar, London City, Barra en la playa, Vág
 Queenstown, Telluride, Catalina… En España, también El Hierro, La Palma, Vigo, San Sebastián y La Seu
 d'Urgell.
 
+También tienen su modelo los aeródromos donde se vuela de verdad en autogiro y en velero: Casarrubios, La
+Juliana, Ocaña, Fuentemilanos y La Cerdanya, con sus hangares y con avionetas, veleros y autogiros
+aparcados.
+
 ### Aerogeneradores, antenas y faros
 
 Más de 1.100.000 aerogeneradores, antenas, chimeneas, torres de refrigeración y faros de todo el mundo,
@@ -524,6 +540,18 @@ sacados de OpenStreetMap. Los aerogeneradores se encaran al viento que pongas y 
 las antenas altas llevan sus vientos (los cables que las sujetan), que casi no se ven hasta que los tienes
 encima. De noche se encienden las balizas rojas y cada faro da sus destellos con su color y su ritmo. Cuando
 el mapa no trae la altura, se pone una corriente.
+
+### Luces de pista, PAPI y helipuertos
+
+Unas 10.000 pistas de todo el mundo encienden sus luces de noche, y también de día si hay menos de 5 km de
+visibilidad: borde, umbral y final, y en los aeropuertos grandes el eje, la zona de toma y las filas de
+aproximación, con sus destellos corriendo hacia la pista. Más de 15.000 cabeceras tienen PAPI: dos luces
+blancas y dos rojas es que vas en la senda; todas rojas, que vas bajo. Donde el mapa no dice qué luces hay,
+se ponen las habituales en una pista así.
+
+Y hay unos 71.000 helipuertos, en el suelo, en azoteas de hospitales y rascacielos y sobre el agua. Los
+principales salen en el mapa del menú con una H y en el buscador, y puedes despegar desde ellos o llegar en
+vuelo.
 
 ### Teleféricos, telesillas y telesquís
 
@@ -631,8 +659,8 @@ si te gusta, [invítame a un café en Ko-fi](https://ko-fi.com/mario_creativecod
   Copernicus DEM. Google Photorealistic 3D Tiles © Google.
 - Edificios de otros países: BD TOPO® © IGN France, © swisstopo, ACT Luxemburgo, © 3DBAG, ETAK Estonia,
   RÚIAN © ČÚZK, Stadt Wien, PLATEAU (Japón) y Lands Department de Hong Kong. Alturas: WSF3D © DLR y
-  GHS-BUILT-H © Unión Europea, JRC (CC BY 4.0). Tipo de suelo y de bosque: © ESA WorldCover 2021 y
-  Copernicus Global Land Service (CC BY 4.0).
+  GHS-BUILT-H © Unión Europea, JRC (CC BY 4.0) · [EUBUCCO](https://eubucco.com) v0.2 (ODbL). Tipo de suelo y
+  de bosque: © ESA WorldCover 2021 y Copernicus Global Land Service (CC BY 4.0).
 - Tendidos eléctricos © colaboradores de OpenStreetMap (ODbL): en España, del volcado de
   [Geofabrik](https://download.geofabrik.de); fuera, teselas de [Open Infrastructure Map](https://openinframap.org).
 - Edificios, formas de tejado, agua (mar, lagos y ríos), puentes y las calles, vías y puertos del tráfico
@@ -772,6 +800,9 @@ like an aeroplane nor like a helicopter.
 - **Real obstacles.** More than a million wind turbines, masts, chimneys and lighthouses all over the world,
   right where they belong, and 28,000 cable cars, chairlifts and ski tows on the move. At night their
   warning lights come on and the lighthouses flash. And you can hit every one of them.
+- **Runway lights and heliports.** Lit runways all over the world switch on at night and in fog, with their
+  PAPI to guide you down the glide path. And there are 71,000 heliports, rooftops included, where you can
+  land or start your flight.
 - **With friends.** Create a room, share the code and fly together, up to 8 pilots, with chat and voice radio.
 - **Realistic crashes.** If you crash, the aircraft breaks apart piece by piece depending on the impacts.
   And if you pull too many g or fly too fast, it breaks up in the air (you can turn this off in the aircraft options).
@@ -818,6 +849,14 @@ like an aeroplane nor like a helicopter.
   <tr>
     <td align="center"><sub>Madeira airport, with half its runway on pillars</sub></td>
     <td align="center"><sub>Among the wind turbines of La Muela, near Zaragoza</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/img/casarrubios.jpg" alt="ELA 07 over Casarrubios airfield" /></td>
+    <td width="50%"><img src="docs/img/pista.jpg" alt="AutoGyro Cavalon arriving at Frankfurt with the runway lights on" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Casarrubios airfield, near Madrid, with its hangars and parked aircraft</sub></td>
+    <td align="center"><sub>The runway lights of Frankfurt, at dusk and in mist</sub></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/img/catedral.jpg" alt="Burgos Cathedral" /></td>
@@ -1173,8 +1212,10 @@ and a *TX* box above the instruments shows when you are transmitting. Its own vo
 - **Buildings missing from the map**: many houses are not in OpenStreetMap, especially in housing estates
   and villages. In Spain they are filled in from the Land Registry (Catastro), with their real number of
   floors; in France, Switzerland, Luxembourg, the Netherlands, Estonia, Czechia, Vienna, Tokyo and Hong
-  Kong, from their official registries; and in the rest of the world, from satellite footprints. Where
-  nobody has measured a building, its height comes from satellite height maps.
+  Kong, from their official registries; and in the rest of the world, from satellite footprints. In Belgium,
+  Poland, Slovakia, Slovenia, Malta and much of Germany and Italy, the height is the official measurement of
+  each building: more than 50 million of them. Where nobody has measured a building, its height comes from
+  satellite height maps.
   They download by themselves around you and ahead along your heading, and stay on your computer. *Menu →
   Scenery → Downloaded buildings, by country* shows how much each country takes, with a button to delete it.
   The Basque Country and Navarre have their own land registries: there the missing ones come from the
@@ -1204,6 +1245,10 @@ runway on pillars, Saba, Saint Martin and Saint Barthélemy, the Courchevel and 
 Gibraltar, London City, Barra on the beach, Vágar, Svalbard, Santos Dumont, Queenstown, Telluride, Catalina…
 In Spain, also El Hierro, La Palma, Vigo, San Sebastián and La Seu d'Urgell.
 
+The Spanish airfields where gyroplanes and gliders really fly have their own model too: Casarrubios, La
+Juliana, Ocaña, Fuentemilanos and La Cerdanya, with their hangars and with light aircraft, gliders and
+gyroplanes parked outside.
+
 ### Wind turbines, masts and lighthouses
 
 More than 1,100,000 wind turbines, masts, chimneys, cooling towers and lighthouses all over the world, taken
@@ -1211,6 +1256,18 @@ from OpenStreetMap. Wind turbines face the wind you set and turn faster or slowe
 their guy wires, which you can hardly see until you are on top of them. At night the red warning lights come
 on and each lighthouse flashes with its own colour and rhythm. When the map does not give a height, a
 typical one is used.
+
+### Runway lights, PAPI and heliports
+
+Some 10,000 runways all over the world switch their lights on at night, and in daytime too when visibility
+is below 5 km: edge, threshold and end lights and, at big airports, the centreline, the touchdown zone and
+the approach rows, with their flashes running towards the runway. More than 15,000 runway ends have a PAPI:
+two white and two red lights mean you are on the glide path; all red, you are low. Where the map does not
+say which lights there are, the usual ones for such a runway are used.
+
+And there are some 71,000 heliports, on the ground, on the rooftops of hospitals and skyscrapers and over
+the water. The main ones appear in the menu map with an H and in the search box, and you can take off from
+them or arrive in flight.
 
 ### Cable cars, chairlifts and ski tows
 
@@ -1318,8 +1375,8 @@ if you like it, [buy me a coffee on Ko-fi](https://ko-fi.com/mario_creativecode)
   Copernicus DEM. Google Photorealistic 3D Tiles © Google.
 - Buildings in other countries: BD TOPO® © IGN France, © swisstopo, ACT Luxembourg, © 3DBAG, ETAK Estonia,
   RÚIAN © ČÚZK, Stadt Wien, PLATEAU (Japan) and the Hong Kong Lands Department. Heights: WSF3D © DLR and
-  GHS-BUILT-H © European Union, JRC (CC BY 4.0). Land cover and forest type: © ESA WorldCover 2021 and
-  Copernicus Global Land Service (CC BY 4.0).
+  GHS-BUILT-H © European Union, JRC (CC BY 4.0) · [EUBUCCO](https://eubucco.com) v0.2 (ODbL). Land cover and
+  forest type: © ESA WorldCover 2021 and Copernicus Global Land Service (CC BY 4.0).
 - Power lines © OpenStreetMap contributors (ODbL): in Spain, from the [Geofabrik](https://download.geofabrik.de)
   extracts; elsewhere, tiles by [Open Infrastructure Map](https://openinframap.org).
 - Buildings, roof shapes, water (seas, lakes and rivers), bridges and the streets, tracks and harbours

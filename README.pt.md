@@ -86,6 +86,9 @@ como um helicóptero.
 - **Obstáculos a sério.** Mais de um milhão de aerogeradores, antenas, chaminés e faróis de todo o mundo no
   seu sítio, e 28 000 teleféricos, telecadeiras e telesquis em movimento. À noite acendem-se as luzes de
   aviso e os faróis dão os seus clarões. E podes bater em todos.
+- **Luzes de pista e heliportos.** As pistas iluminadas de todo o mundo acendem-se à noite e com nevoeiro,
+  com o seu PAPI para desceres pela ladeira. E há 71 000 heliportos, também em telhados, onde podes pousar
+  ou começar o voo.
 - **Com amigos.** Cria uma sala, partilha o código e voem juntos, até 8 pilotos, com chat e rádio de voz.
 - **Acidentes realistas.** Se te despenhas, o aparelho parte-se peça a peça conforme os impactos. E se
   passares dos g ou da velocidade, parte-se no ar (podes desligar isto nas opções do aparelho).
@@ -133,6 +136,14 @@ como um helicóptero.
   <tr>
     <td align="center"><sub>O aeroporto da Madeira, com meia pista sobre pilares</sub></td>
     <td align="center"><sub>Entre os aerogeradores de La Muela, em Saragoça</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/img/casarrubios.jpg" alt="ELA 07 sobre o aeródromo de Casarrubios" /></td>
+    <td width="50%"><img src="docs/img/pista.jpg" alt="AutoGyro Cavalon a chegar a Frankfurt com as luzes de pista acesas" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>O aeródromo de Casarrubios, perto de Madrid, com os seus hangares e aparelhos estacionados</sub></td>
+    <td align="center"><sub>As luzes de pista de Frankfurt, ao anoitecer e com neblina</sub></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/img/catedral.jpg" alt="Catedral de Burgos" /></td>
@@ -490,8 +501,10 @@ caixa *TX* por cima dos instrumentos mostra quando estás a transmitir. Tem o se
 - **Edifícios que faltam no mapa**: muitas casas não estão no OpenStreetMap, sobretudo em urbanizações e
   aldeias. Em Espanha completam-se com o Catastro, com o seu número real de pisos; em França, Suíça,
   Luxemburgo, Países Baixos, Estónia, Chéquia, Viena, Tóquio e Hong Kong, com os seus registos oficiais; e
-  no resto do mundo, incluindo Portugal, com as plantas vistas por satélite. Onde ninguém mediu um edifício,
-  a sua altura vem de mapas de alturas por satélite.
+  no resto do mundo, incluindo Portugal, com as plantas vistas por satélite. Na Bélgica, Polónia,
+  Eslováquia, Eslovénia, Malta e boa parte da Alemanha e de Itália, a altura é a medida oficial de cada
+  edifício: mais de 50 milhões. Onde ninguém mediu um edifício, a sua altura vem de mapas de alturas por
+  satélite.
   Descarregam-se sozinhos à tua volta e à frente segundo o teu rumo, e ficam guardados no teu computador.
   *Menu → Cenário → Edifícios descarregados, por país* mostra quanto ocupa cada país, com um botão para o
   apagar. O País Basco e Navarra têm cadastros próprios: aí os que faltam vêm do satélite.
@@ -521,6 +534,10 @@ Courchevel e Megève, Innsbruck, Gibraltar, London City, Barra na praia, Vágar,
 Queenstown, Telluride, Catalina… Em Espanha, também El Hierro, La Palma, Vigo, San Sebastián e La Seu
 d'Urgell.
 
+Também têm modelo próprio os aeródromos espanhóis onde se voa a sério em autogiro e em planador:
+Casarrubios, La Juliana, Ocaña, Fuentemilanos e La Cerdanya, com os seus hangares e com avionetas,
+planadores e autogiros estacionados.
+
 ### Aerogeradores, antenas e faróis
 
 Mais de 1 100 000 aerogeradores, antenas, chaminés, torres de arrefecimento e faróis de todo o mundo,
@@ -528,6 +545,17 @@ tirados do OpenStreetMap. Os aerogeradores viram-se para o vento que escolheres 
 ele; as antenas altas têm as suas espias, que quase não se veem até estares em cima delas. À noite
 acendem-se as luzes vermelhas e cada farol dá os seus clarões com a sua cor e o seu ritmo. Quando o mapa não
 traz a altura, usa-se uma habitual.
+
+### Luzes de pista, PAPI e heliportos
+
+Cerca de 10 000 pistas de todo o mundo acendem as suas luzes à noite, e também de dia com menos de 5 km de
+visibilidade: bordo, soleira e fim e, nos grandes aeroportos, o eixo, a zona de toque e as filas de
+aproximação, com os clarões a correr para a pista. Mais de 15 000 cabeceiras têm PAPI: duas luzes brancas e
+duas vermelhas, estás na ladeira; todas vermelhas, vais baixo. Onde o mapa não diz que luzes há, põem-se as
+habituais numa pista assim.
+
+E há cerca de 71 000 heliportos, no chão, em telhados de hospitais e arranha-céus e sobre a água. Os
+principais aparecem no mapa do menu com um H e na pesquisa, e podes descolar deles ou chegar em voo.
 
 ### Teleféricos, telecadeiras e telesquis
 
@@ -633,8 +661,8 @@ se gostas, [paga-me um café no Ko-fi](https://ko-fi.com/mario_creativecode) ☕
   os modelos abertos de cada país, e Copernicus DEM. Google Photorealistic 3D Tiles © Google.
 - Edifícios de outros países: BD TOPO® © IGN France, © swisstopo, ACT Luxemburgo, © 3DBAG, ETAK Estónia,
   RÚIAN © ČÚZK, Stadt Wien, PLATEAU (Japão) e Lands Department de Hong Kong. Alturas: WSF3D © DLR e
-  GHS-BUILT-H © União Europeia, JRC (CC BY 4.0). Tipo de solo e de floresta: © ESA WorldCover 2021 e
-  Copernicus Global Land Service (CC BY 4.0).
+  GHS-BUILT-H © União Europeia, JRC (CC BY 4.0) · [EUBUCCO](https://eubucco.com) v0.2 (ODbL). Tipo de solo e
+  de floresta: © ESA WorldCover 2021 e Copernicus Global Land Service (CC BY 4.0).
 - Linhas elétricas © contribuidores do OpenStreetMap (ODbL): em Espanha, a partir dos extratos da
   [Geofabrik](https://download.geofabrik.de); no resto do mundo, mosaicos do [Open Infrastructure Map](https://openinframap.org).
 - Edifícios, formas dos telhados, água (mares, lagos e rios), pontes e as ruas, vias e portos
