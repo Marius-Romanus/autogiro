@@ -41,12 +41,13 @@ pourquoi un autogire ne se pilote ni comme un avion ni comme un hélicoptère.
   Cavalon et le MT-03 peuvent recevoir les flotteurs amphibies du constructeur pour décoller des lacs et de
   la mer et s'y poser. Treize ont leur véritable tableau de bord et leurs commandes bougent dans le cockpit,
   et ceux qui ont des couleurs d'usine peuvent être peints à ces couleurs.
-- **Le monde réel.** Partout en Espagne, vous survolez les orthophotos PNOA et le modèle de terrain à 5 m
-  de l'IGN espagnol, avec les bâtiments d'OpenStreetMap et du cadastre espagnol (Catastro) avec leurs
-  toits, et des arbres détectés sur la photo elle-même. Hors d'Espagne, vous avez l'imagerie satellite
-  d'Esri. Sur toute la planète, il y a des mers, des lacs et des rivières avec vagues et reflets, des ponts
-  3D sous lesquels passer et des lignes électriques dans lesquelles vous pouvez vous prendre. Avec une clé
-  Google, vous pouvez aussi utiliser la 3D photoréaliste de Google partout sur Terre.
+- **Le monde réel.** Vous survolez les meilleures photos aériennes de chaque pays (en France, la BD ORTHO de
+  l'IGN ; là où il n'y en a pas, des images satellite) et le meilleur relief publié de chaque endroit, même
+  en passant une frontière. Les bâtiments viennent d'OpenStreetMap, des cadastres et registres officiels et
+  des emprises vues par satellite, avec leurs toits ; les arbres, de la photo elle-même et avec les essences
+  de chaque forêt. Il y a des mers, des lacs et des rivières avec vagues et reflets, des ponts 3D sous
+  lesquels passer et des lignes électriques dans lesquelles vous pouvez vous prendre. Avec une clé Google,
+  vous pouvez aussi utiliser la 3D photoréaliste de Google partout sur Terre.
 - **Des villes vivantes.** Voitures, fourgonnettes, camions et autobus circulent dans les rues du monde
   entier, en restant dans leur voie, en cédant le passage et en gérant ronds-points et feux ; il y a des
   trains et des tramways, et des ferries, des bateaux de plaisance, des bateaux de pêche et des cargos dans
@@ -81,9 +82,13 @@ pourquoi un autogire ne se pilote ni comme un avion ni comme un hélicoptère.
   Vegas, le Grand Canyon, le Machu Picchu, Iguazú, la Patagonie, Bora-Bora… Environ 70 sites
   et bâtiments ont leur propre modèle 3D : 28 cathédrales espagnoles, les tours de la Castellana, l'Alhambra, Gizeh, l'Acropole, la statue de la Liberté, l'opéra de Sydney, le Christ
   Rédempteur…
-- **Des aéroports vivants.** Partout dans le monde, des terminaux vitrés avec leurs passerelles, des tours de contrôle et
-  des avions de ligne stationnés. 29 des plus célèbres ont leur propre modèle : le T4 de Barajas, Heathrow, CDG,
-  Dubaï, Denver, Changi, Pékin…
+- **Des aéroports vivants.** Partout dans le monde, des terminaux vitrés avec leurs passerelles, des tours
+  de contrôle et des avions de ligne stationnés. Près de 70 ont leur propre modèle, du T4 de Barajas, de
+  Heathrow ou de Dubaï aux plus difficiles du monde : Lukla, Paro, Madère, Saba, Courchevel, Gibraltar ou
+  Barra, où l'on se pose sur la plage.
+- **De vrais obstacles.** Plus d'un million d'éoliennes, d'antennes, de cheminées et de phares du monde
+  entier à leur place, et 28 000 téléphériques, télésièges et téléskis en marche. La nuit, leurs feux
+  s'allument et les phares lancent leurs éclats. Et vous pouvez tous les percuter.
 - **Entre amis.** Créez un salon, partagez le code et volez ensemble, jusqu'à 8 pilotes, avec chat et radio vocale.
 - **Des accidents réalistes.** Si vous vous écrasez, l'appareil se disloque pièce par pièce selon les impacts.
   Et si vous tirez trop de g ou volez trop vite, il se brise en vol (désactivable dans les options de l'appareil).
@@ -123,6 +128,14 @@ pourquoi un autogire ne se pilote ni comme un avion ni comme un hélicoptère.
   <tr>
     <td align="center"><sub>Madrid : la Plaza de Castilla et les tours de la Castellana</sub></td>
     <td align="center"><sub>Le pont de Rande sur la ria de Vigo, avec le soleil sur l'eau</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/img/madeira.jpg" alt="ELA Eclipse REVO près de l'aéroport de Madère" /></td>
+    <td width="50%"><img src="docs/img/aerogeneradores.jpg" alt="AutoGyro Cavalon parmi les éoliennes" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>L'aéroport de Madère, la moitié de sa piste sur piliers</sub></td>
+    <td align="center"><sub>Parmi les éoliennes de La Muela, près de Saragosse</sub></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/img/catedral.jpg" alt="Cathédrale de Burgos" /></td>
@@ -278,7 +291,7 @@ Palma, le lac de Sanabria, le lac Hood (Alaska), le port de Vancouver, le lac de
 ### Windows
 
 1. **[Téléchargez l'installateur](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe)**
-   (environ 75 Mo) et lancez-le. Il s'affiche dans la langue de votre Windows.
+   (environ 80 Mo) et lancez-le. Il s'affiche dans la langue de votre Windows.
 2. La première fois, Windows peut afficher *« Windows a protégé votre ordinateur »* parce que l'installateur n'est pas signé :
    cliquez sur **Informations complémentaires → Exécuter quand même**.
 3. Il s'installe tout seul, sans droits d'administrateur, et ajoute un raccourci sur votre bureau.
@@ -303,7 +316,7 @@ S'il indique plutôt que l'app « est endommagée », ouvrez l'app Terminal, tap
 ### Linux
 
 1. **[Téléchargez l'AppImage](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Linux.AppImage)**
-   (environ 195 Mo), qui fonctionne sur n'importe quelle distribution.
+   (environ 200 Mo), qui fonctionne sur n'importe quelle distribution.
 2. Rendez-la exécutable : *clic droit → Propriétés → Autoriser l'exécution du fichier comme un programme*, ou dans un terminal
    `chmod +x Autogiro-Linux.AppImage`.
 3. Double-cliquez dessus. Rien d'autre à installer.
@@ -369,14 +382,15 @@ Pour atterrir : approchez à 80–90 km/h et, à environ 6–8 m du sol, tirez 
   moteurs à carburateur quand l'air est humide. Le guide latéral passe en mode urgence avec les chiffres de
   votre appareil : vitesse de finesse maximale, un champ face au vent, virages doux et hauteur d'arrondi.
 - **Un vent qui connaît le relief.** Le vent que vous réglez dans le menu est celui de la manche à air de
-  l'aérodrome ; à partir de là, chaque endroit a le sien. Les pentes au vent vous **portent**, les pentes sous
-  le vent vous font descendre et vous secouent, et le vent accélère en franchissant les sommets. En
-  atterrissant par vent de travers, le vent tombe d'un coup quand vous passez derrière les **hangars** ou une
-  rangée d'arbres et revient quand vous sortez de leur abri. Le jour, au soleil, il y a des **thermiques**
-  (plus forts en été et au-dessus des champs secs, aucun au-dessus de l'eau ni la nuit) qui dérivent avec le
-  vent ; la nuit, l'air se calme près du sol et le vent forcit et tourne vite quand vous montez. Au-dessus
-  de la mer, il souffle plus fort et plus régulièrement qu'au-dessus d'une ville. Dans un salon, tout le
-  monde trouve les mêmes thermiques au même endroit. Vous pouvez le désactiver dans *Heure et
+  l'aérodrome ; à partir de là, chaque endroit a le sien. Les pentes au vent vous **portent**, les pentes
+  sous le vent vous font descendre et vous secouent, et le vent accélère en franchissant les sommets. En
+  atterrissant par vent de travers, le vent tombe d'un coup quand vous passez derrière les **hangars** ou
+  une rangée d'arbres et revient quand vous sortez de leur abri. Le jour, au soleil, il y a des
+  **thermiques** (plus forts en été et selon le sol en dessous : davantage sur la roche, les villages et les
+  champs secs, moins sur la forêt et les cultures irriguées, aucun au-dessus de l'eau ni la nuit) qui
+  dérivent avec le vent ; la nuit, l'air se calme près du sol et le vent forcit et tourne vite quand vous
+  montez. Au-dessus de la mer, il souffle plus fort et plus régulièrement qu'au-dessus d'une ville. Dans un
+  salon, tout le monde trouve les mêmes thermiques au même endroit. Vous pouvez le désactiver dans *Heure et
   météo*.
 
 ## Commandes
@@ -465,8 +479,8 @@ vous émettez. Son volume se règle à part dans *Réglages → Son*.
 
 | Mode | Ce que vous voyez | Il faut |
 |---|---|---|
-| **Orthophoto + relief** (par défaut) | En Espagne, les orthophotos PNOA et le modèle de terrain à 5 m de l'IGN, les bâtiments 3D d'OpenStreetMap et du cadastre espagnol (Catastro) avec toits en pente, et des arbres 3D. Hors d'Espagne, l'imagerie satellite d'Esri. Partout dans le monde, mers, lacs et rivières avec vagues et reflets, ponts et lignes électriques en 3D, et circulation dans les rues. | Rien |
-| **Google Photorealistic 3D** | Villes, arbres et montagnes en 3D photoréaliste dans le monde entier. | Une clé Google gratuite |
+| **Orthophoto + relief** (par défaut) | Partout dans le monde, la meilleure orthophoto et le meilleur relief de chaque pays (en France, ceux de l'IGN), et des images satellite là où il n'y en a pas ; bâtiments 3D avec leurs toits, arbres, mers, lacs et rivières avec vagues et reflets, ponts, lignes électriques, éoliennes, antennes, phares et téléphériques, et circulation dans les rues. | Rien |
+| **Google Photorealistic 3D** | Villes, arbres et montagnes en 3D photoréaliste dans le monde entier, avec les bateaux, les trains, les vagues, les lignes électriques et les lampadaires du jeu. | Une clé Google gratuite |
 
 ### Bâtiments et toits
 
@@ -478,17 +492,16 @@ vous émettez. Son volume se règle à part dans *Réglages → Son*.
   que vous voyez : dômes, flèches, bulbes, minarets, toits à deux ou quatre pans avec leur orientation… Ceux
   d'Espagne sont fournis avec le jeu ; ceux du reste du monde (près de 10 millions) se téléchargent tout
   seuls par zones d'environ 150 km là où vous volez, quelques Mo chacune.
-- **Bâtiments du Catastro** (Espagne) : beaucoup de maisons manquent dans OpenStreetMap, surtout dans les
-  lotissements et les villages. Le jeu les complète avec les bâtiments du cadastre espagnol, avec leur vrai
-  nombre d'étages. Ils se téléchargent automatiquement par commune, autour de vous et devant vous dans votre
-  cap actuel, pour être prêts quand vous arrivez. Chaque commune ne se télécharge qu'une fois (1–6 Mo ;
-  la ville de Madrid, environ 120 Mo, seulement si vous la survolez) et reste sur votre ordinateur : un
-  village prend quelques centaines de ko et une ville comme Móstoles environ 3 Mo.
-  - *Menu → Décor → Compléter avec le Catastro* l'active ou le désactive.
-  - *Menu → Décor → Données du Catastro téléchargées* liste chaque commune enregistrée et sa taille, avec un
-    bouton pour la supprimer (ou tout supprimer).
-  - Le Pays basque et la Navarre ont leurs propres cadastres et ne sont pas inclus : seuls les bâtiments
-    d'OpenStreetMap y sont affichés.
+- **Bâtiments absents de la carte** : beaucoup de maisons ne sont pas dans OpenStreetMap, surtout dans les
+  lotissements et les villages. En Espagne, le cadastre (Catastro) les complète, avec leur vrai nombre
+  d'étages ; en France (BD TOPO de l'IGN), en Suisse, au Luxembourg, aux Pays-Bas, en Estonie, en Tchéquie,
+  à Vienne, à Tokyo et à Hong Kong, ce sont leurs registres officiels ; et dans le reste du monde, les
+  emprises vues par satellite. Là où personne n'a mesuré un bâtiment, sa hauteur vient de cartes de hauteurs
+  par satellite.
+  Ils se téléchargent tout seuls autour de vous et devant vous dans votre cap, et restent sur votre
+  ordinateur. *Menu → Décor → Bâtiments téléchargés, par pays* montre la place que prend chaque pays, avec
+  un bouton pour le supprimer. Le Pays basque espagnol et la Navarre ont leurs propres cadastres : là, ceux
+  qui manquent viennent du satellite.
 
 ### Sites célèbres
 
@@ -506,11 +519,35 @@ gradins, et l'on trouve les remparts des villes (Ávila, par exemple) et les ch�
 
 ### Aéroports
 
-Les aéroports du monde entier ont leurs terminaux vitrés, leurs passerelles d'embarquement, leurs tours de contrôle et des
-avions de ligne stationnés à leurs postes, d'après OpenStreetMap ; la nuit, les projecteurs de l'aire de trafic s'allument.
-Et 29 des plus célèbres ont leur propre modèle : Madrid-Barajas (T4 et T4S), Barcelone, Bilbao, Séville, Palma, Heathrow,
-Paris-CDG, Munich, Francfort, Amsterdam, Istanbul, Dubaï, Doha, Pékin, Hong Kong, Singapour, Tokyo, Osaka, Séoul, Sydney,
-New York, Denver, Washington, Los Angeles, Atlanta, Chicago, Toronto et Mexico.
+Les aéroports du monde entier ont leurs terminaux vitrés, leurs passerelles d'embarquement, leurs tours de
+contrôle et des avions de ligne stationnés à leurs postes, d'après OpenStreetMap ; la nuit, les projecteurs
+de l'aire de trafic s'allument. Et près de 70 ont leur propre modèle. Il y a les grands : Madrid-Barajas
+(les quatre terminaux et le T4S), Barcelone, Palma, Heathrow, Paris-CDG, Nice, Francfort, Amsterdam,
+Istanbul, Dubaï, Pékin, Hong Kong, Singapour, Tokyo, Sydney, New York, Los Angeles… Et ceux que tout pilote
+veut essayer : Lukla et Paro dans l'Himalaya, Madère et sa piste sur piliers, Saba, Saint-Martin et
+Saint-Barthélemy, les altiports de Courchevel et de Megève, Innsbruck, Gibraltar, London City, Barra sur la
+plage, Vágar, le Svalbard, Santos Dumont, Queenstown, Telluride, Catalina… En Espagne, aussi El Hierro, La
+Palma, Vigo, Saint-Sébastien et La Seu d'Urgell.
+
+### Éoliennes, antennes et phares
+
+Plus de 1 100 000 éoliennes, antennes, cheminées, tours de refroidissement et phares du monde entier, tirés
+d'OpenStreetMap. Les éoliennes s'orientent face au vent que vous réglez et tournent plus ou moins vite avec
+lui ; les grandes antennes ont leurs haubans, presque invisibles jusqu'à ce que vous soyez dessus. La nuit,
+les feux rouges s'allument et chaque phare lance ses éclats avec sa couleur et son rythme. Quand la carte ne
+donne pas la hauteur, on en met une courante.
+
+### Téléphériques, télésièges et téléskis
+
+Quelque 28 700 lignes du monde entier, avec leurs pylônes, leurs câbles, leurs cabines et leurs sièges en
+marche. Celles de ski ouvrent en saison et de jour, et s'arrêtent par grand vent. Attention en montagne :
+vous pouvez aussi vous prendre dans ces câbles.
+
+### Forêts et cultures
+
+Les arbres sont ceux de chaque endroit : sapins, pins, chênes, oliviers ou palmiers. Les vignes et les
+champs de houblon, de thé et de lavande présents sur la carte ont leurs rangs en 3D par-dessus ceux de la
+photo, et ils changent avec la saison.
 
 ### Eau
 
@@ -603,14 +640,21 @@ dans les salons entre amis et pendant les exercices de l'école de pilotage.
 Créé par **Mario** · blog et autres projets sur [creativecode.es](https://creativecode.es/) ·
 si le jeu vous plaît, [offrez-moi un café sur Ko-fi](https://ko-fi.com/mario_creativecode) ☕
 
-- Orthophoto PNOA et MDT05 © Instituto Geográfico Nacional ([scne.es](https://www.scne.es)), CC BY 4.0 ·
-  Esri World Imagery · relief mondial Mapzen / AWS Terrain Tiles · Google Photorealistic 3D Tiles © Google.
+- Photos aériennes : BD ORTHO® © IGN France, PNOA © Instituto Geográfico Nacional
+  ([scne.es](https://www.scne.es)), swisstopo, USGS, USDA, GSI Japan et les autres organismes nationaux et
+  régionaux qui les publient (la liste complète, avec leurs licences, est dans *Crédits*, dans le jeu) ;
+  au-delà, Esri World Imagery. Relief : [Mapterhorn](https://mapterhorn.com/attribution), qui réunit les
+  modèles ouverts de chaque pays, et Copernicus DEM. Google Photorealistic 3D Tiles © Google.
+- Bâtiments d'autres pays : BD TOPO® © IGN France, © swisstopo, ACT Luxembourg, © 3DBAG, ETAK Estonie, RÚIAN
+  © ČÚZK, Stadt Wien, PLATEAU (Japon) et Lands Department de Hong Kong. Hauteurs : WSF3D © DLR et
+  GHS-BUILT-H © Union européenne, JRC (CC BY 4.0). Nature du sol et type de forêt : © ESA WorldCover 2021 et
+  Copernicus Global Land Service (CC BY 4.0).
 - Lignes électriques © contributeurs d'OpenStreetMap (ODbL) : en Espagne, à partir des extraits de [Geofabrik](https://download.geofabrik.de) ;
   ailleurs, tuiles d'[Open Infrastructure Map](https://openinframap.org).
 - Bâtiments, formes de toits, eau (mers, lacs et rivières), ponts, ainsi que les rues, voies ferrées et ports
   du trafic © contributeurs d'OpenStreetMap (ODbL), tuiles d'[OpenFreeMap](https://openfreemap.org) / OpenMapTiles,
   et © [Dirección General del Catastro](https://www.catastro.hacienda.gob.es) (données de bâtiments INSPIRE).
-  Les formes de toits hors d'Espagne arrivent via [Overture Maps](https://overturemaps.org).
+  Les formes de toits hors d'Espagne et les bâtiments vus par satellite (Microsoft et Google) arrivent via [Overture Maps](https://overturemaps.org).
 - Types de structure des ponts (suspendu, à haubans, en arc, en treillis) : [Wikidata](https://www.wikidata.org) (CC0).
 - Carte du monde : aérodromes d'[OurAirports](https://ourairports.com/data/) (domaine public), pistes et
   recherche de lieux © contributeurs d'OpenStreetMap (OpenFreeMap et [Nominatim](https://nominatim.openstreetmap.org)).

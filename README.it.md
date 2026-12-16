@@ -41,10 +41,11 @@ né come un aeroplano né come un elicottero.
   galleggianti anfibi del costruttore per decollare e ammarare su laghi e mare. Tredici hanno il loro
   vero cruscotto e i comandi che si muovono in cabina, e quelli con colori di fabbrica si possono
   verniciare con quei colori.
-- **Il mondo reale.** In tutta la Spagna sorvoli le ortofoto PNOA e il modello del terreno da 5 m
-  dell'IGN, con gli edifici di OpenStreetMap e del Catasto spagnolo con i loro tetti, e gli alberi
-  rilevati nella foto stessa. Fuori dalla Spagna hai le immagini satellitari di Esri. In tutto il
-  pianeta ci sono mari, laghi e fiumi con onde e riflessi, ponti 3D sotto cui passare e linee
+- **Il mondo reale.** Voli sulle migliori foto aeree di ogni paese (in Spagna, il PNOA; in Alto Adige,
+  quelle della Provincia; dove non ci sono, immagini satellitari) e sul miglior rilievo pubblicato di ogni
+  luogo, anche quando attraversi un confine. Gli edifici vengono da OpenStreetMap, dai catasti e registri
+  ufficiali e dalle sagome viste dal satellite, con i loro tetti; gli alberi, dalla foto stessa e con le
+  specie di ogni bosco. Ci sono mari, laghi e fiumi con onde e riflessi, ponti 3D sotto cui passare e linee
   elettriche contro cui schiantarti. Con una chiave di Google puoi usare anche il 3D fotorealistico di
   Google in qualsiasi punto della Terra.
 - **Città vive.** Auto, furgoni, camion e autobus circolano per le strade di tutto il mondo,
@@ -79,9 +80,13 @@ né come un aeroplano né come un elicottero.
   Picchu, Iguazú, la Patagonia, Bora Bora… Circa 70 luoghi
   ed edifici hanno un loro modello 3D: 28 cattedrali spagnole, le torri della Castellana, l'Alhambra, Giza,
   l'Acropoli, la Statua della Libertà, l'Opera di Sydney, il Cristo Redentore…
-- **Aeroporti vivi.** In tutto il mondo, terminal vetrati con i loro pontili d'imbarco, torri di controllo e aerei di
-  linea parcheggiati. 29 dei più famosi hanno un loro modello: il T4 di Barajas, Heathrow, CDG, Dubai, Denver,
-  Changi, Pechino…
+- **Aeroporti vivi.** In tutto il mondo, terminal vetrati con i loro pontili d'imbarco, torri di controllo e
+  aerei di linea parcheggiati. Quasi 70 hanno un loro modello, dal T4 di Barajas, Heathrow o Dubai ai più
+  difficili del mondo: Lukla, Paro, Madeira, Saba, Courchevel, Gibilterra o Barra, dove si atterra sulla
+  spiaggia.
+- **Ostacoli veri.** Più di un milione di pale eoliche, antenne, ciminiere e fari di tutto il mondo al loro
+  posto, e 28.000 funivie, seggiovie e skilift in movimento. Di notte si accendono le luci di segnalazione e
+  i fari lampeggiano. E puoi sbattere contro tutti.
 - **Con gli amici.** Crea una stanza, condividi il codice e volate insieme, fino a 8 piloti, con chat e radio vocale.
 - **Incidenti realistici.** Se ti schianti, il velivolo si rompe pezzo per pezzo a seconda degli urti. E se
   esageri con i g o con la velocità, si rompe in volo (si può disattivare nelle opzioni del velivolo).
@@ -121,6 +126,14 @@ né come un aeroplano né come un elicottero.
   <tr>
     <td align="center"><sub>Madrid: Plaza de Castilla e le torri della Castellana</sub></td>
     <td align="center"><sub>Il ponte di Rande sulla ría di Vigo, con il sole sull'acqua</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/img/madeira.jpg" alt="ELA Eclipse REVO accanto all'aeroporto di Madeira" /></td>
+    <td width="50%"><img src="docs/img/aerogeneradores.jpg" alt="AutoGyro Cavalon tra le pale eoliche" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>L'aeroporto di Madeira, con mezza pista su pilastri</sub></td>
+    <td align="center"><sub>Tra le pale eoliche di La Muela, vicino a Saragozza</sub></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/img/catedral.jpg" alt="Cattedrale di Burgos" /></td>
@@ -276,7 +289,7 @@ Palma, il lago di Sanabria, il Lake Hood (Alaska), il porto di Vancouver, il lag
 ### Windows
 
 1. **[Scarica il programma di installazione](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe)**
-   (circa 75 MB) ed eseguilo. Appare nella lingua del tuo Windows.
+   (circa 80 MB) ed eseguilo. Appare nella lingua del tuo Windows.
 2. La prima volta Windows potrebbe mostrare *«Windows ha protetto il PC»* perché il programma di
    installazione non è firmato: fai clic su **Ulteriori informazioni → Esegui comunque**.
 3. Si installa da solo, senza permessi di amministratore, e aggiunge un collegamento al desktop.
@@ -301,7 +314,7 @@ Se invece dice che l'app «è danneggiata», apri l'app Terminale, scrivi
 ### Linux
 
 1. **[Scarica l'AppImage](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Linux.AppImage)**
-   (circa 195 MB), che funziona su qualsiasi distribuzione.
+   (circa 200 MB), che funziona su qualsiasi distribuzione.
 2. Rendila eseguibile: *tasto destro → Proprietà → Consenti l'esecuzione del file come programma*,
    oppure in un terminale `chmod +x Autogiro-Linux.AppImage`.
 3. Fai doppio clic. Nient'altro da installare.
@@ -367,14 +380,14 @@ Per atterrare: avvicinati a 80–90 km/h e, a circa 6–8 m dal suolo, tira la c
   umida. La guida laterale passa all'emergenza con i numeri del tuo velivolo: velocità di massima
   efficienza, un campo controvento, virate dolci e la quota della richiamata.
 - **Un vento che conosce il terreno.** Il vento che imposti nel menu è quello della manica a vento
-  dell'aerodromo; da lì ogni luogo ha il suo. I pendii sopravvento ti **sollevano**, quelli sottovento
-  ti fanno scendere e ti scuotono, e il vento accelera sulle cime. Atterrando con vento al traverso, il
-  vento cala di colpo quando passi dietro gli **hangar** o un filare di alberi e torna quando esci dal
-  loro riparo. Di giorno, con il sole, ci sono **termiche** (più forti d'estate e sui campi secchi,
-  nessuna sull'acqua o di notte) che derivano con il vento; di notte l'aria si calma vicino al suolo e
-  il vento aumenta e gira rapidamente mentre sali. Sul mare soffia più forte e più regolare che su una
-  città. In una stanza, tutti trovano le stesse termiche nello stesso posto. Puoi disattivarlo in *Ora
-  e meteo*.
+  dell'aerodromo; da lì ogni luogo ha il suo. I pendii sopravvento ti **sollevano**, quelli sottovento ti
+  fanno scendere e ti scuotono, e il vento accelera sulle cime. Atterrando con vento al traverso, il vento
+  cala di colpo quando passi dietro gli **hangar** o un filare di alberi e torna quando esci dal loro
+  riparo. Di giorno, con il sole, ci sono **termiche** (più forti d'estate e secondo il terreno sottostante:
+  di più su roccia, paesi e campi secchi, di meno su boschi e campi irrigati, nessuna sull'acqua o di notte)
+  che derivano con il vento; di notte l'aria si calma vicino al suolo e il vento aumenta e gira rapidamente
+  mentre sali. Sul mare soffia più forte e più regolare che su una città. In una stanza, tutti trovano le
+  stesse termiche nello stesso posto. Puoi disattivarlo in *Ora e meteo*.
 
 ## Comandi
 
@@ -463,8 +476,8 @@ e un riquadro *TX* sopra gli strumenti indica quando stai trasmettendo. Ha un su
 
 | Modalità | Cosa vedi | Ti serve |
 |---|---|---|
-| **Ortofoto + rilievo** (predefinita) | In Spagna, ortofoto PNOA e il modello del terreno IGN da 5 m, edifici 3D di OpenStreetMap e del Catasto spagnolo (Catastro) con tetti a falde, e alberi 3D. Fuori dalla Spagna, immagini satellitari di Esri. In tutto il mondo, mari, laghi e fiumi con onde e riflessi, ponti e linee elettriche in 3D, e traffico nelle strade. | Niente |
-| **Google fotorealistico 3D** | Città, alberi e montagne fotorealistici in 3D in tutto il mondo. | Una chiave gratuita di Google |
+| **Ortofoto + rilievo** (predefinita) | In tutto il mondo, la migliore ortofoto e il miglior rilievo di ogni paese e immagini satellitari dove non ci sono; edifici 3D con i loro tetti, alberi, mari, laghi e fiumi con onde e riflessi, ponti, linee elettriche, pale eoliche, antenne, fari e funivie, e traffico nelle strade. | Niente |
+| **Google fotorealistico 3D** | Città, alberi e montagne fotorealistici in 3D in tutto il mondo, con le barche, i treni, le onde, le linee elettriche e i lampioni del gioco. | Una chiave gratuita di Google |
 
 ### Edifici e tetti
 
@@ -476,17 +489,14 @@ e un riquadro *TX* sopra gli strumenti indica quando stai trasmettendo. Ha un su
   quella: cupole, guglie, cupole a cipolla, minareti, tetti a due e a quattro falde con il loro
   orientamento… Quelli della Spagna vengono con il gioco; quelli del resto del mondo (quasi 10 milioni) si
   scaricano da soli in zone di ~150 km ovunque voli, pochi MB ciascuna.
-- **Edifici del Catastro** (Spagna): in OpenStreetMap mancano molte case, soprattutto nelle lottizzazioni
-  e nei paesi. Il gioco le completa con gli edifici del Catasto spagnolo, con il loro numero reale di
-  piani. Si scaricano automaticamente per comune, intorno a te e davanti a te lungo la prua attuale, così
-  sono pronti quando arrivi. Ogni comune si scarica una sola volta (1–6 MB; la città di Madrid, circa
-  120 MB, solo se la sorvoli) e resta sul tuo computer: un paese occupa poche centinaia di kB e una città
-  come Móstoles circa 3 MB.
-  - *Menu → Scenario → Completa con il Catastro* lo attiva o lo disattiva.
-  - *Menu → Scenario → Dati del Catastro scaricati* elenca ogni comune salvato e quanto occupa, con un
-    pulsante per eliminarlo (o eliminare tutto).
-  - I Paesi Baschi e la Navarra hanno catasti propri e non sono inclusi: lì si vedono solo gli
-    edifici di OpenStreetMap.
+- **Edifici che mancano sulla mappa**: molte case non sono in OpenStreetMap, soprattutto nelle lottizzazioni
+  e nei paesi. In Spagna si completano con il Catasto (Catastro), con il loro numero reale di piani; in
+  Francia, Svizzera, Lussemburgo, Paesi Bassi, Estonia, Cechia, Vienna, Tokyo e Hong Kong, con i loro
+  registri ufficiali; e nel resto del mondo, Italia compresa, con le sagome viste dal satellite. Dove
+  nessuno ha misurato un edificio, la sua altezza viene da mappe delle altezze satellitari.
+  Si scaricano da soli intorno a te e davanti a te lungo la prua, e restano sul tuo computer. *Menu → Scenario
+  → Edifici scaricati, per paese* mostra quanto occupa ogni paese, con un pulsante per eliminarlo. I Paesi
+  Baschi e la Navarra hanno catasti propri: lì quelli mancanti vengono dal satellite.
 
 ### Luoghi celebri
 
@@ -503,11 +513,35 @@ e ci sono le mura delle città (Ávila, per esempio) e le torri dell'acqua.
 
 ### Aeroporti
 
-Gli aeroporti di tutto il mondo hanno i loro terminal vetrati, i pontili d'imbarco, le torri di controllo e gli aerei di
-linea parcheggiati nelle loro piazzole, secondo OpenStreetMap; di notte si accendono i fari del piazzale. E 29 dei più
-famosi hanno un loro modello: Madrid-Barajas (T4 e T4S), Barcellona, Bilbao, Siviglia, Palma, Heathrow, Parigi-CDG, Monaco
-di Baviera, Francoforte, Amsterdam, Istanbul, Dubai, Doha, Pechino, Hong Kong, Singapore, Tokyo, Osaka, Seul, Sydney, New
-York, Denver, Washington, Los Angeles, Atlanta, Chicago, Toronto e Città del Messico.
+Gli aeroporti di tutto il mondo hanno i loro terminal vetrati, i pontili d'imbarco, le torri di controllo e
+gli aerei di linea parcheggiati nelle loro piazzole, secondo OpenStreetMap; di notte si accendono i fari del
+piazzale. E quasi 70 hanno un loro modello. Ci sono i grandi: Madrid-Barajas (i quattro terminal e il T4S),
+Barcellona, Palma, Heathrow, Parigi-CDG, Francoforte, Amsterdam, Istanbul, Dubai, Pechino, Hong Kong,
+Singapore, Tokyo, Sydney, New York, Los Angeles… E quelli che ogni pilota vuole provare: Lukla e Paro
+sull'Himalaya, Madeira con la pista su pilastri, Saba, Saint-Martin e Saint-Barthélemy, gli altiporti di
+Courchevel e Megève, Innsbruck, Gibilterra, London City, Barra sulla spiaggia, Vágar, le Svalbard, Santos
+Dumont, Queenstown, Telluride, Catalina… In Spagna, anche El Hierro, La Palma, Vigo, San Sebastián e La Seu
+d'Urgell.
+
+### Pale eoliche, antenne e fari
+
+Più di 1.100.000 pale eoliche, antenne, ciminiere, torri di raffreddamento e fari di tutto il mondo, presi
+da OpenStreetMap. Le pale eoliche si orientano al vento che imposti e girano più o meno in fretta; le
+antenne alte hanno i loro tiranti, che quasi non si vedono finché non ci sei sopra. Di notte si accendono le
+luci rosse e ogni faro lampeggia con il suo colore e il suo ritmo. Quando la mappa non riporta l'altezza, se
+ne usa una tipica.
+
+### Funivie, seggiovie e skilift
+
+Circa 28.700 linee di tutto il mondo, con i loro piloni, cavi, cabine e seggiolini in movimento. Quelle da
+sci aprono in stagione e di giorno, e si fermano con vento forte. Attento in montagna: puoi impigliarti
+anche in questi cavi.
+
+### Boschi e coltivazioni
+
+Gli alberi sono quelli di ogni luogo: abeti, pini, querce, ulivi o palme. Le vigne e i campi di luppolo, di
+tè e di lavanda presenti sulla mappa hanno i loro filari in 3D sopra quelli della foto, e cambiano con la
+stagione.
 
 ### Acqua
 
@@ -598,14 +632,21 @@ disattivato nelle stanze con gli amici e durante gli esercizi della scuola di vo
 Creato da **Mario** · blog e altri progetti su [creativecode.es](https://creativecode.es/) ·
 se ti piace, [offrimi un caffè su Ko-fi](https://ko-fi.com/mario_creativecode) ☕
 
-- Ortofoto PNOA e MDT05 © Instituto Geográfico Nacional ([scne.es](https://www.scne.es)), CC BY 4.0 ·
-  Esri World Imagery · rilievo globale Mapzen / AWS Terrain Tiles · Google Photorealistic 3D Tiles © Google.
+- Foto aeree: PNOA © Instituto Geográfico Nacional ([scne.es](https://www.scne.es)), IGN France, swisstopo,
+  Provincia autonoma di Bolzano, USGS, USDA, GSI Japan e gli altri enti nazionali e regionali che le
+  pubblicano (l'elenco completo, con le licenze, in *Crediti*, dentro il gioco); dove non arrivano, Esri
+  World Imagery. Rilievo: [Mapterhorn](https://mapterhorn.com/attribution), che riunisce i modelli aperti di
+  ogni paese, e Copernicus DEM. Google Photorealistic 3D Tiles © Google.
+- Edifici di altri paesi: BD TOPO® © IGN France, © swisstopo, ACT Lussemburgo, © 3DBAG, ETAK Estonia, RÚIAN
+  © ČÚZK, Stadt Wien, PLATEAU (Giappone) e Lands Department di Hong Kong. Altezze: WSF3D © DLR e GHS-BUILT-H
+  © Unione europea, JRC (CC BY 4.0). Tipo di suolo e di bosco: © ESA WorldCover 2021 e Copernicus Global
+  Land Service (CC BY 4.0).
 - Linee elettriche © contributori di OpenStreetMap (ODbL): in Spagna, dagli estratti di
   [Geofabrik](https://download.geofabrik.de); altrove, tile di [Open Infrastructure Map](https://openinframap.org).
 - Edifici, forme dei tetti, acqua (mari, laghi e fiumi), ponti e le strade, i binari e i porti
   del traffico © contributori di OpenStreetMap (ODbL), tile di [OpenFreeMap](https://openfreemap.org) / OpenMapTiles,
   e © [Dirección General del Catastro](https://www.catastro.hacienda.gob.es) (dati degli edifici INSPIRE).
-  Le forme dei tetti fuori dalla Spagna arrivano tramite [Overture Maps](https://overturemaps.org).
+  Le forme dei tetti fuori dalla Spagna e gli edifici visti dal satellite (Microsoft e Google) arrivano tramite [Overture Maps](https://overturemaps.org).
 - Tipi di struttura dei ponti (sospeso, strallato, ad arco, a travatura reticolare): [Wikidata](https://www.wikidata.org) (CC0).
 - Mappa del mondo: aerodromi da [OurAirports](https://ourairports.com/data/) (pubblico dominio), piste e
   ricerca dei luoghi © contributori di OpenStreetMap (OpenFreeMap e [Nominatim](https://nominatim.openstreetmap.org)).
