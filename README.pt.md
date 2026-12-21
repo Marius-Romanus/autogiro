@@ -394,8 +394,9 @@ Para aterrar: aproxima-te a 80–90 km/h e, a uns 6–8 m do chão, puxa o manch
   dia, ao sol, há **térmicas** (mais fortes no verão e conforme o solo por baixo: mais sobre a rocha, as
   povoações e os campos secos, menos sobre a floresta e o regadio, nenhuma sobre a água nem de noite) que
   derivam com o vento; de noite o ar acalma perto do chão e o vento aumenta e roda depressa à medida que
-  sobes. Sobre o mar sopra mais forte e mais regular do que sobre uma cidade. Numa sala, todos encontram as
-  mesmas térmicas no mesmo sítio. Podes desligá-lo em *Hora e tempo*.
+  sobes. Na montanha, ao sol, as cristas sustentam-te mesmo quase sem vento: é a brisa de encosta. Sobre o
+  mar sopra mais forte e mais regular do que sobre uma cidade. Numa sala, todos encontram as mesmas térmicas
+  no mesmo sítio. Podes desligá-lo em *Hora e tempo*.
 
 ## Comandos
 
@@ -534,9 +535,10 @@ Courchevel e Megève, Innsbruck, Gibraltar, London City, Barra na praia, Vágar,
 Queenstown, Telluride, Catalina… Em Espanha, também El Hierro, La Palma, Vigo, San Sebastián e La Seu
 d'Urgell.
 
-Também têm modelo próprio os aeródromos espanhóis onde se voa a sério em autogiro e em planador:
-Casarrubios, La Juliana, Ocaña, Fuentemilanos e La Cerdanya, com os seus hangares e com avionetas,
-planadores e autogiros estacionados.
+Também têm modelo próprio os aeródromos onde se voa a sério em autogiro, em planador e em avioneta. Em
+Espanha: Casarrubios, La Juliana, Ocaña, Fuentemilanos, La Cerdanya, Cuatro Vientos e Sabadell, com os seus
+hangares e com avionetas, planadores e autogiros estacionados. E lá fora: St. Johann no Tirol, Aosta e
+Gap-Tallard nos Alpes, e Oshkosh, Friday Harbor e Johnson Creek nos Estados Unidos.
 
 ### Aerogeradores, antenas e faróis
 

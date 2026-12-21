@@ -392,9 +392,9 @@ Para tomar: aproximación a 80–90 km/h y, a unos 6–8 m del suelo, tira de pa
   arboleda el viento afloja de golpe y vuelve al salir de su abrigo. De día, con sol, hay **térmicas** (más
   fuertes en verano y según el suelo de debajo: más sobre la roca, los pueblos y los campos secos, menos
   sobre el bosque y el regadío, ninguna sobre el agua ni de noche) que derivan con el viento; de noche el
-  aire se calma abajo y el viento crece y gira deprisa al subir. Sobre el mar sopla más y más liso que sobre
-  una ciudad. En una sala, todos encontráis las mismas térmicas en el mismo sitio. Se puede apagar en *Hora
-  y meteo*.
+  aire se calma abajo y el viento crece y gira deprisa al subir. En la montaña, con sol, las lomas suben
+  aunque apenas haya viento: es la brisa de ladera. Sobre el mar sopla más y más liso que sobre una ciudad.
+  En una sala, todos encontráis las mismas térmicas en el mismo sitio. Se puede apagar en *Hora y meteo*.
 
 ## Mandos
 
@@ -529,9 +529,10 @@ Courchevel y Megève, Innsbruck, Gibraltar, London City, Barra en la playa, Vág
 Queenstown, Telluride, Catalina… En España, también El Hierro, La Palma, Vigo, San Sebastián y La Seu
 d'Urgell.
 
-También tienen su modelo los aeródromos donde se vuela de verdad en autogiro y en velero: Casarrubios, La
-Juliana, Ocaña, Fuentemilanos y La Cerdanya, con sus hangares y con avionetas, veleros y autogiros
-aparcados.
+También tienen su modelo los aeródromos donde se vuela de verdad en autogiro, en velero y en avioneta:
+Casarrubios, La Juliana, Ocaña, Fuentemilanos, La Cerdanya, Cuatro Vientos y Sabadell, con sus hangares y
+con avionetas, veleros y autogiros aparcados. Y fuera de España, St. Johann en el Tirol, Aosta y Gap-Tallard
+en los Alpes, y Oshkosh, Friday Harbor y Johnson Creek en Estados Unidos.
 
 ### Aerogeneradores, antenas y faros
 
@@ -1106,9 +1107,10 @@ To land: approach at 80–90 km/h and, about 6–8 m above the ground, pull the 
   **hangars** or a line of trees and comes back when you leave their shelter. By day, in sunshine, there are
   **thermals** (stronger in summer and depending on the ground below: more over rock, towns and dry fields,
   less over woods and irrigated land, none over water or at night) drifting with the wind; at night the air
-  goes calm near the ground and the wind grows and veers quickly as you climb. Over the sea it blows harder
-  and smoother than over a town. In a room, everyone finds the same thermals in the same place. You can
-  switch it off under *Time and weather*.
+  goes calm near the ground and the wind grows and veers quickly as you climb. In the mountains, in
+  sunshine, the ridges lift you even with hardly any wind: that is the slope breeze. Over the sea it blows
+  harder and smoother than over a town. In a room, everyone finds the same thermals in the same place. You
+  can switch it off under *Time and weather*.
 
 ## Controls
 
@@ -1245,9 +1247,10 @@ runway on pillars, Saba, Saint Martin and Saint Barthélemy, the Courchevel and 
 Gibraltar, London City, Barra on the beach, Vágar, Svalbard, Santos Dumont, Queenstown, Telluride, Catalina…
 In Spain, also El Hierro, La Palma, Vigo, San Sebastián and La Seu d'Urgell.
 
-The Spanish airfields where gyroplanes and gliders really fly have their own model too: Casarrubios, La
-Juliana, Ocaña, Fuentemilanos and La Cerdanya, with their hangars and with light aircraft, gliders and
-gyroplanes parked outside.
+The airfields where gyroplanes, gliders and light aircraft really fly have their own model too. In Spain:
+Casarrubios, La Juliana, Ocaña, Fuentemilanos, La Cerdanya, Cuatro Vientos and Sabadell, with their hangars
+and with light aircraft, gliders and gyroplanes parked outside. And abroad: St. Johann in Tirol, Aosta and
+Gap-Tallard in the Alps, and Oshkosh, Friday Harbor and Johnson Creek in the United States.
 
 ### Wind turbines, masts and lighthouses
 

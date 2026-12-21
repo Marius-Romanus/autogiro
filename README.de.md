@@ -398,9 +398,10 @@ Zum Landen: Anflug mit 80–90 km/h und etwa 6–8 m über dem Boden den Knüppe
   vorbeikommst, und kommt zurück, wenn du ihren Schutz verlässt. Tagsüber bei Sonne gibt es **Thermik**
   (stärker im Sommer und je nach Boden darunter: mehr über Fels, Orten und trockenen Feldern, weniger über
   Wald und bewässertem Land, keine über Wasser oder nachts), die mit dem Wind wandert; nachts wird die Luft
-  in Bodennähe ruhig, und der Wind nimmt beim Steigen schnell zu und dreht. Über dem Meer weht er stärker
-  und gleichmäßiger als über einer Stadt. In einem Raum finden alle dieselbe Thermik am selben Ort.
-  Abschalten kannst du das unter *Zeit & Wetter*.
+  in Bodennähe ruhig, und der Wind nimmt beim Steigen schnell zu und dreht. Im Gebirge tragen dich die Grate
+  bei Sonne auch fast ohne Wind: der Hangaufwind. Über dem Meer weht er stärker und gleichmäßiger als über
+  einer Stadt. In einem Raum finden alle dieselbe Thermik am selben Ort. Abschalten kannst du das unter
+  *Zeit & Wetter*.
 
 ## Steuerung
 
@@ -541,9 +542,11 @@ von Courchevel und Megève, Innsbruck, Gibraltar, London City, Barra am Strand, 
 Dumont, Queenstown, Telluride, Catalina … In Spanien auch El Hierro, La Palma, Vigo, San Sebastián und La
 Seu d'Urgell.
 
-Auch die spanischen Flugplätze, auf denen wirklich mit Tragschraubern und Segelflugzeugen geflogen wird,
-haben ein eigenes Modell: Casarrubios, La Juliana, Ocaña, Fuentemilanos und La Cerdanya, mit ihren Hangars
-und mit abgestellten Kleinflugzeugen, Segelflugzeugen und Tragschraubern.
+Auch die Flugplätze, auf denen wirklich mit Tragschraubern, Segelflugzeugen und Kleinflugzeugen geflogen
+wird, haben ein eigenes Modell. In Spanien: Casarrubios, La Juliana, Ocaña, Fuentemilanos, La Cerdanya,
+Cuatro Vientos und Sabadell, mit ihren Hangars und mit abgestellten Kleinflugzeugen, Segelflugzeugen und
+Tragschraubern. Und anderswo: St. Johann in Tirol, Aosta und Gap-Tallard in den Alpen sowie Oshkosh, Friday
+Harbor und Johnson Creek in den USA.
 
 ### Windräder, Masten und Leuchttürme
 

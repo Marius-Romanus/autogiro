@@ -397,8 +397,9 @@ Per atterrare: avvicinati a 80–90 km/h e, a circa 6–8 m dal suolo, tira la c
   riparo. Di giorno, con il sole, ci sono **termiche** (più forti d'estate e secondo il terreno sottostante:
   di più su roccia, paesi e campi secchi, di meno su boschi e campi irrigati, nessuna sull'acqua o di notte)
   che derivano con il vento; di notte l'aria si calma vicino al suolo e il vento aumenta e gira rapidamente
-  mentre sali. Sul mare soffia più forte e più regolare che su una città. In una stanza, tutti trovano le
-  stesse termiche nello stesso posto. Puoi disattivarlo in *Ora e meteo*.
+  mentre sali. In montagna, con il sole, i crinali ti sollevano anche quasi senza vento: è la brezza di
+  pendio. Sul mare soffia più forte e più regolare che su una città. In una stanza, tutti trovano le stesse
+  termiche nello stesso posto. Puoi disattivarlo in *Ora e meteo*.
 
 ## Comandi
 
@@ -536,9 +537,10 @@ Courchevel e Megève, Innsbruck, Gibilterra, London City, Barra sulla spiaggia, 
 Dumont, Queenstown, Telluride, Catalina… In Spagna, anche El Hierro, La Palma, Vigo, San Sebastián e La Seu
 d'Urgell.
 
-Hanno un loro modello anche gli aerodromi spagnoli dove si vola davvero in autogiro e in aliante:
-Casarrubios, La Juliana, Ocaña, Fuentemilanos e La Cerdanya, con i loro hangar e con aerei leggeri, alianti
-e autogiri parcheggiati.
+Hanno un loro modello anche gli aerodromi dove si vola davvero in autogiro, in aliante e con aerei leggeri.
+In Spagna: Casarrubios, La Juliana, Ocaña, Fuentemilanos, La Cerdanya, Cuatro Vientos e Sabadell, con i loro
+hangar e con aerei leggeri, alianti e autogiri parcheggiati. E fuori dalla Spagna: St. Johann in Tirolo,
+Aosta e Gap-Tallard sulle Alpi, e Oshkosh, Friday Harbor e Johnson Creek negli Stati Uniti.
 
 ### Pale eoliche, antenne e fari
 

@@ -400,8 +400,9 @@ Pour atterrir : approchez à 80–90 km/h et, à environ 6–8 m du sol, tirez 
   **thermiques** (plus forts en été et selon le sol en dessous : davantage sur la roche, les villages et les
   champs secs, moins sur la forêt et les cultures irriguées, aucun au-dessus de l'eau ni la nuit) qui
   dérivent avec le vent ; la nuit, l'air se calme près du sol et le vent forcit et tourne vite quand vous
-  montez. Au-dessus de la mer, il souffle plus fort et plus régulièrement qu'au-dessus d'une ville. Dans un
-  salon, tout le monde trouve les mêmes thermiques au même endroit. Vous pouvez le désactiver dans *Heure et
+  montez. En montagne, au soleil, les crêtes vous portent même presque sans vent : c'est la brise de pente.
+  Au-dessus de la mer, il souffle plus fort et plus régulièrement qu'au-dessus d'une ville. Dans un salon,
+  tout le monde trouve les mêmes thermiques au même endroit. Vous pouvez le désactiver dans *Heure et
   météo*.
 
 ## Commandes
@@ -541,9 +542,10 @@ Saint-Barthélemy, les altiports de Courchevel et de Megève, Innsbruck, Gibralt
 plage, Vágar, le Svalbard, Santos Dumont, Queenstown, Telluride, Catalina… En Espagne, aussi El Hierro, La
 Palma, Vigo, Saint-Sébastien et La Seu d'Urgell.
 
-Les aérodromes espagnols où l'on vole vraiment en autogire et en planeur ont aussi leur propre modèle :
-Casarrubios, La Juliana, Ocaña, Fuentemilanos et La Cerdanya, avec leurs hangars et des avions légers, des
-planeurs et des autogires stationnés.
+Les aérodromes où l'on vole vraiment en autogire, en planeur et en avion léger ont aussi leur propre modèle.
+En Espagne : Casarrubios, La Juliana, Ocaña, Fuentemilanos, La Cerdanya, Cuatro Vientos et Sabadell, avec
+leurs hangars et des avions légers, des planeurs et des autogires stationnés. Et ailleurs : St. Johann in
+Tirol, Aoste et Gap-Tallard dans les Alpes, et Oshkosh, Friday Harbor et Johnson Creek aux États-Unis.
 
 ### Éoliennes, antennes et phares
 
