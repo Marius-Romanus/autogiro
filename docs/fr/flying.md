@@ -111,6 +111,12 @@ Le plan de vol du menu vous donne l'**altitude-densité** du départ.
 Si vous vous écrasez, l'appareil se disloque pièce par pièce selon les impacts. Et si vous tirez trop de g ou volez
 trop vite, il se brise en vol (désactivable dans les options de l'appareil). Le rapport vous dit ce qui s'est passé.
 
+- **Chaque matériau casse à sa manière** : la fibre éclate en plaques, les verrières volent en éclats et les tubes et
+  les toiles se plient. Les instruments se fêlent.
+- **Ce que vous percutez souffre aussi** : les arbres se cassent et les murs, les toits et les vitres gardent leur trou.
+  Dans un salon, les autres le voient.
+- **Si vous tombez à l'eau**, la caméra coule avec vous.
+
 ## Replay du vol
 
 Avec `F4` (ou « Voir le replay » après un accident), vous revoyez les 20 dernières minutes depuis n'importe quelle

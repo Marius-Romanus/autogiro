@@ -28,7 +28,7 @@ Vous survolez la planète entière, avec la meilleure photo aérienne et le meil
 [bâtiments](#bâtiments-et-toits) · [monuments](#monuments) · [aéroports](#aéroports) ·
 [obstacles](#éoliennes-antennes-et-phares) · [feux et héliports](#feux-de-piste-papi-et-héliports) ·
 [téléphériques](#téléphériques-télésièges-et-téléskis) · [forêts et cultures](#forêts-et-cultures) · [eau](#eau) ·
-[lignes électriques](#lignes-électriques) · [ponts](#ponts) · [manches à air](#manches-à-air) ·
+[lignes électriques](#lignes-électriques) · [ponts](#ponts-et-tunnels) · [manches à air](#manches-à-air) ·
 [circulation](#circulation-et-villes-la-nuit) · [trafic aérien](#trafic-aérien-sur-les-aérodromes)
 
 ## Les deux décors
@@ -53,6 +53,7 @@ Vous survolez la planète entière, avec la meilleure photo aérienne et le meil
 - **Un champ de recherche** : par code OACI ou IATA, ville, montagne ou coordonnées. Sinon, cliquez où vous voulez et
   choisissez votre cap, au sol ou en vol.
 
+Si votre appareil ne pourrait pas décoller de là, le menu vous le dit et vous explique pourquoi.
 
 ## Bâtiments et toits
 
@@ -63,6 +64,8 @@ Vous survolez la planète entière, avec la meilleure photo aérienne et le meil
 - **Toits d'OpenStreetMap** : là où les bénévoles ont cartographié la forme du toit, elle apparaît telle quelle :
   dômes, flèches, bulbes, minarets… Ceux d'Espagne sont fournis avec le jeu ; ceux du reste du monde (près de 10
   millions) se téléchargent tout seuls par zones là où vous volez.
+- **Des façades de chaque région** : brique à Londres, volets roulants à Madrid, adobe au Caire, commerces au
+  rez-de-chaussée. C'est un style vraisemblable pour chaque lieu et type de bâtiment, pas la façade réelle de chacun.
 - **Bâtiments absents de la carte** : beaucoup de maisons ne sont pas dans OpenStreetMap. En Espagne, le cadastre
   (Catastro) les complète, avec leur vrai nombre d'étages ; en France, en Suisse, au Luxembourg, aux Pays-Bas, en
   Estonie, en Tchéquie, à Vienne, à Tokyo et à Hong Kong, ce sont leurs registres officiels ; et dans le reste du
@@ -81,10 +84,11 @@ Vous survolez la planète entière, avec la meilleure photo aérienne et le meil
   <sub>La cathédrale de Burgos, l'une des 28 d'Espagne à avoir leur propre modèle</sub>
 </p>
 
-Environ 70 monuments et bâtiments ont leur propre modèle 3D, construit d'après des plans, des photos et des mesures
-laser : parmi eux la tour Eiffel, Tower Bridge, les pyramides de Gizeh, l'Acropole, l'Alhambra, l'aqueduc et l'Alcázar
-de Ségovie, le Mont-Saint-Michel, la tour de Pise, la statue de la Liberté, l'opéra de Sydney, la cathédrale
-Saint-Basile, le Christ Rédempteur et les moaïs de Rapa Nui.
+Plus d'une centaine de monuments et d'ensembles historiques ont leur propre modèle 3D, construit d'après des plans, des
+photos et des mesures laser : le Taj Mahal, le Colisée, Saint-Pierre du Vatican, Sainte-Sophie, la Sagrada Família,
+l'Escurial, l'Alhambra, Angkor Vat, la Cité interdite, la Grande Muraille, Pétra, le Machu Picchu, Chichén Itzá, le
+Kremlin, le château de Prague, Versailles, Venise, les pyramides de Gizeh, l'Acropole, le Mont-Saint-Michel, la statue
+de la Liberté, l'opéra de Sydney, le Christ Rédempteur, les moaïs de Rapa Nui…
 
 L'Espagne compte 28 cathédrales (Burgos, León, Saint-Jacques, Séville, Tolède, le Pilar, la Mosquée de Cordoue…), les
 tours de la Castellana et celles de la Plaza de Castilla, le stade Bernabéu, ainsi que l'Alcázar et les remparts de
@@ -103,7 +107,7 @@ des villes et les châteaux d'eau.
 
 Ceux du monde entier ont leurs terminaux vitrés, leurs passerelles d'embarquement, leurs tours de contrôle et des
 avions de ligne stationnés à leurs postes ; la nuit, les projecteurs de l'aire de trafic s'allument.
-Près de 70 ont leur propre modèle :
+Environ 150 aéroports et aérodromes ont leur propre modèle :
 
 - **Les grands** : Madrid-Barajas (les quatre terminaux et le T4S), Barcelone, Palma, Heathrow, Paris-CDG, Francfort,
   Amsterdam, Istanbul, Dubaï, Pékin, Hong Kong, Singapour, Tokyo, Sydney, New York, Los Angeles…
@@ -112,7 +116,13 @@ Près de 70 ont leur propre modèle :
   sur la plage, Vágar, le Svalbard, Santos Dumont, Queenstown, Telluride, Catalina…
 - **Aérodromes d'aviation légère** : Casarrubios, La Juliana, Cuatro Vientos et Sabadell ; St. Johann au Tyrol, Aoste
   et Gap-Tallard dans les Alpes ; Oshkosh, Friday Harbor et Johnson Creek aux États-Unis.
-- **Terrains de vol à voile** : Ocaña, Fuentemilanos et La Cerdanya.
+- **Terrains de vol à voile** : Ocaña, Fuentemilanos et La Cerdanya ; la Wasserkuppe, où est né le vol à voile ;
+  Saint-Auban et Vinon en Provence, Samedan, Rieti, Dunstable, Minden et Omarama.
+- **Les mythiques** : Kitty Hawk, Duxford, Old Warden, Tempelhof, Le Bourget, Mojave, Lakeland, Lake Hood et même la
+  Zone 51.
+
+Les pistes, les voies de circulation et les aires de trafic sont repeintes à partir de leur propre photo : elles sont
+donc nettes au ras du sol, avec leurs numéros, leurs marques et leurs fissures à leur vraie place.
 
 ## Éoliennes, antennes et phares
 
@@ -150,7 +160,7 @@ vous prendre dans ces câbles.
 
 Les arbres sont ceux de chaque endroit : sapins, pins, chênes, oliviers ou palmiers. Les vignes et les champs de
 houblon, de thé et de lavande ont leurs rangs en 3D par-dessus ceux de la photo.
-Ils changent avec la saison.
+Les champs et les arbres [changent avec la saison](weather.md#les-saisons).
 
 ## Eau
 
@@ -171,11 +181,12 @@ pylônes de loin et les câbles nets seulement de près, quand il ne reste presq
 percuter** : un câble qui entre dans le disque rotor brise les pales. Elles aident aussi à naviguer, comme dans la réalité.
 *Menu → Décor → Lignes électriques* les active ou les désactive, même en plein vol.
 
-## Ponts
+## Ponts et tunnels
 
 Les ponts d'OpenStreetMap du monde entier sont en 3D, avec leur tablier au niveau des culées, leurs piles et, selon le
 type, leurs arcs, treillis, haubans ou câbles de suspension. Vous pouvez passer dessous, vous poser et rouler sur le
 tablier ou, si vous calculez mal, les percuter. Ils viennent avec *Bâtiments 3D* dans le menu.
+Là où une route ou une voie ferrée entre dans un tunnel, il y a son entrée.
 
 ## Manches à air
 
@@ -203,10 +214,13 @@ et les fenêtres restent.
 
 ## Trafic aérien sur les aérodromes
 
-Sur l'aérodrome de départ, et sur ceux des environs, il y a d'autres autogires : stationnés, roulant vers le seuil
+Sur l'aérodrome de départ, et sur ceux des environs, il y a d'autres appareils : stationnés, roulant vers le seuil
 qu'impose le vent, au décollage et en tours de piste. Ils se comportent comme sur un terrain sans tour de contrôle :
 personne n'entre sur la piste si elle est occupée, ils attendent, allongent la vent arrière pour faire de la place et
 remettent les gaz s'il le faut. Ils vous traitent comme un pilote de plus.
+
+On y voit voler des autogires, des ULM et le planeur à moteur Taurus, avec les mêmes modèles que ceux que vous pilotez. Ce
+sont aussi ceux que vous verrez stationnés sur les aérodromes.
 
 Vous entendrez leurs moteurs au passage et leurs messages radio (« Casarrubios, EC-GK9, vent arrière main gauche piste
 26, pour un posé-décollé, Casarrubios »), avec la phraséologie et la voix de chaque pays. Ils ne volent que de jour et par beau temps, et

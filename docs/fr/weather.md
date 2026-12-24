@@ -28,7 +28,8 @@ votre point de départ, où qu'il soit : vent et rafales, nuages, température, 
 son heure et sa date.
 
 **Sur cette page :** [le ciel](#le-ciel) · [le mauvais temps](#jours-de-mauvais-temps) · [le vent](#le-vent-connaît-le-relief) ·
-[les thermiques](#les-thermiques) · [l'air du jour](#lair-du-jour)
+[les thermiques](#les-thermiques) · [les saisons](#les-saisons) ·
+[sol mouillé et enneigé](#sol-mouillé-et-enneigé) · [l'air du jour](#lair-du-jour)
 
 ## Le ciel
 
@@ -66,6 +67,25 @@ Le jour, au soleil, montent des bulles d'air chaud. Elles sont plus fortes en é
 davantage sur la roche, les villages et les champs secs, moins sur la forêt et les cultures irriguées, aucune au-dessus
 de l'eau ni la nuit. Elles dérivent avec le vent, et la base des cumulus découle du point de rosée. Les oiseaux
 planeurs en profitent aussi : là où ils spiralent, l'air monte.
+
+## Les saisons
+
+
+La photo du sol est la même toute l'année, alors le jeu la repeint selon la date : le blé verdit, dore et se
+moissonne, le colza fleurit, les hêtraies jaunissent et, en janvier, les arbres à feuilles caduques sont nus. Dans
+l'hémisphère sud, il y a six mois de décalage, et sous les tropiques cela ne change presque pas. La répartition des
+cultures et leurs couleurs sont une estimation, pas la carte de chaque champ.
+
+## Sol mouillé et enneigé
+
+Dans le menu, **Sol** : selon la météo, mouillé ou enneigé même s'il fait soleil, avec les centimètres de neige que
+vous voulez.
+
+- **Enneigé** : les champs, les toits et les arbres se couvrent ; les roues s'enfoncent, freinent, laissent des traces
+  et projettent de la neige.
+- **Mouillé** : la piste brille, a des flaques et éclabousse. Avec beaucoup d'eau et de vitesse, les roues cessent
+  d'accrocher.
+- **Sous la pluie**, chaque goutte tombe à un endroit de la vitre, se joint aux autres et court avec l'air.
 
 ## L'air du jour
 

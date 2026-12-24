@@ -30,8 +30,8 @@ hora e o tempo para todos, e cada um o seu aparelho.
 - **Pela Internet**, o jogo explica-te passo a passo como abrir um túnel gratuito da Cloudflare
   (*Multijogador → Jogar pela Internet*). Os teus amigos podem até entrar sem instalar nada, a partir do Chrome
   ou do Edge.
-- **Cada um com o seu jogo.** Os jogos da família partilham salas: na mesma podem voar autogiros e
-  planadores.
+- **Cada um com o seu jogo.** Os jogos da família partilham salas: na mesma podem voar autogiros, planadores e
+  ultraleves.
 - **O mesmo céu para todos.** Encontram as mesmas nuvens, o mesmo vento e as mesmas térmicas no mesmo
   sítio.
 - **Chat** com `Enter`.

@@ -28,7 +28,7 @@ Voli sul pianeta intero, con la migliore foto aerea e il miglior rilievo pubblic
 [edifici](#edifici-e-tetti) · [monumenti](#monumenti) · [aeroporti](#aeroporti) ·
 [ostacoli](#pale-eoliche-antenne-e-fari) · [luci ed eliporti](#luci-di-pista-papi-ed-eliporti) ·
 [funivie](#funivie-seggiovie-e-skilift) · [boschi e coltivazioni](#boschi-e-coltivazioni) · [acqua](#acqua) ·
-[linee elettriche](#linee-elettriche) · [ponti](#ponti) · [maniche a vento](#maniche-a-vento) ·
+[linee elettriche](#linee-elettriche) · [ponti](#ponti-e-gallerie) · [maniche a vento](#maniche-a-vento) ·
 [traffico](#traffico-e-città-di-notte) · [traffico aereo](#traffico-aereo-negli-aerodromi)
 
 ## I due scenari
@@ -52,6 +52,7 @@ Voli sul pianeta intero, con la migliore foto aerea e il miglior rilievo pubblic
 - **Una casella di ricerca**: per codice ICAO o IATA, città, montagna o coordinate. Oppure clicchi dove vuoi e
   scegli la prua, a terra o in volo.
 
+Se il tuo velivolo non potesse decollare da lì, il menu te lo dice e ti spiega perché.
 
 ## Edifici e tetti
 
@@ -62,6 +63,8 @@ Voli sul pianeta intero, con la migliore foto aerea e il miglior rilievo pubblic
 - **Tetti di OpenStreetMap**: dove i volontari hanno mappato la forma del tetto, la trovi così com'è: cupole,
   guglie, cupole a cipolla, minareti… Quelli della Spagna vengono con il gioco; quelli del resto del mondo (quasi
   10 milioni) si scaricano da soli a zone secondo dove voli.
+- **Facciate di ogni regione**: mattoni a Londra, persiane a Madrid, adobe al Cairo, negozi ai piani terra. È uno
+  stile verosimile per ogni luogo e tipo di edificio, non la facciata reale di ciascuno.
 - **Edifici che mancano sulla mappa**: molte case non sono in OpenStreetMap. In Spagna si completano con il
   Catasto (Catastro), con il loro numero reale di piani; in Francia, Svizzera, Lussemburgo, Paesi Bassi, Estonia,
   Cechia, Vienna, Tokyo e Hong Kong, con i loro registri ufficiali; e nel resto del mondo, con le sagome viste dal
@@ -79,10 +82,11 @@ Voli sul pianeta intero, con la migliore foto aerea e il miglior rilievo pubblic
   <sub>La cattedrale di Burgos, una delle 28 spagnole con un modello proprio</sub>
 </p>
 
-Circa 70 monumenti ed edifici hanno un loro modello 3D, realizzato da piante, foto e misure laser: tra gli altri, la
-Torre Eiffel, il Tower Bridge, le piramidi di Giza, l'Acropoli, l'Alhambra, l'acquedotto e l'Alcázar di Segovia,
-Mont-Saint-Michel, la Torre di Pisa, la Statua della Libertà, l'Opera di Sydney, San Basilio, il Cristo Redentore e
-i moai di Rapa Nui.
+Più di un centinaio di monumenti e complessi storici hanno un loro modello 3D, realizzato da piante, foto e misure
+laser: il Taj Mahal, il Colosseo, San Pietro in Vaticano, Santa Sofia, la Sagrada Família, l'Escorial, l'Alhambra,
+Angkor Wat, la Città Proibita, la Grande Muraglia, Petra, Machu Picchu, Chichén Itzá, il Cremlino, il Castello di
+Praga, Versailles, Venezia, le piramidi di Giza, l'Acropoli, Mont-Saint-Michel, la Statua della Libertà, l'Opera di
+Sydney, il Cristo Redentore, i moai di Rapa Nui…
 
 In Spagna ci sono 28 cattedrali (Burgos, León, Santiago, Siviglia, Toledo, il Pilar, la Moschea di Cordova…), le
 torri della Castellana e quelle di Plaza de Castilla, il Bernabéu e l'Alcázar e le mura di Toledo.
@@ -100,7 +104,7 @@ le mura delle città e le torri dell'acqua.
 
 Quelli di tutto il mondo hanno i loro terminal vetrati, i pontili d'imbarco, le torri di controllo e aerei di linea
 parcheggiati nelle loro piazzole; di notte si accendono i fari del piazzale.
-Quasi 70 hanno un modello proprio:
+Circa 150 aeroporti e aerodromi hanno un modello proprio:
 
 - **I grandi**: Madrid-Barajas (i quattro terminal e il T4S), Barcellona, Palma, Heathrow, Parigi-CDG, Francoforte,
   Amsterdam, Istanbul, Dubai, Pechino, Hong Kong, Singapore, Tokyo, Sydney, New York, Los Angeles…
@@ -109,7 +113,13 @@ Quasi 70 hanno un modello proprio:
   sulla spiaggia, Vágar, le Svalbard, Santos Dumont, Queenstown, Telluride, Catalina…
 - **Aerodromi di volo leggero**: Casarrubios, La Juliana, Cuatro Vientos e Sabadell; St. Johann in Tirolo, Aosta e
   Gap-Tallard sulle Alpi; Oshkosh, Friday Harbor e Johnson Creek negli Stati Uniti.
-- **Campi di volo a vela**: Ocaña, Fuentemilanos e La Cerdanya.
+- **Campi di volo a vela**: Ocaña, Fuentemilanos e La Cerdanya; la Wasserkuppe, dove è nato il volo a vela;
+  Saint-Auban e Vinon in Provenza, Samedan, Rieti, Dunstable, Minden e Omarama.
+- **I mitici**: Kitty Hawk, Duxford, Old Warden, Tempelhof, Le Bourget, Mojave, Lakeland, Lake Hood e perfino
+  l'Area 51.
+
+Le piste, le vie di rullaggio e i piazzali sono ridipinti a partire dalla loro foto, così si vedono nitidi a filo
+del suolo, con i numeri, la segnaletica e le crepe dove sono davvero.
 
 ## Pale eoliche, antenne e fari
 
@@ -146,7 +156,7 @@ cavi.
 
 Gli alberi sono quelli di ogni luogo: abeti, pini, querce, ulivi o palme. Le vigne e i campi di luppolo, di tè e di
 lavanda hanno i loro filari in 3D sopra quelli della foto.
-Cambiano con la stagione.
+I campi e gli alberi [cambiano con la stagione](weather.md#le-stagioni).
 
 ## Acqua
 
@@ -167,11 +177,12 @@ solo da vicino, quando non resta quasi più tempo. **Puoi urtarli**: un cavo che
 le pale. Aiutano anche a navigare, come nella realtà. *Menu → Scenario → Linee elettriche* le toglie o le
 rimette, anche in pieno volo.
 
-## Ponti
+## Ponti e gallerie
 
 I ponti di OpenStreetMap di tutto il mondo sono in 3D, con l'impalcato a livello delle spalle, le loro pile e, a
 seconda del tipo, archi, travature reticolari, stralli o cavi di sospensione. Puoi passarci sotto, atterrare e
 rullare sull'impalcato o, se sbagli i calcoli, schiantartici contro. Vanno insieme agli *Edifici 3D* del menu.
+Dove una strada o una ferrovia entra in una galleria, c'è il suo imbocco.
 
 ## Maniche a vento
 
@@ -197,10 +208,13 @@ nove di sera e poche a notte fonda. *Menu → Scenario → Traffico* toglie i ve
 
 ## Traffico aereo negli aerodromi
 
-All'aerodromo da cui parti, e a quelli vicini, ci sono altri autogiri: parcheggiati, in rullaggio verso la testata
+All'aerodromo da cui parti, e a quelli vicini, ci sono altri velivoli: parcheggiati, in rullaggio verso la testata
 che il vento richiede, in decollo e in circuito. Si comportano come in un campo senza torre: nessuno entra in pista
 se è occupata, aspettano, allungano il sottovento per fare spazio e riattaccano se serve. Trattano te come uno di
 loro.
+
+Volano autogiri, ultraleggeri e l'aliante a motore Taurus, con gli stessi modelli che piloti tu. Sono anche quelli che
+vedrai parcheggiati negli aerodromi.
 
 Sentirai i loro motori quando passano e le loro chiamate radio («Traffico Casarrubios, EC-GK9, sottovento sinistro pista 26,
 per tocca e riparti»), con la fraseologia e la voce di ogni paese. Volano solo di giorno e con bel tempo, e puoi

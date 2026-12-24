@@ -110,6 +110,12 @@ Wenn du abstürzt, zerbricht das Luftfahrzeug Stück für Stück, je nach den Au
 Geschwindigkeit zerbricht es in der Luft (abschaltbar in den Optionen des Luftfahrzeugs). Der Bericht sagt dir, was
 passiert ist.
 
+- **Jedes Material bricht auf seine Art**: Faserverbund springt in Platten ab, Hauben zersplittern, Rohre und
+  Bespannungen verbiegen sich. Die Instrumente bekommen Risse.
+- **Was du triffst, leidet auch**: Bäume knicken um, und Mauern, Dächer und Scheiben bekommen ein Loch. In einem Raum
+  sehen es die anderen.
+- **Stürzt du ins Wasser**, versinkt die Kamera mit dir.
+
 ## Flugwiederholung
 
 Mit `F4` (oder nach einem Absturz „Wiederholung ansehen“) siehst du dir die letzten 20 Minuten aus jeder Kamera noch

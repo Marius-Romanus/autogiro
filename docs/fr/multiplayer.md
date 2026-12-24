@@ -29,8 +29,8 @@ le salon choisit le lieu, l'heure et la météo pour tout le monde, et chacun so
 - **Sur le même Wi-Fi**, ils rejoignent directement avec l'adresse que le jeu leur indique.
 - **Par Internet**, le jeu explique pas à pas comment ouvrir un tunnel Cloudflare gratuit
   (*Multijoueur → Jouer par Internet*). Vos amis peuvent même rejoindre sans rien installer, depuis Chrome ou Edge.
-- **Chacun avec son jeu.** Les jeux de la famille partagent les salons : autogires et planeurs peuvent voler dans le
-  même.
+- **Chacun avec son jeu.** Les jeux de la famille partagent les salons : autogires, planeurs et ULM peuvent voler dans
+  le même.
 - **Le même ciel pour tous.** Vous trouvez les mêmes nuages, le même vent et les mêmes thermiques au même endroit.
 - **Chat** avec `Entrée`.
 

@@ -106,6 +106,12 @@ El plan de vuelo del menú te dice la **altitud de densidad** de la salida.
 Si te la pegas, el aparato se rompe por piezas según los golpes. Y si te pasas de g o de velocidad, se rompe en el
 aire (se puede quitar en las opciones del aparato). El parte te dice qué ha pasado.
 
+- **Cada material se rompe a su manera**: la fibra salta en placas, las cúpulas se hacen añicos y los tubos y las telas
+  se doblan. Los relojes se agrietan.
+- **Lo que golpeas también sufre**: los árboles se parten y los muros, los tejados y los cristales quedan con su
+  agujero. En una sala, los demás lo ven.
+- **Si caes al agua**, la cámara se hunde contigo.
+
 ## Repetición del vuelo
 
 Con `F4` (o «Ver repetición» tras un accidente) vuelves a ver los últimos 20 minutos desde cualquier cámara, a cámara

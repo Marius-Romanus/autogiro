@@ -28,7 +28,7 @@ Vuelas sobre el planeta entero, con la mejor foto aérea y el mejor relieve publ
 [edificios](#edificios-y-tejados) · [monumentos](#monumentos) · [aeropuertos](#aeropuertos) ·
 [obstáculos](#aerogeneradores-antenas-y-faros) · [luces y helipuertos](#luces-de-pista-papi-y-helipuertos) ·
 [teleféricos](#teleféricos-telesillas-y-telesquís) · [bosques y cultivos](#bosques-y-cultivos) · [agua](#agua) ·
-[tendidos eléctricos](#tendidos-eléctricos) · [puentes](#puentes) · [mangas](#mangas-de-viento) ·
+[tendidos eléctricos](#tendidos-eléctricos) · [puentes](#puentes-y-túneles) · [mangas](#mangas-de-viento) ·
 [tráfico](#tráfico-y-ciudades-de-noche) · [tráfico aéreo](#tráfico-aéreo-en-los-aeródromos)
 
 ## Los dos escenarios
@@ -54,6 +54,7 @@ vuelo.
 - **Un buscador**: por código OACI o IATA, ciudad, montaña o coordenadas. Y, si no, pinchas donde quieras y
   eliges rumbo, en el suelo o en vuelo.
 
+Si tu aparato no podría despegar de ahí, el menú te lo dice y te explica por qué.
 
 ## Edificios y tejados
 
@@ -64,6 +65,8 @@ vuelo.
 - **Tejados de OpenStreetMap**: donde los voluntarios han mapeado la forma del tejado sale tal cual: cúpulas,
   chapiteles, bulbos, minaretes… Los de España van con el juego; los del resto del mundo (casi 10 millones) se
   descargan solos por zonas según por dónde vuelas.
+- **Fachadas de cada región**: ladrillo en Londres, persianas en Madrid, adobe en El Cairo, comercios en los
+  bajos. Es un estilo verosímil para cada sitio y tipo de edificio, no la fachada real de cada uno.
 - **Edificios que faltan en el mapa**: muchas casas no están en OpenStreetMap. En España se completan con el
   Catastro, con su número real de plantas; en Francia, Suiza, Luxemburgo, Países Bajos, Estonia, Chequia,
   Viena, Tokio y Hong Kong, con sus registros oficiales; y en el resto del mundo, con las huellas vistas por
@@ -81,10 +84,11 @@ vuelo.
   <sub>La catedral de Burgos, una de las 28 españolas con modelo propio</sub>
 </p>
 
-Unos 70 monumentos y edificios tienen su propio modelo 3D, hecho a partir de planos, fotos y medidas láser:
-entre otros, la torre Eiffel, el Tower Bridge, las pirámides de Guiza, la Acrópolis, la Alhambra, el acueducto y
-el alcázar de Segovia, el Mont-Saint-Michel, la torre de Pisa, la estatua de la Libertad, la Ópera de Sídney,
-San Basilio, el Cristo Redentor y los moáis de Rapa Nui.
+Más de un centenar de monumentos y conjuntos históricos tienen su propio modelo 3D, hecho a partir de planos,
+fotos y medidas láser: el Taj Mahal, el Coliseo, San Pedro del Vaticano, Santa Sofía, la Sagrada Familia, El
+Escorial, la Alhambra, Angkor Wat, la Ciudad Prohibida, la Gran Muralla, Petra, Machu Picchu, Chichén Itzá, el
+Kremlin, el castillo de Praga, Versalles, Venecia, las pirámides de Guiza, la Acrópolis, el Mont-Saint-Michel, la
+estatua de la Libertad, la Ópera de Sídney, el Cristo Redentor, los moáis de Rapa Nui…
 
 En España hay 28 catedrales (Burgos, León, Santiago, Sevilla, Toledo, el Pilar, la Mezquita de Córdoba…), las
 torres de la Castellana y las de la plaza de Castilla, el Bernabéu y el alcázar y las murallas de Toledo.
@@ -102,7 +106,7 @@ están las murallas de las ciudades y los depósitos de agua elevados.
 
 Los de todo el mundo tienen sus terminales acristaladas, sus pasarelas de embarque, sus torres de control y
 aviones de línea aparcados en sus puestos; de noche se encienden los focos de la plataforma.
-Casi 70 tienen modelo propio:
+Unos 150 aeropuertos y aeródromos tienen modelo propio:
 
 - **Los grandes**: Barajas (las cuatro terminales y la T4S), Barcelona, Palma, Heathrow, París-CDG, Fráncfort,
   Ámsterdam, Estambul, Dubái, Pekín, Hong Kong, Singapur, Tokio, Sídney, Nueva York, Los Ángeles…
@@ -111,7 +115,13 @@ Casi 70 tienen modelo propio:
   en la playa, Vágar, Svalbard, Santos Dumont, Queenstown, Telluride, Catalina…
 - **Aeródromos de vuelo ligero**: Casarrubios, La Juliana, Cuatro Vientos y Sabadell; St. Johann en el Tirol,
   Aosta y Gap-Tallard en los Alpes; Oshkosh, Friday Harbor y Johnson Creek en Estados Unidos.
-- **Campos de vuelo a vela**: Ocaña, Fuentemilanos y La Cerdanya.
+- **Campos de vuelo a vela**: Ocaña, Fuentemilanos y La Cerdanya; la Wasserkuppe, donde nació el vuelo a vela;
+  Saint-Auban y Vinon en Provenza, Samedan, Rieti, Dunstable, Minden y Omarama.
+- **Los míticos**: Kitty Hawk, Duxford, Old Warden, Tempelhof, Le Bourget, Mojave, Lakeland, Lake Hood y hasta el
+  Área 51.
+
+Las pistas, las calles de rodaje y las plataformas se repintan a partir de su propia foto, así que se ven
+nítidas a ras de suelo, con sus números, sus marcas y sus grietas donde están de verdad.
 
 ## Aerogeneradores, antenas y faros
 
@@ -148,7 +158,7 @@ temporada y de día, y paran con mucho viento. Cuidado en la montaña: con estos
 
 Los árboles son los de cada sitio: abetos, pinos, robles, olivos o palmeras. Las viñas y los campos de lúpulo,
 de té y de lavanda llevan sus hileras en 3D encima de las de la foto.
-Cambian con la época del año.
+Los campos y los árboles [cambian con la estación](weather.md#las-estaciones).
 
 ## Agua
 
@@ -169,11 +179,12 @@ solo de cerca, cuando ya casi no da tiempo. **Se choca con ellos**: un cable que
 parte las palas. También sirven para navegar, como en la realidad. *Menú → Escenario → Tendidos eléctricos* los
 quita o los pone, también a mitad de vuelo.
 
-## Puentes
+## Puentes y túneles
 
 Los puentes de OpenStreetMap de todo el mundo están en 3D, con su tablero a la altura de los estribos, sus pilas
 y, según el tipo, sus arcos, celosías, tirantes o cables colgantes. Se puede pasar por debajo, posarse y rodar
 por el tablero o, si no calculas bien, chocar con ellos. Van con los *Edificios 3D* del menú.
+Donde una carretera o una vía entra en un túnel, está su boca.
 
 ## Mangas de viento
 
@@ -200,10 +211,13 @@ farolas y las ventanas siguen.
 
 ## Tráfico aéreo en los aeródromos
 
-En el aeródromo del que sales, y en los que tengas cerca, hay otros autogiros: aparcados, rodando a la cabecera
+En el aeródromo del que sales, y en los que tengas cerca, hay otros aparatos: aparcados, rodando a la cabecera
 que toque según el viento, despegando y haciendo circuitos. Se comportan como en un campo sin torre: nadie entra
 en pista si está ocupada, esperan, alargan el viento en cola para dejar hueco y frustran si hace falta. A ti te
 tratan como a uno más.
+
+Vuelan autogiros, ultraligeros y el planeador con motor Taurus, con los mismos modelos que pilotas tú. Son también los
+que verás aparcados en los aeródromos.
 
 Oirás sus motores al pasar y sus llamadas por radio («Casarrubios, EC-GK9, viento en cola izquierda pista 26,
 para toma y despegue»), con la fraseología y la voz de cada país. Solo vuelan de día y con buen tiempo, y se

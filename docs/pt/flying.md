@@ -106,6 +106,12 @@ O plano de voo do menu mostra a **altitude de densidade** da partida.
 Se te despenhas, o aparelho parte-se peça a peça conforme os impactos. E se passares dos g ou da velocidade,
 parte-se no ar (podes desligar isto nas opções do aparelho). O relatório diz-te o que aconteceu.
 
+- **Cada material se parte à sua maneira**: a fibra salta em placas, as cúpulas fazem-se em estilhaços e os tubos
+  e as telas dobram-se. Os indicadores estalam.
+- **Aquilo em que bates também sofre**: as árvores partem-se e os muros, os telhados e os vidros ficam com um
+  buraco. Numa sala, os outros veem-no.
+- **Se caíres na água**, a câmara afunda-se contigo.
+
 ## Repetição do voo
 
 Com `F4` (ou «Ver repetição» depois de um acidente) voltas a ver os últimos 20 minutos a partir de qualquer

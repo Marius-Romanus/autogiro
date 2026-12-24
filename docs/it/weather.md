@@ -28,7 +28,8 @@ partenza, ovunque sia: vento e raffiche, nuvole, temperatura, pressione, nebbia 
 data.
 
 **In questa pagina:** [il cielo](#il-cielo) · [il brutto tempo](#giornate-di-brutto-tempo) · [il vento](#il-vento-conosce-il-terreno) ·
-[le termiche](#le-termiche) · [l'aria del giorno](#laria-del-giorno)
+[le termiche](#le-termiche) · [le stagioni](#le-stagioni) ·
+[suolo bagnato e innevato](#suolo-bagnato-e-innevato) · [l'aria del giorno](#laria-del-giorno)
 
 ## Il cielo
 
@@ -64,6 +65,24 @@ Di giorno, con il sole, salgono bolle d'aria calda. Sono più forti d'estate e d
 più sulla roccia, sui paesi e sui campi asciutti, di meno sui boschi e sui campi irrigati, nessuna sull'acqua né di
 notte. Derivano con il vento, e la base dei cumuli dipende dal punto di rugiada. Anche gli uccelli che veleggiano le
 sfruttano: dove spiralano loro, l'aria sale.
+
+## Le stagioni
+
+
+La foto del suolo è una sola per tutto l'anno, quindi il gioco la ridipinge secondo la data: il grano è verde, si
+indora e si miete, la colza fiorisce, le faggete ingialliscono e a gennaio gli alberi che perdono le foglie sono
+spogli. Nell'emisfero sud è sfasato di mezzo anno, e ai tropici non cambia quasi. La distribuzione delle colture e i
+loro colori sono una stima, non la mappa di ogni campo.
+
+## Suolo bagnato e innevato
+
+Nel menu, **Suolo**: quello che lascia il meteo, oppure bagnato o innevato anche se c'è il sole, con i centimetri di
+neve che vuoi.
+
+- **Innevato**: si coprono i campi, i tetti e gli alberi; le ruote affondano, frenano, lasciano il solco e sollevano
+  neve.
+- **Bagnato**: la pista luccica, ha pozzanghere e schizza. Con molta acqua e velocità le ruote perdono aderenza.
+- **Con la pioggia**, ogni goccia cade in un punto del vetro, si unisce alle altre e scorre con l'aria.
 
 ## L'aria del giorno
 

@@ -116,7 +116,7 @@ Klick auf eines, um [sein Datenblatt](docs/de/aircraft.md) zu lesen.
 ## Installation
 
 **[Lade das Installationsprogramm für Windows herunter](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe)**
-(etwa 80 MB) und führ es aus. Zeigt Windows *„Der Computer wurde durch Windows geschützt“*, klick auf **Weitere
+(etwa 160 MB) und führ es aus. Zeigt Windows *„Der Computer wurde durch Windows geschützt“*, klick auf **Weitere
 Informationen → Trotzdem ausführen**: Das erscheint, weil das Installationsprogramm nicht signiert ist.
 
 <a name="mac"></a><a name="linux"></a>
@@ -141,10 +141,12 @@ Für **[Mac](docs/de/install.md#mac)** und **[Linux](docs/de/install.md#linux)**
 ## Die anderen Spiele der Familie
 
 Alle teilen sich dieselbe Welt, dasselbe Wetter und dieselben Räume, damit jeder mit seinem Luftfahrzeug mitfliegen
-kann.
+kann. Installierst du mehrere, finden sie sich von selbst, und
+[beim Start wählst du, welches du spielst](docs/de/install.md#wenn-du-mehrere-spiele-hast).
 
 <p align="center">
-  <img src="docs/img/juego-planeador-de.png" width="49%" alt="Planeador (Segelflugzeuge): 22 Segelflugzeuge, vom Vereinsflugzeug von 1932 bis zum Nurflügler von 2026. In Entwicklung" />
+  <a href="https://github.com/Marius-Romanus/planeador/blob/main/README.de.md"><img src="docs/img/juego-planeador-de.png" width="49%" alt="Planeador (Segelflugzeuge): 24 Segelflugzeuge, vom Vereinsflugzeug von 1932 bis zum Nurflügler von 2026. Kostenlos für Windows, Mac und Linux" /></a>
+  <a href="https://github.com/Marius-Romanus/ultraligero/blob/main/README.de.md"><img src="docs/img/juego-ultraligero-de.png" width="49%" alt="Ultraligero (Ultraleichtflugzeuge): 23 Ultraleichtflugzeuge, von der Demoiselle von 1909 bis zum elektrischen Senkrechtstarter. Kostenlos für Windows, Mac und Linux" /></a>
 </p>
 
 ## Credits und Lizenz

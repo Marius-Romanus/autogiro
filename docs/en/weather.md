@@ -27,7 +27,8 @@ rain. The **“Live weather”** button brings it all in as it is right now at y
 and gusts, clouds, temperature, pressure, fog or rain, and its local time and date.
 
 **On this page:** [the sky](#the-sky) · [bad weather](#bad-weather-days) · [the wind](#the-wind-knows-the-terrain) ·
-[thermals](#thermals) · [the air of the day](#the-air-of-the-day)
+[thermals](#thermals) · [the seasons](#the-seasons) ·
+[wet and snowy ground](#wet-and-snowy-ground) · [the air of the day](#the-air-of-the-day)
 
 ## The sky
 
@@ -62,6 +63,23 @@ By day, in sunshine, bubbles of warm air rise. They are stronger in summer and d
 over rock, towns and dry fields, less over woods and irrigated land, none over water or at night. They drift with
 the wind, and the cumulus base comes from the dew point. Soaring birds use them too: where they circle, the air
 rises.
+
+## The seasons
+
+
+There is a single ground photo for the whole year, so the game repaints it according to the date: wheat turns
+green, then golden and is harvested, rapeseed flowers, beech woods turn yellow and in January the deciduous trees
+are bare branches. In the southern hemisphere it runs half a year apart, and in the tropics it hardly changes.
+The spread of crops and their colours are an estimate, not the map of each field.
+
+## Wet and snowy ground
+
+In the menu, **Ground**: whatever the weather leaves, or wet or snow-covered even in sunshine, with as many
+centimetres of snow as you like.
+
+- **Snow-covered**: fields, roofs and trees are covered; the wheels sink, drag, leave ruts and throw up snow.
+- **Wet**: the runway shines, has puddles and splashes. With plenty of water and speed the wheels lose their grip.
+- **When it rains**, each drop lands somewhere on the glass, joins the others and runs with the airflow.
 
 ## The air of the day
 

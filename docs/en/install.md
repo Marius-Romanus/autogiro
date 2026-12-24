@@ -30,7 +30,7 @@ one is on [its page](https://github.com/Marius-Romanus/autogiro/releases).
 ## Windows
 
 1. **[Download the installer](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe)**
-   (about 80 MB) and run it. It shows up in your Windows language.
+   (about 160 MB) and run it. It shows up in your Windows language.
 2. The first time, Windows may show *“Windows protected your PC”* because the installer isn't signed: click **More
    info → Run anyway**.
 3. It installs by itself, without administrator rights, and adds a shortcut to your desktop.
@@ -54,7 +54,7 @@ If it says the app “is damaged” instead, open the Terminal app, type
 ## Linux
 
 1. **[Download the AppImage](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Linux.AppImage)**
-   (about 200 MB), which works on any distribution.
+   (about 330 MB), which works on any distribution.
 2. Make it executable: *right click → Properties → Allow executing as program*, or in a terminal
    `chmod +x Autogiro-Linux.AppImage`.
 3. Double-click it. Nothing else to install.
@@ -76,3 +76,12 @@ Mint…) and **[.rpm](https://github.com/Marius-Romanus/autogiro/releases/latest
 
 The game comes up in your computer's language: English, Spanish, Portuguese, Italian, French or German. You can
 change it in the drop-down at the top right of the menu.
+
+## If you have more than one game
+
+[Autogiro](https://github.com/Marius-Romanus/autogiro#english), [Planeador](https://github.com/Marius-Romanus/planeador#english) and [Ultraligero](https://github.com/Marius-Romanus/ultraligero#english) are separate
+programs: each one installs and updates on its own. If you have more than one on your computer, they find each other (on
+Linux, once you have opened each of them) and whichever you start lets you choose which one to play.
+
+To switch later, click the game's name at the top left of the menu. The game you choose takes your language, your controls
+and your general settings with it. From there you can also get to the download page of the ones you don't have.

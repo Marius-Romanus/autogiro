@@ -27,7 +27,8 @@ Knopf **„Aktuelles Wetter“** holt alles so, wie es gerade jetzt an deinem St
 und Böen, Wolken, Temperatur, Luftdruck, Nebel oder Regen sowie Ortszeit und Datum.
 
 **Auf dieser Seite:** [der Himmel](#der-himmel) · [schlechtes Wetter](#schlechtwettertage) · [der Wind](#der-wind-kennt-das-gelände) ·
-[die Thermik](#die-thermik) · [die Luft des Tages](#die-luft-des-tages)
+[die Thermik](#die-thermik) · [die Jahreszeiten](#die-jahreszeiten) ·
+[nasser und verschneiter Boden](#nasser-und-verschneiter-boden) · [die Luft des Tages](#die-luft-des-tages)
 
 ## Der Himmel
 
@@ -63,6 +64,26 @@ Tagsüber und bei Sonne steigen Warmluftblasen auf. Sie sind im Sommer stärker 
 über Fels, Orten und trockenen Feldern, weniger über Wald und bewässertem Land, keine über Wasser und keine nachts.
 Sie driften mit dem Wind, und die Basis der Cumuli ergibt sich aus dem Taupunkt. Auch segelnde Vögel nutzen sie: Wo
 sie kreisen, steigt die Luft.
+
+## Die Jahreszeiten
+
+
+Das Luftbild des Bodens ist das ganze Jahr über dasselbe, deshalb färbt das Spiel es je nach Datum um: Der Weizen
+wird grün, golden und gemäht, der Raps blüht, die Buchenwälder werden gelb, und im Januar stehen die Laubbäume kahl
+da. Auf der Südhalbkugel ist alles um ein halbes Jahr verschoben, und in den Tropen ändert sich fast nichts. Die
+Verteilung der Kulturen und ihre Farben sind eine Schätzung, nicht die Karte jedes Feldes.
+
+## Nasser und verschneiter Boden
+
+Im Menü, **Boden**: so, wie ihn das Wetter hinterlässt, nass oder verschneit auch bei Sonne, mit so vielen
+Zentimetern Schnee, wie du willst.
+
+- **Verschneit**: Felder, Dächer und Bäume sind bedeckt; die Räder sinken ein, bremsen, hinterlassen Spuren und
+  wirbeln Schnee auf.
+- **Nass**: Die Piste glänzt, hat Pfützen und spritzt. Bei viel Wasser und hohem Tempo verlieren die Räder die
+  Haftung.
+- **Bei Regen** landet jeder Tropfen an einer Stelle der Scheibe, vereint sich mit den anderen und läuft im
+  Fahrtwind.
 
 ## Die Luft des Tages
 

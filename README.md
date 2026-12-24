@@ -116,7 +116,7 @@ Pulsa en cualquiera para leer [su ficha](docs/es/aircraft.md).
 ## Instalar
 
 **[Descarga el instalador para Windows](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe)**
-(unos 80 MB) y ábrelo. Si Windows avisa con *«Windows protegió su PC»*, pulsa **Más información → Ejecutar de
+(unos 160 MB) y ábrelo. Si Windows avisa con *«Windows protegió su PC»*, pulsa **Más información → Ejecutar de
 todas formas**: sale porque el instalador no está firmado.
 
 <a name="mac"></a><a name="linux"></a>
@@ -140,10 +140,12 @@ Para **[Mac](docs/es/install.md#mac)** y **[Linux](docs/es/install.md#linux)**, 
 
 ## Los otros juegos de la familia
 
-Todos comparten el mismo mundo, el mismo tiempo y las mismas salas, para volar juntos cada uno con su aparato.
+Todos comparten el mismo mundo, el mismo tiempo y las mismas salas, para volar juntos cada uno con su aparato. Si
+instalas más de uno, se encuentran solos y [al abrirlos eliges a cuál jugar](docs/es/install.md#si-tienes-varios-juegos).
 
 <p align="center">
-  <img src="docs/img/juego-planeador.png" width="49%" alt="Planeador: 22 planeadores, de un velero de club de 1932 al ala volante de 2026. En desarrollo" />
+  <a href="https://github.com/Marius-Romanus/planeador"><img src="docs/img/juego-planeador.png" width="49%" alt="Planeador: 24 planeadores, de un velero de club de 1932 a un ala volante de 2026. Gratis para Windows, Mac y Linux" /></a>
+  <a href="https://github.com/Marius-Romanus/ultraligero"><img src="docs/img/juego-ultraligero.png" width="49%" alt="Ultraligero: 23 ultraligeros, de la Demoiselle de 1909 a uno eléctrico que despega en vertical. Gratis para Windows, Mac y Linux" /></a>
 </p>
 
 ## Créditos y licencia
@@ -275,7 +277,7 @@ Click on any of them to read [its profile](docs/en/aircraft.md).
 ## Install
 
 **[Download the Windows installer](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe)**
-(about 80 MB) and run it. If Windows shows *“Windows protected your PC”*, click **More info → Run anyway**: it
+(about 160 MB) and run it. If Windows shows *“Windows protected your PC”*, click **More info → Run anyway**: it
 appears because the installer isn't signed.
 
 <a name="mac-en"></a><a name="linux-en"></a>
@@ -300,10 +302,12 @@ For **[Mac](docs/en/install.md#mac)** and **[Linux](docs/en/install.md#linux)**,
 ## The other games in the family
 
 They all share the same world, the same weather and the same rooms, so everyone can fly together in their own
-aircraft.
+aircraft. If you install more than one, they find each other and
+[you choose which one to play when you start](docs/en/install.md#if-you-have-more-than-one-game).
 
 <p align="center">
-  <img src="docs/img/juego-planeador-en.png" width="49%" alt="Planeador (gliders): 22 gliders, from a 1932 club glider to a 2026 flying wing. In development" />
+  <a href="https://github.com/Marius-Romanus/planeador#english"><img src="docs/img/juego-planeador-en.png" width="49%" alt="Planeador (gliders): 24 gliders, from a 1932 club glider to a 2026 flying wing. Free for Windows, Mac and Linux" /></a>
+  <a href="https://github.com/Marius-Romanus/ultraligero#english"><img src="docs/img/juego-ultraligero-en.png" width="49%" alt="Ultraligero (ultralights): 23 ultralights, from the 1909 Demoiselle to an electric one that takes off vertically. Free for Windows, Mac and Linux" /></a>
 </p>
 
 ## Credits and licence

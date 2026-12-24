@@ -30,7 +30,7 @@ nouveautés de chacune sont sur [sa page](https://github.com/Marius-Romanus/auto
 ## Windows
 
 1. **[Téléchargez l'installateur](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe)**
-   (environ 80 Mo) et lancez-le. Il s'affiche dans la langue de votre Windows.
+   (environ 160 Mo) et lancez-le. Il s'affiche dans la langue de votre Windows.
 2. La première fois, Windows peut afficher *« Windows a protégé votre ordinateur »* parce que l'installateur n'est pas
    signé : cliquez sur **Informations complémentaires → Exécuter quand même**.
 3. Il s'installe tout seul, sans droits d'administrateur, et crée un raccourci sur le bureau.
@@ -55,7 +55,7 @@ S'il indique plutôt que l'app « est endommagée », ouvrez l'app Terminal, tap
 ## Linux
 
 1. **[Téléchargez l'AppImage](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Linux.AppImage)**
-   (environ 200 Mo), qui fonctionne sur n'importe quelle distribution.
+   (environ 330 Mo), qui fonctionne sur n'importe quelle distribution.
 2. Rendez-la exécutable : *clic droit → Propriétés → Autoriser l'exécution du fichier comme un programme*, ou dans un
    terminal `chmod +x Autogiro-Linux.AppImage`.
 3. Double-cliquez dessus. Rien d'autre à installer.
@@ -77,3 +77,13 @@ Mint…) et en **[.rpm](https://github.com/Marius-Romanus/autogiro/releases/late
 
 Le jeu s'affiche dans la langue de votre ordinateur : espagnol, anglais, portugais, italien, français ou allemand. Elle
 se change dans la liste déroulante en haut à droite du menu.
+
+## Si vous avez plusieurs jeux
+
+[Autogiro](https://github.com/Marius-Romanus/autogiro/blob/main/README.fr.md), [Planeador](https://github.com/Marius-Romanus/planeador/blob/main/README.fr.md) et
+[Ultraligero](https://github.com/Marius-Romanus/ultraligero/blob/main/README.fr.md) sont des programmes distincts : chacun s'installe et se met à jour de
+son côté. Si vous en avez plusieurs sur l'ordinateur, ils se trouvent tout seuls (sous Linux, après avoir ouvert chacun une
+fois) et, quel que soit celui que vous lancez, vous choisissez auquel jouer.
+
+Pour changer ensuite, cliquez sur le nom du jeu, en haut à gauche du menu. Le jeu choisi reprend votre langue, vos commandes
+et vos réglages généraux. De là, vous accédez aussi au téléchargement de ceux qui vous manquent.

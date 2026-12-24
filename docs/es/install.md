@@ -30,7 +30,7 @@ están en [su página](https://github.com/Marius-Romanus/autogiro/releases).
 ## Windows
 
 1. **[Descarga el instalador](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe)**
-   (unos 80 MB) y ábrelo. Sale en el idioma de tu Windows.
+   (unos 160 MB) y ábrelo. Sale en el idioma de tu Windows.
 2. La primera vez Windows puede avisar con *«Windows protegió su PC»* porque el instalador no está firmado: pulsa **Más
    información → Ejecutar de todas formas**.
 3. Se instala solo, sin permisos de administrador, y crea el acceso directo en el escritorio.
@@ -54,7 +54,7 @@ Si en vez de eso dice que la app «está dañada», abre la app Terminal, escrib
 ## Linux
 
 1. **[Descarga el AppImage](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Linux.AppImage)**
-   (unos 200 MB), que vale para cualquier distribución.
+   (unos 330 MB), que vale para cualquier distribución.
 2. Dale permiso de ejecución: *clic derecho → Propiedades → Permitir ejecutar como programa*, o en la terminal
    `chmod +x Autogiro-Linux.AppImage`.
 3. Ábrelo con doble clic. No hace falta instalar nada más.
@@ -76,3 +76,12 @@ openSUSE…); esos piden tu contraseña al instalarse y al actualizarse.
 
 El juego sale en el idioma de tu ordenador: español, inglés, portugués, italiano, francés o alemán. Se cambia en el
 desplegable de arriba a la derecha del menú.
+
+## Si tienes varios juegos
+
+[Autogiro](https://github.com/Marius-Romanus/autogiro), [Planeador](https://github.com/Marius-Romanus/planeador) y [Ultraligero](https://github.com/Marius-Romanus/ultraligero) son programas aparte: cada uno se
+instala y se actualiza por su cuenta. Si tienes más de uno en el ordenador, se encuentran solos (en Linux, después de
+abrir cada uno una vez) y al arrancar cualquiera eliges a cuál jugar.
+
+Para cambiar luego, pulsa el nombre del juego, arriba a la izquierda del menú. El juego que elijas se lleva tu idioma, tus
+mandos y tus ajustes generales. Desde ahí también se llega a la descarga de los que te falten.

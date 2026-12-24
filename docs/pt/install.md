@@ -30,7 +30,7 @@ estão na [sua página](https://github.com/Marius-Romanus/autogiro/releases).
 ## Windows
 
 1. **[Descarrega o instalador](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe)**
-   (cerca de 80 MB) e executa-o. Aparece na língua do teu Windows.
+   (cerca de 160 MB) e executa-o. Aparece na língua do teu Windows.
 2. Da primeira vez, o Windows pode mostrar *«O Windows protegeu o computador»* porque o instalador não está
    assinado: clica em **Mais informações → Executar mesmo assim**.
 3. Instala-se sozinho, sem permissões de administrador, e cria um atalho no ambiente de trabalho.
@@ -54,7 +54,7 @@ Se, em vez disso, disser que a aplicação «está danificada», abre a aplicaç
 ## Linux
 
 1. **[Descarrega o AppImage](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Linux.AppImage)**
-   (cerca de 200 MB), que funciona em qualquer distribuição.
+   (cerca de 330 MB), que funciona em qualquer distribuição.
 2. Torna-o executável: *botão direito → Propriedades → Permitir executar o ficheiro como programa*, ou num
    terminal `chmod +x Autogiro-Linux.AppImage`.
 3. Abre-o com um duplo clique. Não há mais nada a instalar.
@@ -76,3 +76,13 @@ openSUSE…); estes pedem a tua palavra-passe ao instalar e ao atualizar.
 
 O jogo aparece na língua do teu computador: português, espanhol, inglês, italiano, francês ou alemão. Muda-se na
 lista no canto superior direito do menu.
+
+## Se tiveres vários jogos
+
+O [Autogiro](https://github.com/Marius-Romanus/autogiro/blob/main/README.pt.md), o [Planeador](https://github.com/Marius-Romanus/planeador/blob/main/README.pt.md) e o
+[Ultraligero](https://github.com/Marius-Romanus/ultraligero/blob/main/README.pt.md) são programas separados: cada um instala-se e atualiza-se por si. Se
+tiveres mais do que um no computador, encontram-se sozinhos (no Linux, depois de abrires cada um uma vez) e, ao arrancar
+qualquer um, escolhes qual jogar.
+
+Para mudar depois, clica no nome do jogo, no canto superior esquerdo do menu. O jogo que escolheres leva a tua língua, os
+teus comandos e as tuas definições gerais. A partir daí também chegas à página para descarregar os que te faltam.

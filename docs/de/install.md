@@ -30,7 +30,7 @@ Version Neues bringt, steht auf [ihrer Seite](https://github.com/Marius-Romanus/
 ## Windows
 
 1. **[Lade das Installationsprogramm herunter](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe)**
-   (etwa 80 MB) und führ es aus. Es erscheint in der Sprache deines Windows.
+   (etwa 160 MB) und führ es aus. Es erscheint in der Sprache deines Windows.
 2. Beim ersten Mal zeigt Windows vielleicht *„Der Computer wurde durch Windows geschützt“*, weil das
    Installationsprogramm nicht signiert ist: Klick auf **Weitere Informationen → Trotzdem ausführen**.
 3. Es installiert sich von selbst, ohne Administratorrechte, und legt eine Verknüpfung auf deinem Desktop an.
@@ -54,7 +54,7 @@ Meldet er stattdessen, die App sei „beschädigt“, öffne die App „Terminal
 ## Linux
 
 1. **[Lade das AppImage herunter](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Linux.AppImage)**
-   (etwa 200 MB), das auf jeder Distribution läuft.
+   (etwa 330 MB), das auf jeder Distribution läuft.
 2. Mach es ausführbar: *Rechtsklick → Eigenschaften → Ausführen der Datei als Programm erlauben* oder in einem
    Terminal `chmod +x Autogiro-Linux.AppImage`.
 3. Doppelklick darauf. Sonst musst du nichts installieren.
@@ -76,3 +76,13 @@ openSUSE …); die fragen beim Installieren und Aktualisieren nach deinem Passwo
 
 Das Spiel erscheint in der Sprache deines Computers: Deutsch, Spanisch, Englisch, Portugiesisch, Italienisch oder
 Französisch. Umstellen kannst du sie in der Auswahlliste oben rechts im Menü.
+
+## Wenn du mehrere Spiele hast
+
+[Autogiro](https://github.com/Marius-Romanus/autogiro/blob/main/README.de.md), [Planeador](https://github.com/Marius-Romanus/planeador/blob/main/README.de.md) und
+[Ultraligero](https://github.com/Marius-Romanus/ultraligero/blob/main/README.de.md) sind eigene Programme: Jedes wird für sich installiert und
+aktualisiert. Hast du mehr als eines auf dem Computer, finden sie sich von selbst (unter Linux, nachdem du jedes einmal
+geöffnet hast), und egal, welches du startest, du wählst aus, welches du spielen willst.
+
+Um später zu wechseln, klick oben links im Menü auf den Namen des Spiels. Das gewählte Spiel übernimmt deine Sprache, deine
+Steuerung und deine allgemeinen Einstellungen. Von dort kommst du auch zum Download der Spiele, die dir noch fehlen.

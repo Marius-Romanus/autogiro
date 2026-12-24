@@ -109,6 +109,12 @@ If you crash, the aircraft breaks apart piece by piece depending on the impacts.
 fly too fast, it breaks up in the air (you can turn this off in the aircraft options). The report tells you what
 happened.
 
+- **Each material breaks in its own way**: composite bursts into plates, canopies shatter and tubes and fabric
+  bend. The gauges crack.
+- **What you hit suffers too**: trees snap and walls, roofs and windows are left with a hole. In a room, the
+  others see it.
+- **If you fall into the water**, the camera sinks with you.
+
 ## Flight replay
 
 With `F4` (or “Watch replay” after a crash) you watch the last 20 minutes again from any camera, in slow motion or

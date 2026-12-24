@@ -28,7 +28,7 @@ You fly over the whole planet, with the best aerial photo and the best published
 [buildings](#buildings-and-roofs) · [landmarks](#landmarks) · [airports](#airports) ·
 [obstacles](#wind-turbines-masts-and-lighthouses) · [lights and heliports](#runway-lights-papi-and-heliports) ·
 [cable cars](#cable-cars-chairlifts-and-ski-tows) · [forests and crops](#forests-and-crops) · [water](#water) ·
-[power lines](#power-lines) · [bridges](#bridges) · [windsocks](#windsocks) ·
+[power lines](#power-lines) · [bridges](#bridges-and-tunnels) · [windsocks](#windsocks) ·
 [traffic](#traffic-and-cities-at-night) · [air traffic](#air-traffic-at-the-airfields)
 
 ## The two sceneries
@@ -53,6 +53,7 @@ You fly over the whole planet, with the best aerial photo and the best published
 - **A search box**: by ICAO or IATA code, city, mountain or coordinates. Or just click anywhere and choose your
   heading, on the ground or in flight.
 
+If your aircraft could not take off from there, the menu tells you and explains why.
 
 ## Buildings and roofs
 
@@ -63,6 +64,8 @@ You fly over the whole planet, with the best aerial photo and the best published
 - **OpenStreetMap roofs**: wherever volunteers have mapped the roof shape, that is what you get: domes, spires,
   onion domes, minarets… Spain's come with the game; the rest of the world's (almost 10 million) download by
   themselves, area by area, wherever you fly.
+- **Façades of each region**: brick in London, roller shutters in Madrid, adobe in Cairo, shops on the ground
+  floor. It is a believable style for each place and type of building, not the real façade of each one.
 - **Buildings missing from the map**: many houses are not in OpenStreetMap. In Spain they are filled in from the
   Land Registry (Catastro), with their real number of floors; in France, Switzerland, Luxembourg, the
   Netherlands, Estonia, Czechia, Vienna, Tokyo and Hong Kong, from their official registries; and in the rest of
@@ -81,10 +84,11 @@ You fly over the whole planet, with the best aerial photo and the best published
   <sub>Burgos Cathedral, one of the 28 in Spain with their own model</sub>
 </p>
 
-About 70 landmarks and buildings have their own 3D model, built from plans, photos and laser measurements:
-among others, the Eiffel Tower, Tower Bridge, the pyramids of Giza, the Acropolis, the Alhambra, Segovia's
-aqueduct and Alcázar, Mont-Saint-Michel, the Leaning Tower of Pisa, the Statue of Liberty, the Sydney Opera
-House, Saint Basil's, Christ the Redeemer and the moai of Rapa Nui.
+More than a hundred landmarks and historic sites have their own 3D model, built from plans, photos and laser
+measurements: the Taj Mahal, the Colosseum, St Peter's in the Vatican, Hagia Sophia, the Sagrada Família, El
+Escorial, the Alhambra, Angkor Wat, the Forbidden City, the Great Wall, Petra, Machu Picchu, Chichén Itzá, the
+Kremlin, Prague Castle, Versailles, Venice, the pyramids of Giza, the Acropolis, Mont-Saint-Michel, the Statue
+of Liberty, the Sydney Opera House, Christ the Redeemer, the moai of Rapa Nui…
 
 Spain has 28 cathedrals (Burgos, León, Santiago, Seville, Toledo, El Pilar, the Mosque-Cathedral of Córdoba…),
 the Castellana and Plaza de Castilla towers, the Bernabéu stadium, and Toledo's Alcázar and city walls.
@@ -102,7 +106,7 @@ there are city walls and water towers.
 
 Airports all over the world have their glass terminals, their jet bridges, their control towers and airliners
 parked at their stands; at night the apron floodlights come on.
-Almost 70 have their own model:
+About 150 airports and airfields have their own model:
 
 - **The big ones**: Madrid-Barajas (all four terminals and the T4S), Barcelona, Palma, Heathrow, Paris-CDG,
   Frankfurt, Amsterdam, Istanbul, Dubai, Beijing, Hong Kong, Singapore, Tokyo, Sydney, New York, Los Angeles…
@@ -111,7 +115,13 @@ Almost 70 have their own model:
   City, Barra on the beach, Vágar, Svalbard, Santos Dumont, Queenstown, Telluride, Catalina…
 - **Light aviation airfields**: Casarrubios, La Juliana, Cuatro Vientos and Sabadell; St. Johann in Tirol, Aosta
   and Gap-Tallard in the Alps; Oshkosh, Friday Harbor and Johnson Creek in the United States.
-- **Gliding sites**: Ocaña, Fuentemilanos and La Cerdanya.
+- **Gliding sites**: Ocaña, Fuentemilanos and La Cerdanya; the Wasserkuppe, where gliding was born;
+  Saint-Auban and Vinon in Provence, Samedan, Rieti, Dunstable, Minden and Omarama.
+- **The legendary ones**: Kitty Hawk, Duxford, Old Warden, Tempelhof, Le Bourget, Mojave, Lakeland, Lake Hood
+  and even Area 51.
+
+Runways, taxiways and aprons are repainted from their own photo, so they look sharp at ground level, with their
+numbers, markings and cracks where they really are.
 
 ## Wind turbines, masts and lighthouses
 
@@ -149,7 +159,7 @@ these cables too.
 
 The trees are those of each place: firs, pines, oaks, olive trees or palms. The vineyards and the hop, tea and
 lavender fields have 3D rows on top of the ones in the photo.
-They change with the time of year.
+Fields and trees [change with the season](weather.md#the-seasons).
 
 ## Water
 
@@ -170,11 +180,12 @@ wires sharp only up close, when there's hardly any time left. **You can hit them
 rotor disc breaks the blades. They also help you navigate, as in real life. *Menu → Scenery → Power lines*
 turns them on or off, even in mid-flight.
 
-## Bridges
+## Bridges and tunnels
 
 OpenStreetMap bridges all over the world are in 3D, with their deck level with the abutments, their piers and,
 depending on the type, their arches, trusses, stays or suspension cables. You can fly under them, land and taxi
 on the deck or, if you misjudge it, crash into them. They come with *3D buildings* in the menu.
+Where a road or a railway goes into a tunnel, its mouth is there.
 
 ## Windsocks
 
@@ -201,10 +212,13 @@ vehicles; the street lamps and windows stay.
 
 ## Air traffic at the airfields
 
-At the airfield you depart from, and at the ones nearby, there are other gyroplanes: parked, taxiing to
+At the airfield you depart from, and at the ones nearby, there are other aircraft: parked, taxiing to
 whichever runway end the wind calls for, taking off and flying circuits. They behave as they would at an
 uncontrolled field: nobody enters the runway while it is occupied, they wait, extend downwind to make room and
 go around when they have to. They treat you as one more pilot.
+
+Gyroplanes, ultralights and the Taurus motor glider fly there, using the same models you fly. They are also the ones
+you'll see parked at the airfields.
 
 You'll hear their engines as they pass and their radio calls (“Casarrubios traffic, EC-GK9,
 left downwind runway 26, touch and go”), with each country's phraseology and voice. They only fly in daylight

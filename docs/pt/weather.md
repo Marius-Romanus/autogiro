@@ -27,7 +27,8 @@ visibilidade e a chuva. O botão **«Tempo real»** traz tudo como está neste m
 seja onde for: vento e rajadas, nuvens, temperatura, pressão, nevoeiro ou chuva, e a sua hora e data.
 
 **Nesta página:** [o céu](#o-céu) · [o mau tempo](#dias-de-mau-tempo) · [o vento](#o-vento-conhece-o-terreno) ·
-[as térmicas](#as-térmicas) · [o ar do dia](#o-ar-do-dia)
+[as térmicas](#as-térmicas) · [as estações](#as-estações) ·
+[solo molhado e com neve](#solo-molhado-e-com-neve) · [o ar do dia](#o-ar-do-dia)
 
 ## O céu
 
@@ -62,6 +63,24 @@ De dia, com sol, sobem bolhas de ar quente. São mais fortes no verão e depende
 rocha, as povoações e os campos secos, menos sobre a floresta e o regadio, nenhuma sobre a água nem de noite.
 Derivam com o vento, e a base dos cúmulos sai do ponto de orvalho. As aves que planam também as aproveitam:
 onde elas enrolam, o ar sobe.
+
+## As estações
+
+
+A foto do solo é uma só para todo o ano, por isso o jogo repinta-a conforme a data: o trigo fica verde, doura e
+é ceifado, a colza floresce, os faiais ficam amarelos e em janeiro as árvores de folha caduca estão só com os
+ramos. No hemisfério sul há meio ano de diferença, e nos trópicos quase não muda. A distribuição das culturas e
+as suas cores são uma estimativa, não o mapa de cada campo.
+
+## Solo molhado e com neve
+
+No menu, **Solo**: o que o tempo deixar, molhado ou com neve mesmo que esteja sol, com os centímetros de neve
+que quiseres.
+
+- **Com neve**: cobrem-se os campos, os telhados e as árvores; as rodas enterram-se, travam, deixam rasto e
+  levantam neve.
+- **Molhado**: a pista brilha, tem poças e salpica. Com muita água e velocidade as rodas deixam de agarrar.
+- **Com chuva**, cada gota cai num sítio do vidro, junta-se às outras e corre com o ar.
 
 ## O ar do dia
 

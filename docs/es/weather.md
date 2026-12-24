@@ -27,7 +27,8 @@ la visibilidad y la lluvia. El botón **«Tiempo real»** lo trae todo tal como 
 donde esté: viento y rachas, nubes, temperatura, presión, niebla o lluvia, y su hora y su fecha.
 
 **En esta página:** [el cielo](#el-cielo) · [el mal tiempo](#días-de-mal-tiempo) · [el viento](#el-viento-entiende-el-terreno) ·
-[las térmicas](#las-térmicas) · [el aire del día](#el-aire-del-día)
+[las térmicas](#las-térmicas) · [las estaciones](#las-estaciones) ·
+[suelo mojado y nevado](#suelo-mojado-y-nevado) · [el aire del día](#el-aire-del-día)
 
 ## El cielo
 
@@ -63,6 +64,24 @@ De día, con sol, salen burbujas de aire caliente. Son más fuertes en verano y 
 sobre la roca, los pueblos y los campos secos, menos sobre el bosque y el regadío, ninguna sobre el agua ni de
 noche. Derivan con el viento, y la base de los cúmulos sale del punto de rocío. Las aves que planean también las
 aprovechan: donde viran ellas, sube el aire.
+
+## Las estaciones
+
+
+La foto del suelo es una sola para todo el año, así que el juego la repinta según la fecha: el trigo verdea, se
+dora y se siega, la colza florece, los hayedos se ponen amarillos y en enero los árboles que pierden la hoja están
+en las ramas. En el hemisferio sur va con medio año de diferencia, y en los trópicos casi no cambia. El reparto de
+cultivos y sus colores son una estimación, no el mapa de cada campo.
+
+## Suelo mojado y nevado
+
+En el menú, **Suelo**: el que deje el tiempo, mojado o nevado aunque haga sol, con los centímetros de nieve que
+quieras.
+
+- **Nevado**: se cubren los campos, los tejados y los árboles; las ruedas se hunden, frenan, dejan rodada y
+  levantan nieve.
+- **Mojado**: la pista brilla, tiene charcos y salpica. Con mucha agua y velocidad las ruedas dejan de agarrar.
+- **Con lluvia**, cada gota cae en un sitio del cristal, se junta con las demás y corre con el aire.
 
 ## El aire del día
 

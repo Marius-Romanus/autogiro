@@ -28,7 +28,7 @@ Du fliegst über den ganzen Planeten, mit dem besten veröffentlichten Luftbild 
 [Gebäude](#gebäude-und-dächer) · [Wahrzeichen](#wahrzeichen) · [Flughäfen](#flughäfen) ·
 [Hindernisse](#windräder-masten-und-leuchttürme) · [Lichter und Heliports](#pistenlichter-papi-und-heliports) ·
 [Seilbahnen](#seilbahnen-sessellifte-und-schlepplifte) · [Wälder und Felder](#wälder-und-felder) · [Wasser](#wasser) ·
-[Stromleitungen](#stromleitungen) · [Brücken](#brücken) · [Windsäcke](#windsäcke) ·
+[Stromleitungen](#stromleitungen) · [Brücken](#brücken-und-tunnel) · [Windsäcke](#windsäcke) ·
 [Verkehr](#verkehr-und-städte-bei-nacht) · [Flugverkehr](#flugverkehr-an-den-flugplätzen)
 
 ## Die zwei Szenerien
@@ -52,6 +52,7 @@ Du fliegst über den ganzen Planeten, mit dem besten veröffentlichten Luftbild 
 - **Ein Suchfeld**: nach ICAO- oder IATA-Code, Stadt, Berg oder Koordinaten. Und sonst klickst du irgendwohin und
   wählst deinen Kurs, am Boden oder im Flug.
 
+Könnte dein Luftfahrzeug dort nicht starten, sagt es dir das Menü und erklärt, warum.
 
 ## Gebäude und Dächer
 
@@ -62,6 +63,8 @@ Du fliegst über den ganzen Planeten, mit dem besten veröffentlichten Luftbild 
 - **Dächer aus OpenStreetMap**: Wo Freiwillige die Dachform kartiert haben, bekommst du genau die: Kuppeln, Turmhelme,
   Zwiebeltürme, Minarette … Die von Spanien kommen mit dem Spiel; die des Rests der Welt (fast 10 Millionen) laden
   sich von selbst in Zonen herunter, je nachdem, wo du fliegst.
+- **Fassaden jeder Region**: Backstein in London, Rollläden in Madrid, Lehm in Kairo, Läden im Erdgeschoss. Es ist
+  ein glaubwürdiger Stil für jeden Ort und Gebäudetyp, nicht die echte Fassade jedes Hauses.
 - **Gebäude, die auf der Karte fehlen**: Viele Häuser stehen nicht in OpenStreetMap. In Spanien werden sie aus dem
   Kataster (Catastro) ergänzt, mit ihrer echten Anzahl an Stockwerken; in Frankreich, der Schweiz, Luxemburg, den
   Niederlanden, Estland, Tschechien, Wien, Tokio und Hongkong aus den amtlichen Registern; und im Rest der Welt aus
@@ -79,10 +82,11 @@ Du fliegst über den ganzen Planeten, mit dem besten veröffentlichten Luftbild 
   <sub>Die Kathedrale von Burgos, eine von 28 in Spanien mit eigenem Modell</sub>
 </p>
 
-Rund 70 Wahrzeichen und Gebäude haben ein eigenes 3D-Modell, gebaut nach Plänen, Fotos und Lasermessungen: darunter
-der Eiffelturm, die Tower Bridge, die Pyramiden von Gizeh, die Akropolis, die Alhambra, das Aquädukt und der Alcázar
-von Segovia, der Mont-Saint-Michel, der Schiefe Turm von Pisa, die Freiheitsstatue, das Opernhaus von Sydney, die
-Basilius-Kathedrale, der Cristo Redentor und die Moai von Rapa Nui.
+Über hundert Wahrzeichen und historische Ensembles haben ein eigenes 3D-Modell, gebaut nach Plänen, Fotos und
+Lasermessungen: das Taj Mahal, das Kolosseum, der Petersdom, die Hagia Sophia, die Sagrada Família, der Escorial, die
+Alhambra, Angkor Wat, die Verbotene Stadt, die Chinesische Mauer, Petra, Machu Picchu, Chichén Itzá, der Kreml, die
+Prager Burg, Versailles, Venedig, die Pyramiden von Gizeh, die Akropolis, der Mont-Saint-Michel, die
+Freiheitsstatue, das Opernhaus von Sydney, der Cristo Redentor, die Moai von Rapa Nui …
 
 In Spanien sind es 28 Kathedralen (Burgos, León, Santiago, Sevilla, Toledo, El Pilar, die Mezquita von Córdoba …),
 die Türme der Castellana und der Plaza de Castilla, das Bernabéu-Stadion sowie der Alcázar und die Stadtmauern von
@@ -101,7 +105,7 @@ Stadtmauern und Wassertürme.
 
 Flughäfen auf der ganzen Welt haben ihre verglasten Terminals, Fluggastbrücken, Kontrolltürme und auf ihren Positionen
 geparkte Verkehrsflugzeuge; nachts gehen die Vorfeldscheinwerfer an.
-Fast 70 haben ein eigenes Modell:
+Rund 150 Flughäfen und Flugplätze haben ein eigenes Modell:
 
 - **Die großen**: Barajas (alle vier Terminals und das T4S), Barcelona, Palma, Heathrow, Paris-CDG, Frankfurt,
   Amsterdam, Istanbul, Dubai, Peking, Hongkong, Singapur, Tokio, Sydney, New York, Los Angeles …
@@ -110,7 +114,13 @@ Fast 70 haben ein eigenes Modell:
   am Strand, Vágar, Spitzbergen, Santos Dumont, Queenstown, Telluride, Catalina …
 - **Plätze für die leichte Fliegerei**: Casarrubios, La Juliana, Cuatro Vientos und Sabadell; St. Johann in Tirol,
   Aosta und Gap-Tallard in den Alpen; Oshkosh, Friday Harbor und Johnson Creek in den USA.
-- **Segelfluggelände**: Ocaña, Fuentemilanos und La Cerdanya.
+- **Segelfluggelände**: Ocaña, Fuentemilanos und La Cerdanya; die Wasserkuppe, wo der Segelflug geboren wurde;
+  Saint-Auban und Vinon in der Provence, Samedan, Rieti, Dunstable, Minden und Omarama.
+- **Die Legenden**: Kitty Hawk, Duxford, Old Warden, Tempelhof, Le Bourget, Mojave, Lakeland, Lake Hood und sogar die
+  Area 51.
+
+Pisten, Rollwege und Vorfelder werden anhand ihres eigenen Luftbilds neu gezeichnet und sehen so auch in Bodennähe
+scharf aus, mit ihren Nummern, Markierungen und Rissen dort, wo sie wirklich sind.
 
 ## Windräder, Masten und Leuchttürme
 
@@ -148,7 +158,7 @@ kannst du hängen bleiben.
 
 Die Bäume sind die des jeweiligen Ortes: Tannen, Kiefern, Eichen, Olivenbäume oder Palmen. Weinberge sowie Hopfen-,
 Tee- und Lavendelfelder haben ihre Reihen in 3D über denen im Foto.
-Sie verändern sich mit der Jahreszeit.
+Felder und Bäume [verändern sich mit der Jahreszeit](weather.md#die-jahreszeiten).
 
 ## Wasser
 
@@ -169,11 +179,12 @@ schon von weitem und die Seile erst aus der Nähe scharf, wenn kaum noch Zeit bl
 das in die Rotorscheibe gerät, bricht die Blätter. Sie helfen dir auch bei der Navigation, wie in Wirklichkeit.
 *Menü → Szenerie → Stromleitungen* schaltet sie ein oder aus, auch mitten im Flug.
 
-## Brücken
+## Brücken und Tunnel
 
 Die Brücken aus OpenStreetMap auf der ganzen Welt sind in 3D, mit ihrer Fahrbahn auf Höhe der Widerlager, ihren
 Pfeilern und je nach Typ ihren Bögen, Fachwerken, Schrägseilen oder Tragseilen. Du kannst unter ihnen durchfliegen, auf
 der Fahrbahn landen und rollen oder, wenn du dich verschätzt, gegen sie prallen. Sie kommen mit *3D-Gebäude* im Menü.
+Wo eine Straße oder eine Bahnlinie in einen Tunnel führt, ist sein Portal.
 
 ## Windsäcke
 
@@ -200,10 +211,13 @@ entfernt die Fahrzeuge; Straßenlaternen und Fenster bleiben.
 
 ## Flugverkehr an den Flugplätzen
 
-Auf dem Flugplatz, von dem du startest, und auf denen in der Nähe gibt es andere Tragschrauber: abgestellt, rollend zu
+Auf dem Flugplatz, von dem du startest, und auf denen in der Nähe gibt es andere Luftfahrzeuge: abgestellt, rollend zu
 dem Pistenende, das der Wind verlangt, beim Start und auf Platzrunden. Sie verhalten sich wie auf einem Platz ohne
 Tower: Niemand rollt auf die Piste, solange sie belegt ist, sie warten, verlängern den Gegenanflug, um Platz zu
 machen, und starten durch, wenn es sein muss. Dich behandeln sie wie einen weiteren Piloten.
+
+Es fliegen Tragschrauber, Ultraleichtflugzeuge und der Motorsegler Taurus, mit denselben Modellen, die du selbst fliegst.
+Sie sind es auch, die du auf den Flugplätzen abgestellt siehst.
 
 Du hörst ihre Motoren, wenn sie vorbeifliegen, und ihre Funksprüche („Casarrubios Radio, EC-GK9, im linken Gegenanflug
 Piste 26, zum Aufsetzen und Durchstarten“), mit der Phraseologie und der Stimme jedes Landes. Sie fliegen nur bei

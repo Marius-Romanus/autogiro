@@ -30,7 +30,7 @@ nella [sua pagina](https://github.com/Marius-Romanus/autogiro/releases).
 ## Windows
 
 1. **[Scarica il programma di installazione](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe)**
-   (circa 80 MB) ed eseguilo. Appare nella lingua del tuo Windows.
+   (circa 160 MB) ed eseguilo. Appare nella lingua del tuo Windows.
 2. La prima volta Windows potrebbe mostrare *«Windows ha protetto il PC»* perché il programma di installazione non
    è firmato: fai clic su **Ulteriori informazioni → Esegui comunque**.
 3. Si installa da solo, senza permessi di amministratore, e aggiunge un collegamento al desktop.
@@ -54,7 +54,7 @@ Se invece dice che l'app «è danneggiata», apri l'app Terminale, scrivi
 ## Linux
 
 1. **[Scarica l'AppImage](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Linux.AppImage)**
-   (circa 200 MB), che funziona su qualsiasi distribuzione.
+   (circa 330 MB), che funziona su qualsiasi distribuzione.
 2. Rendila eseguibile: *tasto destro → Proprietà → Consenti l'esecuzione del file come programma*, oppure in un
    terminale `chmod +x Autogiro-Linux.AppImage`.
 3. Aprila con un doppio clic. Non serve installare nient'altro.
@@ -76,3 +76,13 @@ Mint…) e **[.rpm](https://github.com/Marius-Romanus/autogiro/releases/latest/d
 
 Il gioco si apre nella lingua del tuo computer: italiano, spagnolo, inglese, portoghese, francese o tedesco. Si
 cambia nel menu a tendina in alto a destra.
+
+## Se hai più giochi
+
+[Autogiro](https://github.com/Marius-Romanus/autogiro/blob/main/README.it.md), [Planeador](https://github.com/Marius-Romanus/planeador/blob/main/README.it.md) e
+[Ultraligero](https://github.com/Marius-Romanus/ultraligero/blob/main/README.it.md) sono programmi separati: ognuno si installa e si aggiorna per conto
+suo. Se ne hai più di uno sul computer, si trovano da soli (su Linux, dopo averli aperti una volta ciascuno) e all'avvio di
+uno qualsiasi scegli a quale giocare.
+
+Per cambiare in seguito, fai clic sul nome del gioco, in alto a sinistra nel menu. Il gioco che scegli porta con sé la tua
+lingua, i tuoi comandi e le tue impostazioni generali. Da lì arrivi anche alla pagina per scaricare quelli che ti mancano.

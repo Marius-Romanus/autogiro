@@ -30,8 +30,8 @@ il meteo per tutti, e ognuno il suo velivolo.
 - **Via Internet**, il gioco ti spiega passo per passo come aprire un tunnel gratuito di Cloudflare
   (*Multigiocatore → Gioca via Internet*). I tuoi amici possono entrare persino senza installare nulla, da Chrome o
   Edge.
-- **Ognuno con il suo gioco.** I giochi della famiglia condividono le stanze: nella stessa possono volare autogiri
-  e alianti.
+- **Ognuno con il suo gioco.** I giochi della famiglia condividono le stanze: nella stessa possono volare autogiri,
+  alianti e ultraleggeri.
 - **Lo stesso cielo per tutti.** Trovate le stesse nuvole, lo stesso vento e le stesse termiche nello stesso posto.
 - **Chat** con `Invio`.
 

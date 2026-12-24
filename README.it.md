@@ -115,7 +115,7 @@ Clicca su uno qualsiasi per leggere [la sua scheda](docs/it/aircraft.md).
 ## Installazione
 
 **[Scarica il programma di installazione per Windows](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe)**
-(circa 80 MB) ed eseguilo. Se Windows mostra *«Windows ha protetto il PC»*, fai clic su **Ulteriori informazioni →
+(circa 160 MB) ed eseguilo. Se Windows mostra *«Windows ha protetto il PC»*, fai clic su **Ulteriori informazioni →
 Esegui comunque**: compare perché il programma di installazione non è firmato.
 
 <a name="mac"></a><a name="linux"></a>
@@ -140,9 +140,11 @@ Per **[Mac](docs/it/install.md#mac)** e **[Linux](docs/it/install.md#linux)**, e
 ## Gli altri giochi della famiglia
 
 Condividono tutti lo stesso mondo, lo stesso meteo e le stesse stanze, per volare insieme, ognuno con il suo velivolo.
+Se ne installi più di uno, si trovano da soli e [all'avvio scegli a quale giocare](docs/it/install.md#se-hai-più-giochi).
 
 <p align="center">
-  <img src="docs/img/juego-planeador-it.png" width="49%" alt="Planeador (alianti): 22 alianti, da un aliante da club del 1932 all'ala volante del 2026. In sviluppo" />
+  <a href="https://github.com/Marius-Romanus/planeador/blob/main/README.it.md"><img src="docs/img/juego-planeador-it.png" width="49%" alt="Planeador (alianti): 24 alianti, da un aliante da club del 1932 a un'ala volante del 2026. Gratis per Windows, Mac e Linux" /></a>
+  <a href="https://github.com/Marius-Romanus/ultraligero/blob/main/README.it.md"><img src="docs/img/juego-ultraligero-it.png" width="49%" alt="Ultraligero (ultraleggeri): 23 ultraleggeri, dalla Demoiselle del 1909 a uno elettrico che decolla in verticale. Gratis per Windows, Mac e Linux" /></a>
 </p>
 
 ## Crediti e licenza

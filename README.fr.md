@@ -116,7 +116,7 @@ Cliquez sur l'un d'eux pour lire [sa fiche](docs/fr/aircraft.md).
 ## Installation
 
 **[Téléchargez l'installateur pour Windows](https://github.com/Marius-Romanus/autogiro/releases/latest/download/Autogiro-Setup.exe)**
-(environ 80 Mo) et lancez-le. Si Windows affiche *« Windows a protégé votre ordinateur »*, cliquez sur
+(environ 160 Mo) et lancez-le. Si Windows affiche *« Windows a protégé votre ordinateur »*, cliquez sur
 **Informations complémentaires → Exécuter quand même** : cela vient du fait que l'installateur n'est pas signé.
 
 <a name="mac"></a><a name="linux"></a>
@@ -140,10 +140,13 @@ Pour **[Mac](docs/fr/install.md#mac)** et **[Linux](docs/fr/install.md#linux)**,
 
 ## Les autres jeux de la famille
 
-Ils partagent tous le même monde, la même météo et les mêmes salons, pour voler ensemble, chacun avec son appareil.
+Ils partagent tous le même monde, la même météo et les mêmes salons, pour voler ensemble, chacun avec son appareil. Si
+vous en installez plusieurs, ils se trouvent tout seuls et
+[vous choisissez auquel jouer au lancement](docs/fr/install.md#si-vous-avez-plusieurs-jeux).
 
 <p align="center">
-  <img src="docs/img/juego-planeador-fr.png" width="49%" alt="Planeador (planeurs) : 22 planeurs, d'un planeur de club de 1932 à l'aile volante de 2026. En développement" />
+  <a href="https://github.com/Marius-Romanus/planeador/blob/main/README.fr.md"><img src="docs/img/juego-planeador-fr.png" width="49%" alt="Planeador (planeurs) : 24 planeurs, d'un planeur de club de 1932 à une aile volante de 2026. Gratuit pour Windows, Mac et Linux" /></a>
+  <a href="https://github.com/Marius-Romanus/ultraligero/blob/main/README.fr.md"><img src="docs/img/juego-ultraligero-fr.png" width="49%" alt="Ultraligero (ULM) : 23 ULM, de la Demoiselle de 1909 à un électrique qui décolle à la verticale. Gratuit pour Windows, Mac et Linux" /></a>
 </p>
 
 ## Crédits et licence

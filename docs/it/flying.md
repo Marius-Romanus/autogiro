@@ -110,6 +110,12 @@ Il piano di volo del menu ti dice la **quota densità** della partenza.
 Se ti schianti, il velivolo si rompe pezzo per pezzo a seconda degli urti. E se esageri con i g o con la velocità,
 si rompe in volo (si può disattivare nelle opzioni del velivolo). Il rapporto ti dice cos'è successo.
 
+- **Ogni materiale si rompe a modo suo**: la fibra salta in lastre, le cupole vanno in frantumi e i tubi e le tele
+  si piegano. Gli strumenti si incrinano.
+- **Anche quello che colpisci ne risente**: gli alberi si spezzano e nei muri, nei tetti e nei vetri resta il
+  buco. In una stanza, gli altri lo vedono.
+- **Se cadi in acqua**, la visuale affonda con te.
+
 ## Replay del volo
 
 Con `F4` (o «Guarda il replay» dopo un incidente) rivedi gli ultimi 20 minuti da qualsiasi visuale, al
