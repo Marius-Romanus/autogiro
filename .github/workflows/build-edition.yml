@@ -2,6 +2,9 @@
 # una sola para Apple Silicon e Intel), los paquetes de Linux (AppImage, .deb y .rpm) y el
 # latest.json que usan las apps instaladas para actualizarse solas. Lo llama release.yml.
 #
+# Es la misma receta en los repositorios de los tres juegos (Autogiro, Planeador y Ultraligero): un
+# cambio aquí se copia tal cual en los otros dos.
+#
 # El código está en un repositorio privado: los `actions/checkout` entran con CODE_DEPLOY_KEY, una
 # llave de solo lectura que solo vale para ese repositorio.
 #
@@ -65,10 +68,9 @@ jobs:
 
       - name: Compilar el juego y el instalador
         env:
-          VITE_EDITION: ${{ inputs.edition }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
-        run: npx tauri build --ci --config src-tauri/tauri.release.conf.json
+        run: node tools/app-build.mjs ${{ inputs.edition }} --ci --config src-tauri/tauri.release.conf.json
 
       - uses: actions/upload-artifact@v4
         with:
@@ -112,10 +114,9 @@ jobs:
 
       - name: Compilar el juego y los paquetes
         env:
-          VITE_EDITION: ${{ inputs.edition }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
-        run: npx tauri build --ci --config src-tauri/tauri.release.conf.json
+        run: node tools/app-build.mjs ${{ inputs.edition }} --ci --config src-tauri/tauri.release.conf.json
 
       - uses: actions/upload-artifact@v4
         with:
@@ -156,10 +157,9 @@ jobs:
 
       - name: Compilar el juego y la app
         env:
-          VITE_EDITION: ${{ inputs.edition }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
-        run: npx tauri build --ci --target universal-apple-darwin --config src-tauri/tauri.release.conf.json
+        run: node tools/app-build.mjs ${{ inputs.edition }} --ci --target universal-apple-darwin --config src-tauri/tauri.release.conf.json
 
       # el .dmg para descargar; el .app.tar.gz y su .sig, para las actualizaciones automáticas
       - uses: actions/upload-artifact@v4
@@ -178,6 +178,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
+      EDITION: ${{ inputs.edition }}
       TAG: ${{ inputs.ref }}
       DRAFT: ${{ inputs.draft && '1' || '' }}
     steps:
