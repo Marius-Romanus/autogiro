@@ -107,7 +107,7 @@ Der Flugplan im Menü zeigt dir die **Dichtehöhe** des Startorts.
 ## Abstürze
 
 Wenn du abstürzt, zerbricht das Luftfahrzeug Stück für Stück, je nach den Aufschlägen. Und bei zu viel g oder zu hoher
-Geschwindigkeit zerbricht es in der Luft (abschaltbar in den Optionen des Luftfahrzeugs). Der Bericht sagt dir, was
+Geschwindigkeit zerbricht es in der Luft (abschaltbar unter *Einstellungen → Fliegen*). Der Bericht sagt dir, was
 passiert ist.
 
 - **Jedes Material bricht auf seine Art**: Faserverbund springt in Platten ab, Hauben zersplittern, Rohre und

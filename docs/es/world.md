@@ -74,7 +74,7 @@ Si tu aparato no podría despegar de ahí, el menú te lo dice y te explica por 
 - **Alturas medidas**: en Bélgica, Polonia, Eslovaquia, Eslovenia, Malta y buena parte de Alemania e Italia, la
   altura es la medida oficial de cada edificio, más de 50 millones. Donde nadie lo ha medido, sale de mapas de
   alturas por satélite.
-- **Lo que ocupan**: se descargan a tu alrededor y quedan guardados en tu ordenador. *Menú → Escenario →
+- **Lo que ocupan**: se descargan a tu alrededor y quedan guardados en tu ordenador. *Menú → Ajustes → Escenario →
   Edificios descargados, por países* enseña lo que ocupa cada país, con un botón para borrarlo.
 
 ## Monumentos
@@ -176,7 +176,7 @@ unos segundos mientras se llena antes de irse al fondo. Volando bajo, el soplado
 Las líneas eléctricas de todo el mundo están en 3D: torres de celosía de alta tensión, apoyos de media y postes
 de baja, con los cables colgando entre ellos. Se ven como en vuelo: las torres desde lejos y los cables nítidos
 solo de cerca, cuando ya casi no da tiempo. **Se choca con ellos**: un cable que entra en el disco del rotor
-parte las palas. También sirven para navegar, como en la realidad. *Menú → Escenario → Tendidos eléctricos* los
+parte las palas. También sirven para navegar, como en la realidad. *Menú → Ajustes → Escenario → Tendidos eléctricos* los
 quita o los pone, también a mitad de vuelo.
 
 ## Puentes y túneles
@@ -206,7 +206,7 @@ puertos, lagos y ríos. Es tráfico simulado, no el real del momento, y en hora 
 ellos, así que ojo al tomar en un camino.
 
 Al anochecer los vehículos encienden los faros, las farolas alumbran las calles y se encienden las ventanas:
-muchas hacia las nueve de la noche y pocas de madrugada. *Menú → Escenario → Tráfico* quita los vehículos; las
+muchas hacia las nueve de la noche y pocas de madrugada. *Menú → Ajustes → Escenario → Tráfico* quita los vehículos; las
 farolas y las ventanas siguen.
 
 ## Tráfico aéreo en los aeródromos
@@ -221,7 +221,7 @@ que verás aparcados en los aeródromos.
 
 Oirás sus motores al pasar y sus llamadas por radio («Casarrubios, EC-GK9, viento en cola izquierda pista 26,
 para toma y despegue»), con la fraseología y la voz de cada país. Solo vuelan de día y con buen tiempo, y se
-puede chocar con ellos. *Menú → Escenario → Tráfico aéreo* lo quita o cambia cuánto hay; en las salas con amigos
+puede chocar con ellos. *Menú → Ajustes → Escenario → Tráfico aéreo* lo quita o cambia cuánto hay; en las salas con amigos
 y en los ejercicios de la escuela no sale.
 
 ## Cómo conseguir la clave de Google

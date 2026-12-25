@@ -74,7 +74,7 @@ Si votre appareil ne pourrait pas décoller de là, le menu vous le dit et vous 
 - **Hauteurs mesurées** : en Belgique, en Pologne, en Slovaquie, en Slovénie, à Malte et dans une bonne partie de
   l'Allemagne et de l'Italie, la hauteur est la mesure officielle de chaque bâtiment : plus de 50 millions. Là où
   personne ne l'a mesurée, elle vient de cartes de hauteurs par satellite.
-- **La place qu'ils prennent** : ils se téléchargent autour de vous et restent sur votre ordinateur. *Menu → Décor →
+- **La place qu'ils prennent** : ils se téléchargent autour de vous et restent sur votre ordinateur. *Menu → Réglages → Décor →
   Bâtiments téléchargés, par pays* montre la place que prend chaque pays, avec un bouton pour le supprimer.
 
 ## Monuments
@@ -179,7 +179,7 @@ Les lignes électriques du monde entier sont en 3D : pylônes en treillis pour l
 tension et petits poteaux pour la basse tension, avec les câbles qui pendent entre eux. On les voit comme en vol : les
 pylônes de loin et les câbles nets seulement de près, quand il ne reste presque plus de temps. **Vous pouvez les
 percuter** : un câble qui entre dans le disque rotor brise les pales. Elles aident aussi à naviguer, comme dans la réalité.
-*Menu → Décor → Lignes électriques* les active ou les désactive, même en plein vol.
+*Menu → Réglages → Décor → Lignes électriques* les active ou les désactive, même en plein vol.
 
 ## Ponts et tunnels
 
@@ -209,7 +209,7 @@ pas la circulation réelle du moment, et il y en a plus aux heures de pointe. Vo
 attention si vous vous posez sur un chemin.
 
 Au crépuscule, les véhicules allument leurs phares, les réverbères éclairent les rues et les fenêtres s'allument :
-beaucoup vers neuf heures du soir et peu au petit matin. *Menu → Décor → Trafic* retire les véhicules ; les réverbères
+beaucoup vers neuf heures du soir et peu au petit matin. *Menu → Réglages → Décor → Trafic* retire les véhicules ; les réverbères
 et les fenêtres restent.
 
 ## Trafic aérien sur les aérodromes
@@ -224,7 +224,7 @@ sont aussi ceux que vous verrez stationnés sur les aérodromes.
 
 Vous entendrez leurs moteurs au passage et leurs messages radio (« Casarrubios, EC-GK9, vent arrière main gauche piste
 26, pour un posé-décollé, Casarrubios »), avec la phraséologie et la voix de chaque pays. Ils ne volent que de jour et par beau temps, et
-vous pouvez entrer en collision avec eux. *Menu → Décor → Trafic aérien* le désactive ou règle son intensité ; dans les
+vous pouvez entrer en collision avec eux. *Menu → Réglages → Décor → Trafic aérien* le désactive ou règle son intensité ; dans les
 salons entre amis et dans les exercices de l'école, il n'apparaît pas.
 
 ## Comment obtenir la clé Google

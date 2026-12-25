@@ -109,7 +109,7 @@ Le plan de vol du menu vous donne l'**altitude-densité** du départ.
 ## Accidents
 
 Si vous vous écrasez, l'appareil se disloque pièce par pièce selon les impacts. Et si vous tirez trop de g ou volez
-trop vite, il se brise en vol (désactivable dans les options de l'appareil). Le rapport vous dit ce qui s'est passé.
+trop vite, il se brise en vol (désactivable dans *Réglages → Pilotage*). Le rapport vous dit ce qui s'est passé.
 
 - **Chaque matériau casse à sa manière** : la fibre éclate en plaques, les verrières volent en éclats et les tubes et
   les toiles se plient. Les instruments se fêlent.

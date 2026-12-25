@@ -72,7 +72,7 @@ Se o teu aparelho não conseguisse descolar dali, o menu avisa-te e explica porq
 - **Alturas medidas**: na Bélgica, Polónia, Eslováquia, Eslovénia, Malta e boa parte da Alemanha e de Itália, a
   altura é a medida oficial de cada edifício, mais de 50 milhões. Onde ninguém a mediu, vem de mapas de alturas
   por satélite.
-- **O espaço que ocupam**: descarregam-se à tua volta e ficam guardados no teu computador. *Menu → Cenário →
+- **O espaço que ocupam**: descarregam-se à tua volta e ficam guardados no teu computador. *Menu → Definições → Cenário →
   Edifícios descarregados, por país* mostra quanto ocupa cada país, com um botão para o apagar.
 
 ## Monumentos
@@ -174,7 +174,7 @@ aparelho flutua uns segundos enquanto se enche antes de ir ao fundo. A voar baix
 As linhas elétricas de todo o mundo estão em 3D: torres de treliça de alta tensão, postes de média e de baixa
 tensão, com os cabos pendurados entre eles. Veem-se como em voo: as torres de longe e os cabos nítidos só de
 perto, quando já quase não há tempo. **Podes bater-lhes**: um cabo que entre no disco do rotor parte as pás.
-Também servem para navegar, como na realidade. *Menu → Cenário → Linhas elétricas* liga-as ou desliga-as, mesmo
+Também servem para navegar, como na realidade. *Menu → Definições → Cenário → Linhas elétricas* liga-as ou desliga-as, mesmo
 a meio do voo.
 
 ## Pontes e túneis
@@ -204,7 +204,7 @@ em portos, lagos e rios. É trânsito simulado, não o real do momento, e nas ho
 com eles, por isso cuidado ao aterrar num caminho.
 
 Ao anoitecer os veículos acendem os faróis, os candeeiros iluminam as ruas e acendem-se as janelas: muitas por
-volta das nove da noite e poucas de madrugada. *Menu → Cenário → Trânsito* tira os veículos; os candeeiros e as
+volta das nove da noite e poucas de madrugada. *Menu → Definições → Cenário → Trânsito* tira os veículos; os candeeiros e as
 janelas ficam.
 
 ## Tráfego aéreo nos aeródromos
@@ -219,7 +219,7 @@ estacionados nos aeródromos.
 
 Vais ouvir os motores quando passam e as suas chamadas na rádio («Casarrubios, EC-GK9, perna do vento esquerda da
 pista 26, para toque e anda»), com a fraseologia e a voz de cada país. Só voam de dia e com bom tempo, e podes
-colidir com eles. *Menu → Cenário → Tráfego aéreo* tira-o ou muda a quantidade; nas salas com amigos e nos
+colidir com eles. *Menu → Definições → Cenário → Tráfego aéreo* tira-o ou muda a quantidade; nas salas com amigos e nos
 exercícios da escola não aparece.
 
 ## Como obter a chave da Google

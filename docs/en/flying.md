@@ -106,7 +106,7 @@ The flight plan in the menu shows the departure's **density altitude**.
 ## Crashes
 
 If you crash, the aircraft breaks apart piece by piece depending on the impacts. And if you pull too many g or
-fly too fast, it breaks up in the air (you can turn this off in the aircraft options). The report tells you what
+fly too fast, it breaks up in the air (you can turn this off in *Settings → Flying*). The report tells you what
 happened.
 
 - **Each material breaks in its own way**: composite bursts into plates, canopies shatter and tubes and fabric

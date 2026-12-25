@@ -74,7 +74,7 @@ If your aircraft could not take off from there, the menu tells you and explains 
 - **Measured heights**: in Belgium, Poland, Slovakia, Slovenia, Malta and much of Germany and Italy, the height
   is the official measurement of each building, more than 50 million of them. Where nobody has measured it, it
   comes from satellite height maps.
-- **How much space they take**: they download around you and stay on your computer. *Menu → Scenery →
+- **How much space they take**: they download around you and stay on your computer. *Menu → Settings → Scenery →
   Downloaded buildings, by country* shows how much each country takes, with a button to delete it.
 
 ## Landmarks
@@ -177,7 +177,7 @@ for a few seconds while it fills before going to the bottom. Flying low, the rot
 Power lines all over the world are in 3D: lattice towers for high voltage, medium-voltage poles and low-voltage
 posts, with the wires sagging between them. They look as they do in flight: the towers from far away and the
 wires sharp only up close, when there's hardly any time left. **You can hit them**: a wire that gets into the
-rotor disc breaks the blades. They also help you navigate, as in real life. *Menu → Scenery → Power lines*
+rotor disc breaks the blades. They also help you navigate, as in real life. *Menu → Settings → Scenery → Power lines*
 turns them on or off, even in mid-flight.
 
 ## Bridges and tunnels
@@ -207,7 +207,7 @@ ships in harbours, lakes and rivers. It's simulated traffic, not the real traffi
 more at rush hour. You can crash into them, so watch out when landing on a road.
 
 At dusk the vehicles turn on their headlights, the street lamps light up the streets and the windows light up:
-lots of them around nine in the evening and few in the small hours. *Menu → Scenery → Traffic* removes the
+lots of them around nine in the evening and few in the small hours. *Menu → Settings → Scenery → Traffic* removes the
 vehicles; the street lamps and windows stay.
 
 ## Air traffic at the airfields
@@ -222,7 +222,7 @@ you'll see parked at the airfields.
 
 You'll hear their engines as they pass and their radio calls (“Casarrubios traffic, EC-GK9,
 left downwind runway 26, touch and go”), with each country's phraseology and voice. They only fly in daylight
-and fair weather, and you can collide with them. *Menu → Scenery → Air traffic* turns it off or sets how busy
+and fair weather, and you can collide with them. *Menu → Settings → Scenery → Air traffic* turns it off or sets how busy
 it is; it stays off in rooms with friends and during flying-school exercises.
 
 ## How to get the Google key

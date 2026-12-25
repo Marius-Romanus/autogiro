@@ -72,7 +72,7 @@ Se il tuo velivolo non potesse decollare da lì, il menu te lo dice e ti spiega 
 - **Altezze misurate**: in Belgio, Polonia, Slovacchia, Slovenia, Malta e buona parte di Germania e Italia,
   l'altezza è la misura ufficiale di ogni edificio, più di 50 milioni. Dove nessuno l'ha misurato, viene da mappe
   delle altezze satellitari.
-- **Quanto occupano**: si scaricano intorno a te e restano salvati sul tuo computer. *Menu → Scenario → Edifici
+- **Quanto occupano**: si scaricano intorno a te e restano salvati sul tuo computer. *Menu → Impostazioni → Scenario → Edifici
   scaricati, per paese* mostra quanto occupa ogni paese, con un pulsante per eliminarlo.
 
 ## Monumenti
@@ -174,7 +174,7 @@ galleggia qualche secondo mentre si riempie prima di andare a fondo. Volando bas
 Le linee elettriche di tutto il mondo sono in 3D: tralicci dell'alta tensione, sostegni della media e pali della
 bassa, con i cavi che pendono tra l'uno e l'altro. Si vedono come in volo: i tralicci da lontano e i cavi nitidi
 solo da vicino, quando non resta quasi più tempo. **Puoi urtarli**: un cavo che entra nel disco del rotore rompe
-le pale. Aiutano anche a navigare, come nella realtà. *Menu → Scenario → Linee elettriche* le toglie o le
+le pale. Aiutano anche a navigare, come nella realtà. *Menu → Impostazioni → Scenario → Linee elettriche* le toglie o le
 rimette, anche in pieno volo.
 
 ## Ponti e gallerie
@@ -204,7 +204,7 @@ nei laghi e nei fiumi. È traffico simulato, non quello reale del momento, e nel
 scontrarti con loro, quindi attenzione quando atterri su una strada.
 
 Al tramonto i veicoli accendono i fari, i lampioni illuminano le strade e si accendono le finestre: molte verso le
-nove di sera e poche a notte fonda. *Menu → Scenario → Traffico* toglie i veicoli; i lampioni e le finestre restano.
+nove di sera e poche a notte fonda. *Menu → Impostazioni → Scenario → Traffico* toglie i veicoli; i lampioni e le finestre restano.
 
 ## Traffico aereo negli aerodromi
 
@@ -218,7 +218,7 @@ vedrai parcheggiati negli aerodromi.
 
 Sentirai i loro motori quando passano e le loro chiamate radio («Traffico Casarrubios, EC-GK9, sottovento sinistro pista 26,
 per tocca e riparti»), con la fraseologia e la voce di ogni paese. Volano solo di giorno e con bel tempo, e puoi
-scontrarti con loro. *Menu → Scenario → Traffico aereo* lo toglie o cambia quanto ce n'è; nelle stanze con gli amici
+scontrarti con loro. *Menu → Impostazioni → Scenario → Traffico aereo* lo toglie o cambia quanto ce n'è; nelle stanze con gli amici
 e negli esercizi della scuola non compare.
 
 ## Come ottenere la chiave di Google

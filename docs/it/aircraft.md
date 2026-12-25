@@ -26,8 +26,8 @@
 verificata con i dati del costruttore o delle prove dell'epoca. Gli ultimi due sono inventati.
 
 <p align="center">
-  <img src="../img/menu.jpg" alt="Il menu: il velivolo con le sue opzioni e, a destra, il piano di volo" /><br />
-  <sub>Il menu: il velivolo con le sue opzioni e, a destra, il piano di volo</sub>
+  <img src="../img/menu.jpg" alt="Il menu con le opzioni del velivolo aperte: quello che cambi si vede accanto" /><br />
+  <sub>Il menu con le opzioni del velivolo aperte: quello che cambi si vede accanto</sub>
 </p>
 
 <table>

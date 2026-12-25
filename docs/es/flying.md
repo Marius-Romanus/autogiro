@@ -104,7 +104,7 @@ El plan de vuelo del menú te dice la **altitud de densidad** de la salida.
 ## Accidentes
 
 Si te la pegas, el aparato se rompe por piezas según los golpes. Y si te pasas de g o de velocidad, se rompe en el
-aire (se puede quitar en las opciones del aparato). El parte te dice qué ha pasado.
+aire (se puede quitar en *Ajustes → Pilotaje*). El parte te dice qué ha pasado.
 
 - **Cada material se rompe a su manera**: la fibra salta en placas, las cúpulas se hacen añicos y los tubos y las telas
   se doblan. Los relojes se agrietan.

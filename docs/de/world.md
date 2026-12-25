@@ -72,7 +72,7 @@ Könnte dein Luftfahrzeug dort nicht starten, sagt es dir das Menü und erklärt
 - **Gemessene Höhen**: In Belgien, Polen, der Slowakei, Slowenien, Malta und großen Teilen Deutschlands und Italiens
   ist die Höhe die amtlich gemessene jedes Gebäudes, über 50 Millionen. Wo niemand gemessen hat, kommt sie aus
   Höhenkarten vom Satelliten.
-- **Was sie belegen**: Sie laden sich um dich herum herunter und bleiben auf deinem Computer. *Menü → Szenerie →
+- **Was sie belegen**: Sie laden sich um dich herum herunter und bleiben auf deinem Computer. *Menü → Einstellungen → Szenerie →
   Heruntergeladene Gebäude nach Ländern* zeigt, wie viel jedes Land belegt, mit einem Knopf zum Löschen.
 
 ## Wahrzeichen
@@ -177,7 +177,7 @@ Die Stromleitungen auf der ganzen Welt sind in 3D: Gittermasten für Hochspannun
 Holzmasten für Niederspannung, mit den Seilen, die zwischen ihnen durchhängen. Sie sehen aus wie im Flug: die Masten
 schon von weitem und die Seile erst aus der Nähe scharf, wenn kaum noch Zeit bleibt. **Du kannst sie treffen**: Ein Seil,
 das in die Rotorscheibe gerät, bricht die Blätter. Sie helfen dir auch bei der Navigation, wie in Wirklichkeit.
-*Menü → Szenerie → Stromleitungen* schaltet sie ein oder aus, auch mitten im Flug.
+*Menü → Einstellungen → Szenerie → Stromleitungen* schaltet sie ein oder aus, auch mitten im Flug.
 
 ## Brücken und Tunnel
 
@@ -206,7 +206,7 @@ in Häfen, auf Seen und Flüssen. Es ist simulierter Verkehr, nicht der echte de
 mehr los. Du kannst mit ihnen zusammenstoßen, also Vorsicht bei einer Landung auf einem Weg.
 
 In der Dämmerung schalten die Fahrzeuge ihre Scheinwerfer ein, die Straßenlaternen beleuchten die Straßen, und die
-Fenster gehen an: viele gegen neun Uhr abends und wenige in den frühen Morgenstunden. *Menü → Szenerie → Verkehr*
+Fenster gehen an: viele gegen neun Uhr abends und wenige in den frühen Morgenstunden. *Menü → Einstellungen → Szenerie → Verkehr*
 entfernt die Fahrzeuge; Straßenlaternen und Fenster bleiben.
 
 ## Flugverkehr an den Flugplätzen
@@ -221,7 +221,7 @@ Sie sind es auch, die du auf den Flugplätzen abgestellt siehst.
 
 Du hörst ihre Motoren, wenn sie vorbeifliegen, und ihre Funksprüche („Casarrubios Radio, EC-GK9, im linken Gegenanflug
 Piste 26, zum Aufsetzen und Durchstarten“), mit der Phraseologie und der Stimme jedes Landes. Sie fliegen nur bei
-Tageslicht und gutem Wetter, und du kannst mit ihnen zusammenstoßen. *Menü → Szenerie → Flugverkehr* schaltet ihn ab
+Tageslicht und gutem Wetter, und du kannst mit ihnen zusammenstoßen. *Menü → Einstellungen → Szenerie → Flugverkehr* schaltet ihn ab
 oder legt fest, wie viel los ist; in Räumen mit Freunden und bei Übungen der Flugschule bleibt er aus.
 
 ## So bekommst du den Google-Schlüssel

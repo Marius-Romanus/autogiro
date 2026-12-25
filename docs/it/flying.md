@@ -108,7 +108,7 @@ Il piano di volo del menu ti dice la **quota densità** della partenza.
 ## Incidenti
 
 Se ti schianti, il velivolo si rompe pezzo per pezzo a seconda degli urti. E se esageri con i g o con la velocità,
-si rompe in volo (si può disattivare nelle opzioni del velivolo). Il rapporto ti dice cos'è successo.
+si rompe in volo (si può disattivare in *Impostazioni → Pilotaggio*). Il rapporto ti dice cos'è successo.
 
 - **Ogni materiale si rompe a modo suo**: la fibra salta in lastre, le cupole vanno in frantumi e i tubi e le tele
   si piegano. Gli strumenti si incrinano.
