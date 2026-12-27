@@ -65,6 +65,9 @@ Könnte dein Luftfahrzeug dort nicht starten, sagt es dir das Menü und erklärt
   sich von selbst in Zonen herunter, je nachdem, wo du fliegst.
 - **Fassaden jeder Region**: Backstein in London, Rollläden in Madrid, Lehm in Kairo, Läden im Erdgeschoss. Es ist
   ein glaubwürdiger Stil für jeden Ort und Gebäudetyp, nicht die echte Fassade jedes Hauses.
+- **Alles sieht aus wie das, was es ist**: Gewächshäuser, Raffinerietanks, Parkhäuser mit Autos auf dem Dach, Tribünen an
+  Rennstrecken, Hausboote und Bunker haben auf der ganzen Welt ihre eigene Form. Carports, Tankstellen und Bahnsteige
+  sind ein Dach auf Pfosten: Du kannst darunter durchfliegen.
 - **Gebäude, die auf der Karte fehlen**: Viele Häuser stehen nicht in OpenStreetMap. In Spanien werden sie aus dem
   Kataster (Catastro) ergänzt, mit ihrer echten Anzahl an Stockwerken; in Frankreich, der Schweiz, Luxemburg, den
   Niederlanden, Estland, Tschechien, Wien, Tokio und Hongkong aus den amtlichen Registern; und im Rest der Welt aus
@@ -146,7 +149,8 @@ Leuchtturm blinkt in seiner Farbe und seinem Rhythmus. **Mit allen kannst du zus
   Lichter es gibt, werden die für so eine Piste üblichen gesetzt.
 - **PAPI**: an über 15.000 Pistenenden. Zwei weiße und zwei rote Lichter heißen, du bist auf dem Gleitweg; alle rot,
   du bist zu tief.
-- **Heliports**: rund 71.000, am Boden, auf den Dächern von Krankenhäusern und Wolkenkratzern und über dem Wasser.
+- **Heliports**: rund 71.000, am Boden, auf den Dächern von Krankenhäusern und Wolkenkratzern und über dem Wasser. Aus der Nähe haben
+  sie ihren eigenen Boden, ihre Plattform und ihren Windsack und nachts Scheinwerfer; 83 haben auch ihr eigenes Gebäude, 34 davon in Spanien.
 
 ## Seilbahnen, Sessellifte und Schlepplifte
 

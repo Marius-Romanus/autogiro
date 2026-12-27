@@ -67,6 +67,9 @@ Si tu aparato no podría despegar de ahí, el menú te lo dice y te explica por 
   descargan solos por zonas según por dónde vuelas.
 - **Fachadas de cada región**: ladrillo en Londres, persianas en Madrid, adobe en El Cairo, comercios en los
   bajos. Es un estilo verosímil para cada sitio y tipo de edificio, no la fachada real de cada uno.
+- **Cada cosa, como lo que es**: los invernaderos, los tanques de las refinerías, los aparcamientos en altura con sus
+  coches en la azotea, las gradas de los circuitos, las casas flotantes y los búnkeres tienen su propia forma en todo el
+  mundo. Las marquesinas, las gasolineras y los andenes son un techo sobre postes: se puede pasar por debajo.
 - **Edificios que faltan en el mapa**: muchas casas no están en OpenStreetMap. En España se completan con el
   Catastro, con su número real de plantas; en Francia, Suiza, Luxemburgo, Países Bajos, Estonia, Chequia,
   Viena, Tokio y Hong Kong, con sus registros oficiales; y en el resto del mundo, con las huellas vistas por
@@ -147,7 +150,8 @@ las balizas rojas y cada faro da sus destellos con su color y su ritmo. **Te pue
   Donde el mapa no dice qué luces hay, se ponen las habituales en una pista así.
 - **PAPI**: en más de 15.000 cabeceras. Dos luces blancas y dos rojas es que vas en la senda; todas rojas, que
   vas bajo.
-- **Helipuertos**: unos 71.000, en el suelo, en azoteas de hospitales y rascacielos y sobre el agua.
+- **Helipuertos**: unos 71.000, en el suelo, en azoteas de hospitales y rascacielos y sobre el agua. De cerca tienen su suelo, su
+  plataforma y su manga, y de noche sus focos; 83 llevan además su edificio, 34 de ellos en España.
 
 ## Teleféricos, telesillas y telesquís
 

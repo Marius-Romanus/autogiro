@@ -65,6 +65,9 @@ Se o teu aparelho não conseguisse descolar dali, o menu avisa-te e explica porq
   descarregam-se sozinhos por zonas conforme por onde voas.
 - **Fachadas de cada região**: tijolo em Londres, estores em Madrid, adobe no Cairo, lojas nos rés do chão. É um
   estilo verosímil para cada local e tipo de edifício, não a fachada verdadeira de cada um.
+- **Cada coisa como é**: as estufas, os depósitos das refinarias, os parques de estacionamento em altura com carros no
+  terraço, as bancadas dos circuitos, as casas flutuantes e os bunkers têm a sua própria forma em todo o mundo. Os
+  telheiros, as bombas de gasolina e as plataformas das estações são um telhado sobre postes: pode-se passar por baixo.
 - **Edifícios que faltam no mapa**: muitas casas não estão no OpenStreetMap. Em Espanha completam-se com o
   Catastro, com o seu número real de pisos; em França, Suíça, Luxemburgo, Países Baixos, Estónia, Chéquia,
   Viena, Tóquio e Hong Kong, com os seus registos oficiais; e no resto do mundo, com as plantas vistas por
@@ -145,7 +148,8 @@ e cada farol dá os seus clarões com a sua cor e o seu ritmo. **Podes bater em 
   não diz que luzes há, põem-se as habituais numa pista assim.
 - **PAPI**: em mais de 15 000 cabeceiras. Duas luzes brancas e duas vermelhas, estás na ladeira; todas
   vermelhas, vais baixo.
-- **Heliportos**: cerca de 71 000, no chão, em telhados de hospitais e arranha-céus e sobre a água.
+- **Heliportos**: cerca de 71 000, no chão, em telhados de hospitais e arranha-céus e sobre a água. De perto têm o seu
+  chão, a sua plataforma e a sua manga, e à noite os seus holofotes; 83 têm também o seu edifício, 34 deles em Espanha.
 
 ## Teleféricos, telecadeiras e telesquis
 

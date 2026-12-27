@@ -66,6 +66,9 @@ Si votre appareil ne pourrait pas décoller de là, le menu vous le dit et vous 
   millions) se téléchargent tout seuls par zones là où vous volez.
 - **Des façades de chaque région** : brique à Londres, volets roulants à Madrid, adobe au Caire, commerces au
   rez-de-chaussée. C'est un style vraisemblable pour chaque lieu et type de bâtiment, pas la façade réelle de chacun.
+- **Chaque chose telle qu'elle est** : les serres, les réservoirs des raffineries, les parkings à étages avec leurs voitures
+  sur le toit, les tribunes des circuits, les maisons flottantes et les bunkers ont leur propre forme dans le monde entier.
+  Les abris de parking, les stations-service et les quais de gare sont un toit sur poteaux : on peut passer dessous.
 - **Bâtiments absents de la carte** : beaucoup de maisons ne sont pas dans OpenStreetMap. En Espagne, le cadastre
   (Catastro) les complète, avec leur vrai nombre d'étages ; en France, en Suisse, au Luxembourg, aux Pays-Bas, en
   Estonie, en Tchéquie, à Vienne, à Tokyo et à Hong Kong, ce sont leurs registres officiels ; et dans le reste du
@@ -148,7 +151,8 @@ s'allument et chaque phare lance ses éclats avec sa couleur et son rythme. **Vo
   ne dit pas quels feux il y a, on met ceux d'une piste de ce type.
 - **PAPI** : sur plus de 15 000 seuils. Deux feux blancs et deux rouges, vous êtes sur le plan ; tous rouges, vous êtes
   bas.
-- **Héliports** : environ 71 000, au sol, sur les toits d'hôpitaux et de gratte-ciel et sur l'eau.
+- **Héliports** : environ 71 000, au sol, sur les toits d'hôpitaux et de gratte-ciel et sur l'eau. De près, ils ont leur sol,
+  leur plateforme et leur manche à air, et la nuit leurs projecteurs ; 83 ont aussi leur bâtiment, dont 34 en Espagne.
 
 ## Téléphériques, télésièges et téléskis
 

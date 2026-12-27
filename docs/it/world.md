@@ -65,6 +65,9 @@ Se il tuo velivolo non potesse decollare da lì, il menu te lo dice e ti spiega 
   10 milioni) si scaricano da soli a zone secondo dove voli.
 - **Facciate di ogni regione**: mattoni a Londra, persiane a Madrid, adobe al Cairo, negozi ai piani terra. È uno
   stile verosimile per ogni luogo e tipo di edificio, non la facciata reale di ciascuno.
+- **Ogni cosa per quello che è**: le serre, i serbatoi delle raffinerie, i parcheggi multipiano con le auto sul tetto, le
+  tribune dei circuiti, le case galleggianti e i bunker hanno la loro forma in tutto il mondo. Le pensiline, i
+  distributori di benzina e le banchine delle stazioni sono un tetto su pali: ci si può passare sotto.
 - **Edifici che mancano sulla mappa**: molte case non sono in OpenStreetMap. In Spagna si completano con il
   Catasto (Catastro), con il loro numero reale di piani; in Francia, Svizzera, Lussemburgo, Paesi Bassi, Estonia,
   Cechia, Vienna, Tokyo e Hong Kong, con i loro registri ufficiali; e nel resto del mondo, con le sagome viste dal
@@ -144,7 +147,8 @@ ogni faro lampeggia con il suo colore e il suo ritmo. **Puoi sbattere contro tut
   soglia e fine e, nei grandi aeroporti, l'asse, la zona di contatto e le file di avvicinamento. Dove la mappa non
   dice quali luci ci sono, si mettono quelle abituali per una pista così.
 - **PAPI**: in più di 15.000 testate. Due luci bianche e due rosse, sei sul sentiero; tutte rosse, sei basso.
-- **Eliporti**: circa 71.000, a terra, sui tetti di ospedali e grattacieli e sull'acqua.
+- **Eliporti**: circa 71.000, a terra, sui tetti di ospedali e grattacieli e sull'acqua. Da vicino hanno il loro
+  terreno, la piattaforma e la manica a vento, e di notte i fari; 83 hanno anche il loro edificio, 34 dei quali in Spagna.
 
 ## Funivie, seggiovie e skilift
 

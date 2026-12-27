@@ -66,6 +66,9 @@ If your aircraft could not take off from there, the menu tells you and explains 
   themselves, area by area, wherever you fly.
 - **Façades of each region**: brick in London, roller shutters in Madrid, adobe in Cairo, shops on the ground
   floor. It is a believable style for each place and type of building, not the real façade of each one.
+- **Everything looks like what it is**: greenhouses, refinery tanks, multi-storey car parks with cars on the roof,
+  racetrack grandstands, houseboats and bunkers have their own shape all over the world. Carports, petrol stations and
+  station platforms are a roof on posts: you can pass underneath.
 - **Buildings missing from the map**: many houses are not in OpenStreetMap. In Spain they are filled in from the
   Land Registry (Catastro), with their real number of floors; in France, Switzerland, Luxembourg, the
   Netherlands, Estonia, Czechia, Vienna, Tokyo and Hong Kong, from their official registries; and in the rest of
@@ -147,7 +150,8 @@ on and each lighthouse flashes with its own colour and rhythm. **You can hit eve
   Where the map does not say which lights there are, the usual ones for such a runway are used.
 - **PAPI**: on more than 15,000 runway ends. Two white and two red lights mean you are on the glide path; all
   red, you are low.
-- **Heliports**: some 71,000, on the ground, on the rooftops of hospitals and skyscrapers and over the water.
+- **Heliports**: some 71,000, on the ground, on the rooftops of hospitals and skyscrapers and over the water. Up close they have
+  their own ground, deck and windsock, and floodlights at night; 83 also have their own building, 34 of them in Spain.
 
 ## Cable cars, chairlifts and ski tows
 
